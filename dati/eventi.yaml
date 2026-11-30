@@ -1342,10 +1342,10 @@
   note: "Manifestazione di categoria B su pista."
   note_interne: ""
 
-- id: 2026-12-06-pattinata-firenze-babbi
+- id: 2026-12-05-pattinata-firenze-babbi
   nome: "Pattinata – Firenze Babbi"
   nome_fonte: "Firenze Babbi"
-  data_inizio: 2026-12-06
+  data_inizio: 2026-12-05
   data_fine: 2026-12-06
   luogo: "Firenze"
   paese: IT
@@ -1359,11 +1359,11 @@
   stato: annunciato
   fonti:
     - url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics#28gmfnqqii50k8rt3mfl5m6ctl@google.com
-      letto_il: 2026-11-22
+      letto_il: 2026-11-30
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo non c'è un gruppo: organizzatore lasciato vuoto."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo non c'è un gruppo: organizzatore lasciato vuoto. Aggiornata il 2026-11-30 da converti_pattinate.py (date cambiate nel calendario di Pattiniamo l'Italia): data_inizio 2026-12-06 → 2026-12-05; id 2026-12-06-pattinata-firenze-babbi → 2026-12-05-pattinata-firenze-babbi."
 
 - id: 2026-12-08-imola-gran-premio-indoor
   nome: "49° Gran Premio Indoor Città di Imola"
@@ -1459,6 +1459,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. In questo titolo il gruppo è scritto 'RolleMO'; negli altri titoli della fonte 'RollerMo'."
 
+- id: 2027-01-31-laquila-internazionali-open-indoor-master-race
+  nome: "Master Race - Internazionali d'Italia Open Indoor - Vesmaco Race VII Memorial Romano Maria Cacciani"
+  nome_fonte: "MASTER RACE - INTERNAZIONALI D'ITALIA OPEN INDOOR - Vesmaco Race VII Memorial Romano Maria Cacciani"
+  data_inizio: 2027-01-31
+  data_fine: 2027-01-31
+  luogo: "L'Aquila, pista con curve sopraelevate 150 m (Vesmaco)"
+  paese: IT
+  tipo: gara
+  categorie: ["master"]
+  distanze: ["7 giri in linea", "3000 m in linea"]
+  organizzatore: "C.P.G.A. ASD"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7047"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-01-26
+  stato: non_autorizzato
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-11-30
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7047
+      letto_il: 2026-11-30
+  verificato_il: 2026-11-30
+  prova: "Regolamento di gara id_manif 7047 (edizione del 14/02/27), art. 10 'Programma gare': righe 'MASTER OVER 60 | F | 7 g | In linea'; 'MASTER OVER 60 | F | 3000 m | In linea' e seguenti, da MASTER OVER 60 a MASTER OVER 30, F e M."
+  note: ""
+  note_interne: "Nel calendario fisr.info compare come 'Attività non ancora autorizzata' e senza link, ma il regolamento di gara (id_manif 7047, manifestazione di categoria B su pista) esiste già e prevede le categorie Master: da ricontrollare quando arriva l'autorizzazione. I giornali (2023) citano accanto agli Internazionali un Campionato Nazionale CSEN: possibile gara promozionale, da verificare su una fonte ufficiale. Aggiornata il 2026-11-23 da converti_fisr.py, il regolamento di gara id_manif 7047 è cambiato: date 2026-12-06–2026-12-06 → 2027-02-14–2027-02-14; id 2026-12-06-laquila-internazionali-open-indoor-master-race → 2027-02-14-laquila-internazionali-open-indoor-master-race; scadenza iscrizioni 2026-11-30 → 2027-02-09. Nome aggiornato il 2026-11-23 da converti_fisr.py perché la lista federale ha cambiato il titolo: da «INTERNAZIONALI D'ITALIA OPEN INDOOR - MASTER RACE - Vesmaco Race VI Memorial Romano Maria Cacciani» a «MASTER RACE - INTERNAZIONALI D'ITALIA OPEN INDOOR - Vesmaco Race VII Memorial Romano Maria Cacciani»; il nome della voce era «Internazionali d'Italia Open Indoor — Master Race — Vesmaco Race, VI Memorial Romano Maria Cacciani». Aggiornata il 2026-11-30 da converti_fisr.py, il regolamento di gara id_manif 7047 è cambiato: date 2027-02-14–2027-02-14 → 2027-01-31–2027-01-31; id 2027-02-14-laquila-internazionali-open-indoor-master-race → 2027-01-31-laquila-internazionali-open-indoor-master-race; scadenza iscrizioni 2027-02-09 → 2027-01-26. Arricchimento 2026-11-24: sito non raggiungibile (registro: cpga.net, 502 dalla shell); il regolamento 7047 riletto oggi ha le righe Master solo da Over 30 a Over 60 (prima arrivava a Over 75) e aggiunge Allievi, Ragazzi, Ragazzi 12, Esordienti, Giovanissimi: prova aggiornata; iscrizioni entro il 09/02/27, conferme entro il 10/02/27; il regolamento rimanda a https://cpga.net/iio per orari e variazioni; ricerche: nessuna; pagine: https://cpga.net/, https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7047."
+
 - id: 2027-02-13-pattinata-weissensee-austria
   nome: "Pattinata – Weissensee"
   nome_fonte: "Weissensee Austria"
@@ -1481,31 +1506,6 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Dubbio per il proprietario: il Weissensee è un lago alpino e l'uscita è a febbraio, potrebbe essere pattinaggio su ghiaccio; il titolo non lo dice. Nell'ultima parte del titolo ci sono il nome di una persona e una sigla, non copiati."
-
-- id: 2027-02-14-laquila-internazionali-open-indoor-master-race
-  nome: "Master Race - Internazionali d'Italia Open Indoor - Vesmaco Race VII Memorial Romano Maria Cacciani"
-  nome_fonte: "MASTER RACE - INTERNAZIONALI D'ITALIA OPEN INDOOR - Vesmaco Race VII Memorial Romano Maria Cacciani"
-  data_inizio: 2027-02-14
-  data_fine: 2027-02-14
-  luogo: "L'Aquila, pista con curve sopraelevate 150 m (Vesmaco)"
-  paese: IT
-  tipo: gara
-  categorie: ["master"]
-  distanze: ["7 giri in linea", "3000 m in linea"]
-  organizzatore: "C.P.G.A. ASD"
-  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7047"
-  url_iscrizione: ""
-  scadenza_iscrizione: 2027-02-09
-  stato: non_autorizzato
-  fonti:
-    - url: https://www.fisr.info/attivita/corsa_calendario.php
-      letto_il: 2026-11-23
-    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7047
-      letto_il: 2026-11-24
-  verificato_il: 2026-11-24
-  prova: "Regolamento di gara id_manif 7047 (edizione del 14/02/27), art. 10 'Programma gare': righe 'MASTER OVER 60 | F | 7 g | In linea'; 'MASTER OVER 60 | F | 3000 m | In linea' e seguenti, da MASTER OVER 60 a MASTER OVER 30, F e M."
-  note: ""
-  note_interne: "Nel calendario fisr.info compare come 'Attività non ancora autorizzata' e senza link, ma il regolamento di gara (id_manif 7047, manifestazione di categoria B su pista) esiste già e prevede le categorie Master: da ricontrollare quando arriva l'autorizzazione. I giornali (2023) citano accanto agli Internazionali un Campionato Nazionale CSEN: possibile gara promozionale, da verificare su una fonte ufficiale. Aggiornata il 2026-11-23 da converti_fisr.py, il regolamento di gara id_manif 7047 è cambiato: date 2026-12-06–2026-12-06 → 2027-02-14–2027-02-14; id 2026-12-06-laquila-internazionali-open-indoor-master-race → 2027-02-14-laquila-internazionali-open-indoor-master-race; scadenza iscrizioni 2026-11-30 → 2027-02-09. Nome aggiornato il 2026-11-23 da converti_fisr.py perché la lista federale ha cambiato il titolo: da «INTERNAZIONALI D'ITALIA OPEN INDOOR - MASTER RACE - Vesmaco Race VI Memorial Romano Maria Cacciani» a «MASTER RACE - INTERNAZIONALI D'ITALIA OPEN INDOOR - Vesmaco Race VII Memorial Romano Maria Cacciani»; il nome della voce era «Internazionali d'Italia Open Indoor — Master Race — Vesmaco Race, VI Memorial Romano Maria Cacciani». Arricchimento 2026-11-24: sito non raggiungibile (registro: cpga.net, 502 dalla shell); il regolamento 7047 riletto oggi ha le righe Master solo da Over 30 a Over 60 (prima arrivava a Over 75) e aggiunge Allievi, Ragazzi, Ragazzi 12, Esordienti, Giovanissimi: prova aggiornata; iscrizioni entro il 09/02/27, conferme entro il 10/02/27; il regolamento rimanda a https://cpga.net/iio per orari e variazioni; ricerche: nessuna; pagine: https://cpga.net/, https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7047."
 
 - id: 2027-03-21-pattinata-assago-pavia-mi
   nome: "Pattinata – Assago Pavia"
@@ -1698,6 +1698,31 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo l'ultima parte è 'Pincio': gruppo o luogo, da chiarire; organizzatore lasciato vuoto."
+
+- id: 2027-04-17-laquila-internazionali-ditalia-open-indoor
+  nome: "Internazionali d'Italia Open Indoor - VII Memorial Romano Maria Cacciani"
+  nome_fonte: "INTERNAZIONALI D'ITALIA OPEN INDOOR -VII Memorial Romano Maria Cacciani"
+  data_inizio: 2027-04-17
+  data_fine: 2027-04-18
+  luogo: "L'Aquila"
+  paese: IT
+  tipo: gara
+  categorie: ["master"]
+  distanze: ["5000 m in linea"]
+  organizzatore: "C.P.G.A. ASD"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7073"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-04-13
+  stato: non_autorizzato
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-11-30
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7073
+      letto_il: 2026-11-30
+  verificato_il: 2026-11-30
+  prova: "Regolamento di gara id_manif 7073, art. 10 'Programma gare': righe 'MASTER OVER 75 | F | 5000 m | In linea'; 'MASTER OVER 75 | M | 5000 m | In linea' e seguenti. Categorie elencate: MASTER OVER 75, MASTER OVER 70, MASTER OVER 65, MASTER OVER 60, MASTER OVER 55, MASTER OVER 50, MASTER OVER 45, MASTER OVER 40, MASTER OVER 35, MASTER OVER 30."
+  note: "Manifestazione di categoria B su pista. Campo di gara: Pista di pattinaggio con curve soprelevate pendenza costante mt 150 alla corda larghezza mt 5.50 con rivestimento VESMACO Tutte le gare si effettueranno esclusivamente in pista soprelevata. Il sabato mattina sarà possibi…"
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata' (il regolamento esiste già). Sostituisce la voce 2027-05-29-laquila-internazionali-ditalia-open-indoor, esclusa il 2026-11-05: allora il regolamento 7073 era di un solo giorno (29/05), con iscrizioni entro il 26/05 e le sole categorie Allievi, Ragazzi, Ragazzi 12, Esordienti, Giovanissimi. Tra il 2026-11-09 e il 2026-11-16 l'organizzatore ha cambiato il regolamento: 28-29/05, iscrizioni entro il 24/05, aggiunte le righe Master Over 30-75 (5000 m in linea); la lista federale riporta le stesse date. La vecchia voce non era mai stata pubblicata (esclusa): nella revisione a mano della PR #55 (2026-11-16) è stata tolta e resta questa, con l'id della nuova data d'inizio. Il regolamento rimanda a https://cpga.net/iio per disposizioni e orari. Il sito dell'organizzatore (cpga.net, sito_verificato nel registro) al 2026-11-17 elenca solo le edizioni 2026 (Internazionali corsa 25-27/09/2026, Memorial Cacciani 5-6/12/2026): nessuna pagina dell'edizione di maggio 2027, nessun dato copiato; url_ufficiale resta il regolamento FISR (non sostituito con la home: decide il proprietario). Aggiornata il 2026-11-30 da converti_fisr.py, il regolamento di gara id_manif 7073 è cambiato: date 2027-05-28–2027-05-29 → 2027-04-17–2027-04-18; id 2027-05-28-laquila-internazionali-ditalia-open-indoor → 2027-04-17-laquila-internazionali-ditalia-open-indoor; scadenza iscrizioni 2027-05-24 → 2027-04-13. Arricchimento 2026-11-17: sito trovato, pagina dell'evento assente (registro); ricerche: nessuna; pagine: https://cpga.net/, https://cpga.net/iio/, https://cpga.net/iio/iio-corsa/, https://cpga.net/iio/memorial-cacciani/."
 
 - id: 2027-04-23-pattinata-varsavia
   nome: "Pattinata – Varsavia"
@@ -1897,6 +1922,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nella fonte: 'Val Sugana'."
 
+- id: 2027-05-16-terni-memorial
+  nome: "I Memorial"
+  nome_fonte: "I° Memorial"
+  data_inizio: 2027-05-16
+  data_fine: 2027-05-16
+  luogo: "Terni"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "Euro S.CLUB"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7103"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-05-11
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-11-30
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7103
+      letto_il: 2026-11-30
+  verificato_il: 2026-11-30
+  prova: "Regolamento di gara id_manif 7103, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria B su strada. Campo di gara: Circuito stadale sviluppo mt 450, piazzale Senio Terni."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
 - id: 2027-05-22-pattinata-milano-che-pattina
   nome: "Milano che Pattina"
   nome_fonte: "Milano che Pattina"
@@ -1966,31 +2016,6 @@
   note: ""
   note_interne: "Pista da Skate Terminal (aggregatore), che la elenca tra le gare di pattinaggio di velocità: tenuta come memoria per non riproporla (decisione del proprietario, 2026-11-22). Letta la home del sito, con l'elenco delle gare. Da riguardare solo se l'organizzatore annuncia una gara sui pattini."
 
-- id: 2027-05-28-laquila-internazionali-ditalia-open-indoor
-  nome: "Internazionali d'Italia Open Indoor - VII Memorial Romano Maria Cacciani"
-  nome_fonte: "INTERNAZIONALI D'ITALIA OPEN INDOOR -VII Memorial Romano Maria Cacciani"
-  data_inizio: 2027-05-28
-  data_fine: 2027-05-29
-  luogo: "L'Aquila"
-  paese: IT
-  tipo: gara
-  categorie: ["master"]
-  distanze: ["5000 m in linea"]
-  organizzatore: "C.P.G.A. ASD"
-  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7073"
-  url_iscrizione: ""
-  scadenza_iscrizione: 2027-05-24
-  stato: non_autorizzato
-  fonti:
-    - url: https://www.fisr.info/attivita/corsa_calendario.php
-      letto_il: 2026-11-16
-    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7073
-      letto_il: 2026-11-16
-  verificato_il: 2026-11-16
-  prova: "Regolamento di gara id_manif 7073, art. 10 'Programma gare': righe 'MASTER OVER 75 | F | 5000 m | In linea'; 'MASTER OVER 75 | M | 5000 m | In linea' e seguenti. Categorie elencate: MASTER OVER 75, MASTER OVER 70, MASTER OVER 65, MASTER OVER 60, MASTER OVER 55, MASTER OVER 50, MASTER OVER 45, MASTER OVER 40, MASTER OVER 35, MASTER OVER 30."
-  note: "Manifestazione di categoria B su pista. Campo di gara: Pista di pattinaggio con curve soprelevate pendenza costante mt 150 alla corda larghezza mt 5.50 con rivestimento VESMACO Tutte le gare si effettueranno esclusivamente in pista soprelevata. Il sabato mattina sarà possibi…"
-  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata' (il regolamento esiste già). Sostituisce la voce 2027-05-29-laquila-internazionali-ditalia-open-indoor, esclusa il 2026-11-05: allora il regolamento 7073 era di un solo giorno (29/05), con iscrizioni entro il 26/05 e le sole categorie Allievi, Ragazzi, Ragazzi 12, Esordienti, Giovanissimi. Tra il 2026-11-09 e il 2026-11-16 l'organizzatore ha cambiato il regolamento: 28-29/05, iscrizioni entro il 24/05, aggiunte le righe Master Over 30-75 (5000 m in linea); la lista federale riporta le stesse date. La vecchia voce non era mai stata pubblicata (esclusa): nella revisione a mano della PR #55 (2026-11-16) è stata tolta e resta questa, con l'id della nuova data d'inizio. Il regolamento rimanda a https://cpga.net/iio per disposizioni e orari. Il sito dell'organizzatore (cpga.net, sito_verificato nel registro) al 2026-11-17 elenca solo le edizioni 2026 (Internazionali corsa 25-27/09/2026, Memorial Cacciani 5-6/12/2026): nessuna pagina dell'edizione di maggio 2027, nessun dato copiato; url_ufficiale resta il regolamento FISR (non sostituito con la home: decide il proprietario). Arricchimento 2026-11-17: sito trovato, pagina dell'evento assente (registro); ricerche: nessuna; pagine: https://cpga.net/, https://cpga.net/iio/, https://cpga.net/iio/iio-corsa/, https://cpga.net/iio/memorial-cacciani/."
-
 - id: 2027-05-29-pattinata-marina-ragusa
   nome: "Pattinata – Marina di Ragusa"
   nome_fonte: "Marina di Ragusa"
@@ -2038,8 +2063,8 @@
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo non c'è un gruppo: organizzatore lasciato vuoto."
 
 - id: 2027-06-06-terni-memorial-alfonso-zenga
-  nome: "1° Memorial Alfonso Zenga - Tappa RSC"
-  nome_fonte: "1° Memorial Alfonso Zenga . Tappa RSC"
+  nome: "I Memorial Alfonso Zenga . Tappa RSC"
+  nome_fonte: "I° Memorial Alfonso Zenga . Tappa RSC"
   data_inizio: 2027-06-06
   data_fine: 2027-06-06
   luogo: "Terni"
@@ -2054,13 +2079,13 @@
   stato: non_autorizzato
   fonti:
     - url: https://www.fisr.info/attivita/corsa_calendario.php
-      letto_il: 2026-11-05
+      letto_il: 2026-11-30
     - url: https://www.eurosportclub.it/
       letto_il: 2026-11-24
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. I giornali locali chiamano la società 'Euro Sport Club Terni' e ne collocano le gare al ciclopattinodromo Renato Perona (piazzale Senio): da confermare su una fonte ufficiale. Arricchimento 2026-11-24: sito trovato, pagina dell'evento assente (registro); home e notizie del sito della società (fino al 18/12/2026) senza pagina del Memorial Zenga; nessun segno di compromissione; ricerche: nessuna (precedenti del 2026-11-06: 'Euro Skating Club Terni pattinaggio corsa' | 'Memorial Alfonso Zenga Terni pattinaggio' | 'Euro Sport Club Terni inline skating sito'); pagine: https://www.eurosportclub.it/, https://www.eurosportclub.it/category/news/."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. I giornali locali chiamano la società 'Euro Sport Club Terni' e ne collocano le gare al ciclopattinodromo Renato Perona (piazzale Senio): da confermare su una fonte ufficiale. Nome aggiornato il 2026-11-30 da converti_fisr.py perché la lista federale ha cambiato il titolo: da «1° Memorial Alfonso Zenga . Tappa RSC» a «I° Memorial Alfonso Zenga . Tappa RSC»; il nome della voce era «1° Memorial Alfonso Zenga - Tappa RSC». Arricchimento 2026-11-24: sito trovato, pagina dell'evento assente (registro); home e notizie del sito della società (fino al 18/12/2026) senza pagina del Memorial Zenga; nessun segno di compromissione; ricerche: nessuna (precedenti del 2026-11-06: 'Euro Skating Club Terni pattinaggio corsa' | 'Memorial Alfonso Zenga Terni pattinaggio' | 'Euro Sport Club Terni inline skating sito'); pagine: https://www.eurosportclub.it/, https://www.eurosportclub.it/category/news/."
 
 - id: 2027-06-12-pattinata-ciliegissima-modena-vignola-rollermo
   nome: "Pattinata – Ciliegissima"
@@ -2153,6 +2178,31 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Percorso tra Italia e Austria: `paese` è quello della prima località del titolo. Nell'ultima parte c'è anche il nome di una persona, non copiato."
+
+- id: 2027-07-03-cantu-trofeo-cantu-bcc-cantu
+  nome: "48* Trofeo Città di Cantù - Bcc Cantù"
+  nome_fonte: "48* TROFEO CITTA' di CANTU' - BCC CANTU'"
+  data_inizio: 2027-07-03
+  data_fine: 2027-07-04
+  luogo: "Cantù"
+  paese: IT
+  tipo: gara
+  categorie: ["master"]
+  distanze: ["5000 m in linea"]
+  organizzatore: "G.P.MOBILI Cantù"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7102"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-06-30
+  stato: non_autorizzato
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-11-30
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7102
+      letto_il: 2026-11-30
+  verificato_il: 2026-11-30
+  prova: "Regolamento di gara id_manif 7102, art. 10 'Programma gare': righe 'MASTER OVER 75 | F | 5000 m | In linea'; 'MASTER OVER 75 | M | 5000 m | In linea' e seguenti. Categorie elencate: MASTER OVER 75, MASTER OVER 70, MASTER OVER 65, MASTER OVER 60, MASTER OVER 55, MASTER OVER 50, MASTER OVER 45, MASTER OVER 40, MASTER OVER 35, MASTER OVER 30."
+  note: "Manifestazione di categoria A su strada. Campo di gara: Circuito stradale TOTO CAIMI lunghezza 380 metri larghezza minima 6 00 metri avente pavimentazione asfalto a grana fine, Via Baracca 54 e Via della Selva snc."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata' (il regolamento esiste già)."
 
 - id: 2027-07-03-fabriano-trofeo-dellamicizia-memorial-donatella
   nome: "47° Trofeo dell'Amicizia e 11° Memorial Donatella Boero"
@@ -2739,10 +2789,10 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
-- id: 2027-12-05-pattinata-firenze-babbi
+- id: 2027-12-04-pattinata-firenze-babbi
   nome: "Pattinata – Firenze Babbi"
   nome_fonte: "Firenze Babbi"
-  data_inizio: 2027-12-05
+  data_inizio: 2027-12-04
   data_fine: 2027-12-05
   luogo: "Firenze"
   paese: IT
@@ -2756,8 +2806,8 @@
   stato: annunciato
   fonti:
     - url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics#34rt9ajn68csrg9mpfedlr36r1@google.com
-      letto_il: 2026-11-22
+      letto_il: 2026-11-30
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Aggiornata il 2026-11-30 da converti_pattinate.py (date cambiate nel calendario di Pattiniamo l'Italia): data_inizio 2027-12-05 → 2027-12-04; id 2027-12-05-pattinata-firenze-babbi → 2027-12-04-pattinata-firenze-babbi."
