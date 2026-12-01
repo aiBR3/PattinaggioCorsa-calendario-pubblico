@@ -2,7 +2,7 @@
 """
 prove_raccogli_comunicati.py — prove automatiche di raccogli_comunicati.py su pagine costruite.
 
-Non legge la rete e non tocca dati/comunicati.yaml: costruisce un indice e delle pagine d'anno finte, nella forma di quelle di fisr.it, e lavora su file temporanei. Protegge le decisioni del 2026-11-22 e del 2026-11-26:
+Non legge la rete e non tocca dati/fisr_comunicati.yaml: costruisce un indice e delle pagine d'anno finte, nella forma di quelle di fisr.it, e lavora su file temporanei. Protegge le decisioni del 2026-11-22 e del 2026-11-26:
   - lo script elenca soltanto: i comunicati nuovi entrano come "nuovo" (come "storico" al primo carico), e stato ed esito scritti da chi li ha lavorati restano;
   - i titoli passano ripuliti; un titolo che cambia nella fonte riapre il comunicato già lavorato;
   - l'indirizzo della pagina di un anno si legge dall'indice; si leggono i due anni più recenti, mai uno precedente al primo anno del file;
@@ -135,7 +135,7 @@ def principale() -> int:
         cartella = Path(temporanea)
         pagine = cartella / "pagine"
         pagine.mkdir()
-        file = cartella / "comunicati.yaml"
+        file = cartella / "fisr_comunicati.yaml"
         rapporto = cartella / "rapporto.md"
 
         def prepara(indice_anni: dict[int, int | None], per_anno: dict[int, list[tuple[int, str, str]]]) -> None:

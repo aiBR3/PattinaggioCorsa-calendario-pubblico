@@ -46,7 +46,7 @@ jobs:
       - name: Prova l'elenco dei comunicati FISR su pagine costruite
         run: python3 script/prove_raccogli_comunicati.py
 
-      - name: Controlla dati/comunicati.yaml
+      - name: Controlla dati/fisr_comunicati.yaml
         run: python3 script/raccogli_comunicati.py verifica
 
       - name: Prova la lettura di un comunicato su PDF costruiti

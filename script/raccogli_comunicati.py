@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-raccogli_comunicati.py — dalla pagina dei comunicati ufficiali FISR (corsa) all'elenco di dati/comunicati.yaml.
+raccogli_comunicati.py — dalla pagina dei comunicati ufficiali FISR (corsa) all'elenco di dati/fisr_comunicati.yaml.
 
 Per un campionato futuro la lista federale dice solo "FISR": società organizzatrice, impianto, scadenze e gare per categoria stanno nei comunicati ufficiali, che la federazione pubblica in PDF su fisr.it, con una pagina per anno. Questo script li elenca e basta: numero di scaricamento, anno, data di pubblicazione, titolo e indirizzo. Non apre i PDF, non abbina un comunicato a una gara, non scarta e non decide (regola 2 di CLAUDE.md): leggerli e abbinarli tocca a chi lavora il comunicato. Decisioni del proprietario del 2026-11-22 e del 2026-11-26 (appunti/decisioni.md).
 
 Due modi d'uso:
 
     python3 script/raccogli_comunicati.py aggiorna [--rapporto FILE.md] [--scrivi] [--primo-carico] [--oggi AAAA-MM-GG] [--cartella-pagine CARTELLA]
-        Legge l'indice dei comunicati e le pagine dei due anni più recenti (mai un anno precedente a "primo_anno"), aggiunge a dati/comunicati.yaml i comunicati che non conosce, con stato "nuovo", e segue i titoli che cambiano. Senza --scrivi produce solo il rapporto. --primo-carico serve una volta sola, quando il file non esiste o non ha comunicati: legge l'anno più recente e segna tutto come "storico". --cartella-pagine legge indice.html e AAAA.html da una cartella invece che dalla rete (prove automatiche e controlli a mano).
+        Legge l'indice dei comunicati e le pagine dei due anni più recenti (mai un anno precedente a "primo_anno"), aggiunge a dati/fisr_comunicati.yaml i comunicati che non conosce, con stato "nuovo", e segue i titoli che cambiano. Senza --scrivi produce solo il rapporto. --primo-carico serve una volta sola, quando il file non esiste o non ha comunicati: legge l'anno più recente e segna tutto come "storico". --cartella-pagine legge indice.html e AAAA.html da una cartella invece che dalla rete (prove automatiche e controlli a mano).
 
     python3 script/raccogli_comunicati.py verifica
-        Controlla che dati/comunicati.yaml rispetti lo schema e sia nella forma in cui lo scrive lo script (lo esegue verifica.yml).
+        Controlla che dati/fisr_comunicati.yaml rispetti lo schema e sia nella forma in cui lo scrive lo script (lo esegue verifica.yml).
 
 Che cosa controlla prima di scrivere, fermandosi senza toccare il file se qualcosa non torna:
   - la struttura delle pagine: ogni blocco di un comunicato deve avere link di scaricamento, titolo e data, e la pagina di un anno non può mostrare meno comunicati di quanti l'indice ne dichiara (una pagina letta a metà);
@@ -23,7 +23,7 @@ Che cosa non fa mai:
   - non tocca "stato" ed "esito" di un comunicato già lavorato, tranne quando il titolo nella fonte cambia: allora lo riapre (stato "nuovo") e lo scrive nell'esito e nel rapporto;
   - non cancella una voce: un comunicato sparito dalla fonte resta nel file ed è solo segnalato nel rapporto.
 
-Esce con 0 se tutto è andato bene, con 1 altrimenti; in caso di errore non scrive dati/comunicati.yaml.
+Esce con 0 se tutto è andato bene, con 1 altrimenti; in caso di errore non scrive dati/fisr_comunicati.yaml.
 """
 
 from __future__ import annotations
@@ -256,7 +256,7 @@ def leggi_fonte(cartella_pagine: Path | None, oggi: date, quali_anni) -> tuple[d
 
 
 # ---------------------------------------------------------------------------
-# Il file dati/comunicati.yaml
+# Il file dati/fisr_comunicati.yaml
 # ---------------------------------------------------------------------------
 
 def controlla_comunicato(comunicato) -> list[str]:
@@ -296,7 +296,7 @@ def controlla_comunicato(comunicato) -> list[str]:
 
 
 def carica_file(percorso: Path) -> dict:
-    """Legge e controlla dati/comunicati.yaml. Un file che non esiste vale come vuoto e senza primo anno: lo può creare solo il primo carico."""
+    """Legge e controlla dati/fisr_comunicati.yaml. Un file che non esiste vale come vuoto e senza primo anno: lo può creare solo il primo carico."""
     if not percorso.exists():
         return {"primo_anno": None, "comunicati": []}
     dati = yaml.safe_load(percorso.read_text(encoding="utf-8"))
@@ -402,7 +402,7 @@ def modo_aggiorna(opzioni) -> int:
         print(testo)
         return codice
 
-    def fallisci(messaggio: str, titolo: str = "Errore: dati/comunicati.yaml non è stato toccato") -> int:
+    def fallisci(messaggio: str, titolo: str = "Errore: dati/fisr_comunicati.yaml non è stato toccato") -> int:
         rapporto.extend(["", f"## {titolo}", "", messaggio])
         print(f"ERRORE: {messaggio}", file=sys.stderr)
         return chiudi(1)
@@ -496,15 +496,15 @@ def modo_verifica(opzioni) -> int:
 
 
 def principale(argomenti: list[str] | None = None) -> int:
-    analizzatore = argparse.ArgumentParser(description="Dalla pagina dei comunicati ufficiali FISR (corsa) all'elenco di dati/comunicati.yaml")
+    analizzatore = argparse.ArgumentParser(description="Dalla pagina dei comunicati ufficiali FISR (corsa) all'elenco di dati/fisr_comunicati.yaml")
     modi = analizzatore.add_subparsers(dest="modo", required=True)
     for nome in ("aggiorna", "verifica"):
         modo = modi.add_parser(nome)
-        modo.add_argument("--comunicati", type=Path, default=Path("dati/comunicati.yaml"))
+        modo.add_argument("--comunicati", type=Path, default=Path("dati/fisr_comunicati.yaml"))
         if nome == "aggiorna":
             modo.add_argument("--oggi", default=None, help="AAAA-MM-GG (predefinito: oggi in UTC)")
             modo.add_argument("--rapporto", type=Path, default=None, help="scrive il rapporto in Markdown in questo file")
-            modo.add_argument("--scrivi", action="store_true", help="riscrive dati/comunicati.yaml (senza: solo rapporto)")
+            modo.add_argument("--scrivi", action="store_true", help="riscrive dati/fisr_comunicati.yaml (senza: solo rapporto)")
             modo.add_argument("--primo-carico", action="store_true", help="solo la prima volta: legge l'anno più recente e segna tutti i comunicati come storico")
             modo.add_argument("--cartella-pagine", type=Path, default=None, help="legge indice.html e AAAA.html da questa cartella invece che dalla rete")
     opzioni = analizzatore.parse_args(argomenti)
