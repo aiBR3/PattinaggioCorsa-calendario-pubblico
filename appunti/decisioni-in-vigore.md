@@ -56,7 +56,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 
 ## Arricchimento del martedì
 
-- Procedimento, limiti, che cosa l'agente decide da solo e che cosa non tocca mai, su quale ramo scrive: `agenti/arricchimento.md` (2026-11-06, 2026-11-17; pattinate 2026-11-22; regolamento cambiato 2026-11-24; revisione dopo i collaudi 4, 5 e 6, note pubbliche dopo uno spostamento di data, sito di un altro soggetto nel registro, "FISR" come organizzatore 2026-11-26). La procedura per i comunicati FISR sta in un file a parte, `agenti/comunicati.md`, letto solo quando ce ne sono di nuovi (2026-11-26).
+- Procedimento, limiti, che cosa l'agente decide da solo e che cosa non tocca mai, su quale ramo scrive: `agenti/arricchimento.md` (2026-11-06, 2026-11-17; pattinate 2026-11-22; regolamento cambiato 2026-11-24; revisione dopo i collaudi 4, 5 e 6, note pubbliche dopo uno spostamento di data, sito di un altro soggetto nel registro, "FISR" come organizzatore 2026-11-26; limiti tarati 2026-12-01). La procedura per i comunicati FISR sta in un file a parte, `agenti/comunicati.md`, letto solo quando ce ne sono di nuovi (2026-11-26).
 - Modello, impegno, orario, rete, approvazione: `agenti/attivita-pianificata.md`, "Configurazione" (2026-11-06, "Fase 3 attiva").
 
 ## Rilettura
