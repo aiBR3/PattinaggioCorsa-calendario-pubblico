@@ -21,7 +21,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 |---|---|---|
 | Nome | `Arricchimento calendario pattinaggio corsa` | |
 | Prompt | il testo qui sopra | |
-| Trigger | Schedule, ogni settimana, martedì alle 06:07 (ora locale del proprietario, Europe/Rome) | Dopo la raccolta del lunedì; il proprietario ha chiesto "intorno alle 6"; non in punto, perché le esecuzioni in punto possono partire in ritardo |
+| Trigger | Schedule, ogni settimana, martedì alle 06:07 (ora locale del proprietario, Europe/Rome) | Dopo la raccolta; il proprietario ha chiesto "intorno alle 6"; non in punto, perché le esecuzioni in punto possono partire in ritardo |
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | un ambiente dedicato (nome suggerito `Calendario pattinaggio`) con Network access = **Full** | L'ambiente `Default` ha accesso di rete `Trusted`: solo registri di pacchetti e GitHub. L'agente deve raggiungere dalla shell fisr.info, attivita.rollergames.it, web.archive.org e i siti degli organizzatori, che non si conoscono in anticipo: con `Trusted` ogni `curl` fallisce e l'arricchimento non trova nulla. In alternativa a `Full`: `Custom` con `fisr.info`, `www.fisr.info`, `attivita.rollergames.it`, `web.archive.org` e la casella "Also include default list of common package managers"; ma i siti degli organizzatori resterebbero fuori |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |
@@ -60,7 +60,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 |---|---|---|
 | Nome | `Rilettura mensile calendario pattinaggio corsa` | |
 | Prompt | il testo qui sopra | |
-| Trigger | Schedule, ogni settimana, giovedì alle 06:23 (ora locale del proprietario, Europe/Rome) | Lontano dalla raccolta del lunedì e dall'arricchimento del martedì. Il modulo non ha "il primo giovedì del mese": l'attività parte ogni giovedì e il Passo 1 del prompt decide dal giorno del mese quale giro fare, o nessuno. In alternativa, senza esecuzioni a vuoto: due giorni fissi del mese, uno per ciascuna finestra del Passo 1 (per esempio il 3 e il 17); per la documentazione si fa dopo la creazione, da Edit → Custom, con un'espressione cron (`CRON_TZ=Europe/Rome 23 6 3,17 * *`) |
+| Trigger | Schedule, ogni settimana, giovedì alle 06:23 (ora locale del proprietario, Europe/Rome) | Lontano dalla raccolta e dall'arricchimento. Il modulo non ha "il primo giovedì del mese": l'attività parte ogni giovedì e il Passo 1 del prompt decide dal giorno del mese quale giro fare, o nessuno. In alternativa, senza esecuzioni a vuoto: due giorni fissi del mese, uno per ciascuna finestra del Passo 1 (per esempio il 3 e il 17); per la documentazione si fa dopo la creazione, da Edit → Custom, con un'espressione cron (`CRON_TZ=Europe/Rome 23 6 3,17 * *`) |
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | lo stesso ambiente dell'arricchimento, con Network access = **Full** | L'agente apre dalla shell i siti degli organizzatori, che cambiano con le gare: con `Trusted` ogni `curl` fallisce |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |

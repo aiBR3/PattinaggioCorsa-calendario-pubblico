@@ -43,9 +43,9 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 - La ricerca del sito dell'organizzatore, i siti compromessi, le pagine sparite: `CLAUDE.md`, regola 10 (2026-11-06).
 - Social e siti delle società (`stato_sito`): `dati/LEGGIMI.md`, "Schema di `dati/societa.yaml`" (2026-11-06).
 
-## Raccolta del lunedì
+## Raccolta settimanale
 
-- La raccolta è un workflow a orario di soli script, senza giudizio: `CLAUDE.md`, regola 2 e "Come gira il calendario" (2026-11-06). L'orario è nel cron di `raccolta.yml`.
+- La raccolta è un workflow a orario di soli script, senza giudizio: `CLAUDE.md`, regola 2 e "Come gira il calendario" (2026-11-06). L'orario è nel cron di `raccolta.yml` (giorno cambiato il 2026-12-01).
 - Che cosa fa `raccolta.yml`, quali regolamenti legge, quando apre la PR e perché esegue da sé `genera_ics.py`: `script/LEGGIMI.md`, paragrafo "Il workflow `raccolta.yml`" (2026-11-06, 2026-11-16, 2026-11-17).
 - Che cosa decide `converti_fisr.py` (riconoscimento, promozione, regolamento cambiato, programma cambiato, nome, doppioni): `script/LEGGIMI.md`, "Cosa decide `converti_fisr.py` e cosa no" (2026-11-06, 2026-11-16, 2026-11-24, 2026-12-01); schema della memoria dei programmi: `dati/LEGGIMI.md`, "Schema di `dati/fisr_programmi_gare.yaml`" (2026-12-01). Stessa gara, stesso numero di regolamento: `CLAUDE.md`, regola 7 (2026-11-16).
 - Pattinate di Pattiniamo l'Italia: `script/LEGGIMI.md`, "Cosa fa `converti_pattinate.py` e cosa no"; il luogo letto dal titolo: `CLAUDE.md`, regola 4 (2026-11-22, quattro righe "Pattinate").

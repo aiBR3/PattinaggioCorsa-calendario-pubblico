@@ -48,7 +48,7 @@ Dall'elenco di `dati/eventi.yaml` prendi le voci che hanno tutte queste caratter
 - `stato: confermato` oppure `stato: non_autorizzato`;
 - almeno una **pagina dell'organizzatore** tra `url_ufficiale`, `url_iscrizione` e le `fonti`.
 
-Non è una pagina dell'organizzatore, e non si riapre: un indirizzo di `fisr.info`, `fisr.it` o `rollergames.it` (regolamenti di gara, liste e risultati federali: li rilegge ogni lunedì la raccolta), di `web.archive.org` (uno snapshot non cambia), di `calendar.google.com` e di `skateterminal.com` o di un altro aggregatore.
+Non è una pagina dell'organizzatore, e non si riapre: un indirizzo di `fisr.info`, `fisr.it` o `rollergames.it` (regolamenti di gara, liste e risultati federali: li rilegge ogni settimana la raccolta), di `web.archive.org` (uno snapshot non cambia), di `calendar.google.com` e di `skateterminal.com` o di un altro aggregatore.
 
 Restano fuori, e non le tocchi mai: le pattinate, le voci `annunciato` e `da_verificare` (le riprende il ricontrollo del martedì), le voci `escluso`, `annullato` e `rinviato`, le gare passate. Le voci `confermato` o `non_autorizzato` che non hanno nessuna pagina dell'organizzatore le elenchi nel registro sotto "Senza pagina dell'organizzatore" e non le apri.
 

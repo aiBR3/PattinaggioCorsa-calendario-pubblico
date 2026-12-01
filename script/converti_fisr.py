@@ -318,7 +318,7 @@ MAX_RIGHE_PROGRAMMA = 300
 ESPRESSIONE_RIGA_PROGRAMMA = re.compile(r"[^|\n\r]{1,120} \| [^|\n\r]{0,40} \| [^|\n\r]{0,60} \| [^|\n\r]{0,60}")
 INTESTAZIONE_PROGRAMMI = """# Programmi Master/Amatori dei regolamenti di gara FISR delle gare future, come script/converti_fisr.py li ha letti: una voce per regolamento, in ordine di numero.
 #
-# Serve a vedere quando un regolamento cambia nel programma senza cambiare date, scadenza o categorie: lo script confronta le righe che legge ogni lunedì con queste e, se sono diverse, lo scrive nella voce di dati/eventi.yaml. "letto_il" è il giorno della lettura da cui vengono le righe e non cambia finché restano uguali. Schema: dati/LEGGIMI.md.
+# Serve a vedere quando un regolamento cambia nel programma senza cambiare date, scadenza o categorie: lo script confronta le righe che legge a ogni raccolta con queste e, se sono diverse, lo scrive nella voce di dati/eventi.yaml. "letto_il" è il giorno della lettura da cui vengono le righe e non cambia finché restano uguali. Schema: dati/LEGGIMI.md.
 # Lo scrive solo lo script: non si modifica a mano. Da solo non fa aprire la PR di raccolta: entra nel repository insieme a una PR aperta per altri motivi.
 """
 
