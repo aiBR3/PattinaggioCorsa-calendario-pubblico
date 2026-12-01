@@ -16,12 +16,18 @@ In entrambi i casi nome, luogo, organizzatore, note e tutto ciò che una persona
 
 Un regolamento che non ha ancora una riga nella lista (da cui viene la località) non diventa una voce: resta nel rapporto finché la lista non lo riporta.
 
+PROGRAMMA CAMBIATO (decisione del proprietario, 2026-12-01): un regolamento può cambiare nel programma (righe Master/Amatori, distanze) senza cambiare date, scadenza o categorie. Per vederlo lo script tiene in dati/fisr_programmi_gare.yaml le righe Master/Amatori di ogni regolamento delle gare future, come le ha lette l'ultima volta, e a ogni lettura le confronta con quelle di oggi: se sono diverse lo scrive nella voce, nella stessa frase "Aggiornata il … da converti_fisr.py, il regolamento di gara id_manif N è cambiato: …" che l'arricchimento già riconosce, con le righe tolte e aggiunte. Non cambia prova, distanze né verificato_il: decide chi rivede. La prima volta che legge un regolamento lo registra soltanto.
+
+Uso per controllare quel file (lo esegue verifica.yml):
+    python3 script/converti_fisr.py --solo-verifica-programmi [--programmi dati/fisr_programmi_gare.yaml]
+
 note_interne ha due scrittori, questo script e l'arricchimento. La traccia che l'arricchimento lascia in coda ("Arricchimento AAAA-MM-GG: …") deve restare l'ultima frase: lo script inserisce le sue frasi subito prima e, prima di scrivere, controlla che la traccia di ogni voce sia rimasta identica; altrimenti si ferma.
 """
 
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import re
 import sys
@@ -303,6 +309,123 @@ def classifica(regolamento: dict) -> tuple[list[str], list[str], str]:
     return categorie, distanze, prova
 
 
+# ---------------------------------------------------------------------------
+# Memoria dei programmi: dati/fisr_programmi_gare.yaml
+# ---------------------------------------------------------------------------
+
+CHIAVI_PROGRAMMA = ["id_manif", "letto_il", "righe"]
+MAX_RIGHE_PROGRAMMA = 300
+ESPRESSIONE_RIGA_PROGRAMMA = re.compile(r"[^|\n\r]{1,120} \| [^|\n\r]{0,40} \| [^|\n\r]{0,60} \| [^|\n\r]{0,60}")
+INTESTAZIONE_PROGRAMMI = """# Programmi Master/Amatori dei regolamenti di gara FISR delle gare future, come script/converti_fisr.py li ha letti: una voce per regolamento, in ordine di numero.
+#
+# Serve a vedere quando un regolamento cambia nel programma senza cambiare date, scadenza o categorie: lo script confronta le righe che legge ogni lunedì con queste e, se sono diverse, lo scrive nella voce di dati/eventi.yaml. "letto_il" è il giorno della lettura da cui vengono le righe e non cambia finché restano uguali. Schema: dati/LEGGIMI.md.
+# Lo scrive solo lo script: non si modifica a mano. Da solo non fa aprire la PR di raccolta: entra nel repository insieme a una PR aperta per altri motivi.
+"""
+
+
+class ErroreProgrammi(Exception):
+    """dati/fisr_programmi_gare.yaml non rispetta lo schema: lo script si ferma senza scrivere."""
+
+
+def righe_del_programma(regolamento: dict) -> list[str]:
+    """Le righe Master/Amatori dell'art. 10 di un regolamento, una per stringa ("CATEGORIA | SESSO | DISTANZA | TIPO"), nell'ordine del regolamento e con gli spazi in ordine."""
+    def pulito(valore, lunghezza: int) -> str:
+        # Il separatore non può stare dentro un campo, e un campo troppo lungo si accorcia: la riga deve sempre rispettare lo schema del file, altrimenti la raccolta successiva si fermerebbe.
+        return re.sub(r"\s+", " ", str(valore or "")).replace("|", "/").strip()[:lunghezza].strip()
+
+    righe: list[str] = []
+    for riga in regolamento.get("righe_programma") or []:
+        if not isinstance(riga, dict):
+            continue
+        categoria = pulito(riga.get("categoria"), 120)
+        if not categoria or not (ESPRESSIONE_MASTER.search(categoria) or ESPRESSIONE_AMATORI.search(categoria)):
+            continue
+        righe.append(" | ".join([categoria, pulito(riga.get("sesso"), 40), pulito(riga.get("distanza"), 60), pulito(riga.get("tipo"), 60)]))
+    return righe[:MAX_RIGHE_PROGRAMMA]
+
+
+def descrivi_cambio_programma(vecchie: list[str] | None, nuove: list[str]) -> str:
+    """La parte della frase in note_interne che dice come è cambiato il programma; stringa vuota se non è cambiato o se non c'è una lettura precedente (la prima lettura si registra soltanto). L'ordine delle righe non conta."""
+    if vecchie is None:
+        return ""
+    tolte = list((collections.Counter(vecchie) - collections.Counter(nuove)).elements())
+    aggiunte = list((collections.Counter(nuove) - collections.Counter(vecchie)).elements())
+    if not tolte and not aggiunte:
+        return ""
+
+    def elenco(righe: list[str]) -> str:
+        testo = ", ".join(f"'{riga}'" for riga in righe[:4])
+        return testo + (f" e altre {len(righe) - 4}" if len(righe) > 4 else "")
+
+    parti = ([f"tolte {elenco(tolte)}"] if tolte else []) + ([f"aggiunte {elenco(aggiunte)}"] if aggiunte else [])
+    return "programma Master/Amatori cambiato, prova e distanze non toccate (righe " + "; righe ".join(parti) + ")"
+
+
+def carica_programmi(percorso: Path) -> dict[str, dict] | None:
+    """Legge e controlla dati/fisr_programmi_gare.yaml: {id_manif: {"letto_il": AAAA-MM-GG, "righe": [...]}}. None se il file non esiste (primo carico)."""
+    if not percorso.exists():
+        return None
+    try:
+        dati = yaml.safe_load(percorso.read_text(encoding="utf-8"))
+    except (yaml.YAMLError, UnicodeDecodeError) as errore:
+        raise ErroreProgrammi(f"{percorso}: non si legge ({type(errore).__name__})") from None
+    if not isinstance(dati, dict) or list(dati) != ["programmi"] or not isinstance(dati["programmi"], list):
+        raise ErroreProgrammi(f"{percorso}: attesa la sola chiave 'programmi', con una lista")
+    programmi: dict[str, dict] = {}
+    precedente = 0
+    for posizione, voce in enumerate(dati["programmi"], start=1):
+        dove = f"{percorso}, voce n. {posizione}"
+        if not isinstance(voce, dict) or list(voce) != CHIAVI_PROGRAMMA:
+            raise ErroreProgrammi(f"{dove}: chiavi diverse da {CHIAVI_PROGRAMMA}, in quest'ordine")
+        numero, letto_il, righe = voce["id_manif"], voce["letto_il"], voce["righe"]
+        if not (isinstance(numero, str) and re.fullmatch(r"[1-9]\d{0,8}", numero)):
+            raise ErroreProgrammi(f"{dove}: id_manif deve essere un numero scritto come testo")
+        if int(numero) <= precedente:
+            raise ErroreProgrammi(f"{dove}: id_manif {numero} ripetuto o fuori ordine")
+        precedente = int(numero)
+        if isinstance(letto_il, date):
+            letto_il = letto_il.isoformat()
+        try:
+            date.fromisoformat(str(letto_il))
+        except ValueError:
+            raise ErroreProgrammi(f"{dove}: letto_il non è una data ISO") from None
+        if not (isinstance(righe, list) and len(righe) <= MAX_RIGHE_PROGRAMMA and all(isinstance(riga, str) and ESPRESSIONE_RIGA_PROGRAMMA.fullmatch(riga) for riga in righe)):
+            raise ErroreProgrammi(f"{dove}: righe deve essere una lista di al massimo {MAX_RIGHE_PROGRAMMA} righe 'CATEGORIA | SESSO | DISTANZA | TIPO'")
+        programmi[numero] = {"letto_il": str(letto_il), "righe": list(righe)}
+    return programmi
+
+
+def emetti_programmi(programmi: dict[str, dict]) -> str:
+    """Il testo del file, sempre nella stessa forma."""
+    righe = [INTESTAZIONE_PROGRAMMI.rstrip("\n"), ""]
+    if not programmi:
+        righe.append("programmi: []")
+    else:
+        righe.append("programmi:")
+        for numero in sorted(programmi, key=int):
+            righe.extend([f'  - id_manif: "{numero}"', f"    letto_il: {programmi[numero]['letto_il']}"])
+            if programmi[numero]["righe"]:
+                righe.append("    righe:")
+                righe.extend(f"      - {json.dumps(riga, ensure_ascii=False)}" for riga in programmi[numero]["righe"])
+            else:
+                righe.append("    righe: []")
+    return "\n".join(righe) + "\n"
+
+
+def verifica_programmi(percorso: Path) -> int:
+    try:
+        programmi = carica_programmi(percorso)
+        if programmi is None:
+            raise ErroreProgrammi(f"{percorso}: il file non esiste")
+        if percorso.read_text(encoding="utf-8") != emetti_programmi(programmi):
+            raise ErroreProgrammi(f"{percorso}: il file non è nella forma in cui lo scrive lo script (ritoccato a mano?)")
+    except ErroreProgrammi as errore:
+        print(f"ERRORE: {errore}", file=sys.stderr)
+        return 1
+    print(f"{percorso}: valido, {len(programmi)} regolamenti")
+    return 0
+
+
 def categorie_dal_titolo(nome: str) -> list[str] | None:
     """'Campionato Italiano maratona cat. J/S/M' → ['J', 'S', 'M']; None se il titolo non indica categorie."""
     sigle: list[str] = []
@@ -394,6 +517,7 @@ def costruisci_evento(riga: dict | None, regolamento: dict | None, letto_il: str
         "_regolamento": str(regolamento["id_manif"]) if regolamento else "",
         "_categorie_regolamento": categorie_regolamento,
         "_prova_regolamento": prova_regolamento,
+        "_righe_programma": righe_del_programma(regolamento) if regolamento else None,
         "id": f"{data_inizio}-{slug_citta(luogo) if luogo and not luogo.startswith('da indicare') else 'luogo-ignoto'}-{slug_nome(nome)}",
         "nome": nome, "nome_fonte": nome_fonte, "data_inizio": data_inizio, "data_fine": data_fine, "luogo": luogo or "da indicare",
         "paese": "IT", "tipo": "gara", "categorie": categorie, "distanze": distanze, "organizzatore": organizzatore,
@@ -558,12 +682,13 @@ def categorie_della_frase(frase: str) -> list[str]:
     return categorie
 
 
-def aggiorna_dal_regolamento(esistente: dict, proposta: dict, letto_il: str, id_occupati: set[str]) -> tuple[list[str], list[str]]:
+def aggiorna_dal_regolamento(esistente: dict, proposta: dict, letto_il: str, id_occupati: set[str], programma_cambiato: str = "") -> tuple[list[str], list[str]]:
     """Regolamento cambiato (regola 7): se la voce è legata allo stesso regolamento di gara della proposta (stesso id_manif), la allinea SUL POSTO a ciò che il regolamento e la lista dicono oggi. Ritorna (cambiamenti fatti, cose da controllare a mano); due liste vuote = niente da fare.
       - date e scadenza delle iscrizioni: sempre; se cambia la data d'inizio, la data nell'id la segue;
       - categorie, prova e stato: solo se la prova è la frase scritta da questo script per quel regolamento (frase_prova_dello_script). Le categorie arrivate da altre fonti (es. 'amatori' dalla pagina dell'organizzatore) e il testo aggiunto alla prova restano;
       - prova scritta a mano e regolamento che oggi dà altre categorie: nessun cambio, solo "da controllare".
-    Nome, luogo, organizzatore, note pubbliche e url: mai toccati (tranne le frasi di questo script non più vere)."""
+    Nome, luogo, organizzatore, note pubbliche e url: mai toccati (tranne le frasi di questo script non più vere).
+    `programma_cambiato` (da descrivi_cambio_programma) entra nella stessa frase di note_interne e nell'elenco restituito, ma non cambia nessun campo né verificato_il: la prova non è stata riverificata."""
     numero = str(proposta.get("_regolamento") or "")
     if not numero or numero not in numeri_regolamento(esistente):
         return [], []
@@ -650,14 +775,16 @@ def aggiorna_dal_regolamento(esistente: dict, proposta: dict, letto_il: str, id_
                 presente["letto_il"] = fonte["letto_il"]
             else:
                 fonti_esistenti.append({"url": fonte["url"], "letto_il": fonte["letto_il"]})
-        note_interne = aggiungi_a_note_interne(note_interne, f"Aggiornata il {letto_il} da converti_fisr.py, il regolamento di gara id_manif {numero} è cambiato: " + "; ".join(cambiamenti) + ".")
+    segnalati = cambiamenti + ([programma_cambiato] if programma_cambiato else [])
+    if segnalati:
+        note_interne = aggiungi_a_note_interne(note_interne, f"Aggiornata il {letto_il} da converti_fisr.py, il regolamento di gara id_manif {numero} è cambiato: " + "; ".join(segnalati) + ".")
     for cosa in da_controllare:
         frase = f"Da controllare (converti_fisr.py): {cosa}."
         if frase not in note_interne:      # la stessa segnalazione non si ripete ogni settimana
             note_interne = aggiungi_a_note_interne(note_interne, frase)
     if note_interne != str(esistente.get("note_interne") or "").strip():
         esistente["note_interne"] = note_interne
-    return cambiamenti, da_controllare
+    return segnalati, da_controllare
 
 
 def aggiorna_nome(esistente: dict, proposta: dict, letto_il: str, unica_riga: bool, solo_registrare: bool = False) -> tuple[list[str], bool]:
@@ -747,13 +874,19 @@ def emetti_evento(evento: dict) -> str:
 
 def principale(argomenti: list[str] | None = None) -> int:
     analizzatore = argparse.ArgumentParser(description="Converte la raccolta fisr.info in voci di eventi.yaml")
-    analizzatore.add_argument("--raccolta", type=Path, required=True)
+    analizzatore.add_argument("--raccolta", type=Path, default=None, help="l'uscita di raccogli_fisr.py (obbligatoria, tranne che con --solo-verifica-programmi)")
+    analizzatore.add_argument("--programmi", type=Path, default=Path("dati/fisr_programmi_gare.yaml"), help="la memoria dei programmi Master/Amatori dei regolamenti")
+    analizzatore.add_argument("--solo-verifica-programmi", action="store_true", help="controlla soltanto il file dei programmi ed esce")
     analizzatore.add_argument("--eventi", type=Path, default=Path("dati/eventi.yaml"))
     analizzatore.add_argument("--scrivi", action="store_true", help="riscrive eventi.yaml (senza: solo rapporto)")
     analizzatore.add_argument("--rapporto", type=Path, default=None, help="scrive il rapporto in Markdown in questo file")
     analizzatore.add_argument("--solo-nome-fonte", action="store_true",
                               help="non crea, non promuove e non aggiorna nulla: registra soltanto nome_fonte dove è vuoto, dal titolo della lista (serve una volta, per dare alle voci già presenti il titolo di una raccolta precedente)")
     opzioni = analizzatore.parse_args(argomenti)
+    if opzioni.solo_verifica_programmi:
+        return verifica_programmi(opzioni.programmi)
+    if opzioni.raccolta is None:
+        analizzatore.error("serve --raccolta")
 
     raccolta = carica_raccolta(opzioni.raccolta)
     letto_il = raccolta["generato_il"][:10]
@@ -767,6 +900,15 @@ def principale(argomenti: list[str] | None = None) -> int:
     rapporto.append(f"\nRegolamenti di gara: {len(regolamenti)} dalla scansione; {len(abbinate)} righe con regolamento; {len(rimaste)} regolamenti senza riga nella lista.\n")
 
     intestazione, esistenti = carica_eventi(opzioni.eventi)
+    try:
+        programmi_vecchi = carica_programmi(opzioni.programmi)
+    except ErroreProgrammi as errore:
+        print(f"ERRORE: {errore}; eventi.yaml non è stato scritto", file=sys.stderr)
+        return 1
+    primo_carico_programmi = programmi_vecchi is None
+    programmi_vecchi = programmi_vecchi or {}
+    letti_oggi: dict[str, list[str]] = {}    # i programmi letti in questa raccolta, per regolamento legato a una voce
+    programmi_cambiati: list[str] = []
     tracce_prima = {id(voce): coda_arricchimento(voce.get("note_interne")) for voce in esistenti}   # per il controllo in uscita
     nuovi: list[dict] = []
     promossi: list[str] = []
@@ -812,12 +954,22 @@ def principale(argomenti: list[str] | None = None) -> int:
         promozione = promuovi(esistente, evento, letto_il)
         if promozione:
             promossi.append(f"- `{id_prima}` ↔ {evento['nome'][:50]!r}: " + "; ".join(promozione))
+        # Il programma si confronta con l'ultima lettura registrata; una voce appena promossa non ne ha ancora una, e il suo programma si registra soltanto.
+        numero = str(evento.get("_regolamento") or "")
+        cambio_programma = ""
+        if numero and numero in numeri_regolamento(esistente) and evento.get("_righe_programma") is not None:
+            precedente = programmi_vecchi.get(numero)
+            cambio_programma = descrivi_cambio_programma(precedente["righe"] if precedente else None, evento["_righe_programma"])
+            letti_oggi[numero] = list(evento["_righe_programma"])
+            if cambio_programma:
+                programmi_cambiati.append(f"- `{esistente['id']}` (regolamento {numero}): {cambio_programma}")
         # Anche una voce appena promossa è ora legata al regolamento: se le date non coincidono, lo segue subito.
-        cambiamenti, dubbi = aggiorna_dal_regolamento(esistente, evento, letto_il, id_occupati)
+        cambiamenti, dubbi = aggiorna_dal_regolamento(esistente, evento, letto_il, id_occupati, cambio_programma)
         for dubbio in dubbi:
             da_controllare.append(f"- `{esistente['id']}`: {dubbio}")
-        if cambiamenti:
-            aggiornati.append(f"- `{id_prima}` (regolamento {evento['_regolamento']}): " + "; ".join(cambiamenti))
+        campi_cambiati = [c for c in cambiamenti if c != cambio_programma]   # il programma ha la sua sezione nel rapporto
+        if campi_cambiati:
+            aggiornati.append(f"- `{id_prima}` (regolamento {evento['_regolamento']}): " + "; ".join(campi_cambiati))
         rinomina, registrato = aggiorna_nome(esistente, evento, letto_il, righe_per_voce.get(id(esistente), 0) == 1)
         if rinomina:
             rinominati.append(f"- `{esistente['id']}`: " + "; ".join(rinomina))
@@ -856,6 +1008,26 @@ def principale(argomenti: list[str] | None = None) -> int:
             contatore += 1
         id_visti.add(evento["id"])
         conteggio_stati[evento["stato"]] = conteggio_stati.get(evento["stato"], 0) + 1
+
+    for evento in nuovi:
+        if evento.get("_regolamento") and evento.get("_righe_programma") is not None:
+            letti_oggi[str(evento["_regolamento"])] = list(evento["_righe_programma"])
+    # La memoria dei programmi tiene i regolamenti delle voci che non sono ancora passate; una lettura uguale alla precedente non cambia la voce del file.
+    numeri_futuri = {numero for voce in esistenti + nuovi if str(voce.get("data_inizio") or "") >= letto_il for numero in numeri_regolamento(voce)}
+    programmi_nuovi = {numero: valore for numero, valore in programmi_vecchi.items() if numero in numeri_futuri}
+    for numero, righe_lette in letti_oggi.items():
+        if numero not in numeri_futuri:
+            continue
+        precedente = programmi_vecchi.get(numero)
+        if precedente is None or sorted(precedente["righe"]) != sorted(righe_lette):
+            programmi_nuovi[numero] = {"letto_il": letto_il, "righe": righe_lette}
+    tolti = sorted(set(programmi_vecchi) - set(programmi_nuovi), key=int)
+    aggiunti = sorted(set(programmi_nuovi) - set(programmi_vecchi), key=int)
+    if not opzioni.solo_nome_fonte:
+        rapporto.append(f"\n## Programmi Master/Amatori cambiati (prova e distanze non toccate, decide chi rivede): {len(programmi_cambiati)}\n")
+        rapporto.extend(programmi_cambiati)
+        rapporto.append(f"\nMemoria dei programmi ({opzioni.programmi}): " + ("file assente, primo carico senza confronti; " if primo_carico_programmi else "")
+                        + f"{len(programmi_nuovi)} regolamenti; registrati per la prima volta: {', '.join(aggiunti) or 'nessuno'}; tolti perché la gara è passata o non è più nel calendario: {', '.join(tolti) or 'nessuno'}.")
 
     rapporto.append(f"\n## Nuovi eventi: {len(nuovi)}\n")
     for stato in sorted(conteggio_stati):
@@ -896,6 +1068,18 @@ def principale(argomenti: list[str] | None = None) -> int:
             return 1
         for prima, dopo in zip(esistenti, [e for e in riletti if e["id"] in {x["id"] for x in esistenti}]):
             pass  # le voci esistenti sono state riemesse: il controllo di contenuto lo fa il diff di git
+        if not opzioni.solo_nome_fonte:
+            testo_programmi = emetti_programmi(programmi_nuovi)
+            opzioni.programmi.parent.mkdir(parents=True, exist_ok=True)
+            opzioni.programmi.write_text(testo_programmi, encoding="utf-8")
+            try:
+                riletti_programmi = carica_programmi(opzioni.programmi)
+            except ErroreProgrammi as errore:
+                print(f"ERRORE dopo la scrittura: {errore}", file=sys.stderr)
+                return 1
+            if riletti_programmi != programmi_nuovi or opzioni.programmi.read_text(encoding="utf-8") != testo_programmi:
+                print(f"ERRORE: {opzioni.programmi} riletto non coincide con ciò che è stato scritto", file=sys.stderr)
+                return 1
         print(f"scritto {opzioni.eventi}: {len(esistenti)} esistenti (di cui {len(promossi)} promossi, {len(aggiornati)} aggiornati dal regolamento, {len(rinominati)} rinominati) + {len(nuovi)} nuovi = {len(tutti)} eventi", file=sys.stderr)
     return 0
 
