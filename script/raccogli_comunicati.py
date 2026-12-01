@@ -7,7 +7,7 @@ Per un campionato futuro la lista federale dice solo "FISR": società organizzat
 Due modi d'uso:
 
     python3 script/raccogli_comunicati.py aggiorna [--rapporto FILE.md] [--scrivi] [--primo-carico] [--oggi AAAA-MM-GG] [--cartella-pagine CARTELLA]
-        Legge l'indice dei comunicati e le pagine dei due anni più recenti (mai un anno precedente a "primo_anno"), aggiunge a dati/fisr_comunicati.yaml i comunicati che non conosce, con stato "nuovo", e segue i titoli che cambiano. Senza --scrivi produce solo il rapporto. --primo-carico serve una volta sola, quando il file non esiste o non ha comunicati: legge l'anno più recente e segna tutto come "storico". --cartella-pagine legge indice.html e AAAA.html da una cartella invece che dalla rete (prove automatiche e controlli a mano).
+        Legge l'indice dei comunicati e le pagine dei due anni più recenti (mai un anno precedente a "primo_anno"), aggiunge a dati/fisr_comunicati.yaml i comunicati che non conosce, con stato "nuovo", segue i titoli che cambiano e toglie i comunicati già lavorati di sei o più anni prima. Senza --scrivi produce solo il rapporto. --primo-carico serve una volta sola, quando il file non esiste o non ha comunicati: legge l'anno più recente e segna tutto come "storico". --cartella-pagine legge indice.html e AAAA.html da una cartella invece che dalla rete (prove automatiche e controlli a mano).
 
     python3 script/raccogli_comunicati.py verifica
         Controlla che dati/fisr_comunicati.yaml rispetti lo schema e sia nella forma in cui lo scrive lo script (lo esegue verifica.yml).
@@ -21,7 +21,7 @@ Che cosa controlla prima di scrivere, fermandosi senza toccare il file se qualco
 Che cosa non fa mai:
   - non scarica e non apre i PDF: i comunicati contengono nomi e telefoni di persone (regola 9);
   - non tocca "stato" ed "esito" di un comunicato già lavorato, tranne quando il titolo nella fonte cambia: allora lo riapre (stato "nuovo") e lo scrive nell'esito e nel rapporto;
-  - non cancella una voce: un comunicato sparito dalla fonte resta nel file ed è solo segnalato nel rapporto.
+  - non cancella una voce, tranne un comunicato già lavorato ("storico", "abbinato", "non_pertinente") il cui anno è di sei o più anni prima di quello di oggi, e mai di un anno che sta ancora leggendo (decisione del proprietario, 2026-12-01): un comunicato del 2026 resta fino al 2031. "nuovo" e "da_decidere" restano finché qualcuno non li lavora; un comunicato sparito dalla fonte resta nel file ed è solo segnalato nel rapporto.
 
 Esce con 0 se tutto è andato bene, con 1 altrimenti; in caso di errore non scrive dati/fisr_comunicati.yaml.
 """
@@ -59,6 +59,8 @@ MAX_TITOLO, MAX_ESITO = 300, 500
 ANNI_DA_LEGGERE = 2                 # l'anno più recente dell'indice e il precedente: un comunicato può arrivare nella pagina vecchia anche dopo la nascita di quella nuova
 MAX_NUOVI_PER_LETTURA = 20          # nel 2026 i comunicati sono stati al massimo 7 in un mese: oltre 20 in una lettura è più probabile un errore (file svuotato, numeri cambiati nel sito)
 MINIMO_PER_IL_CONTROLLO_SPARITI = 4  # sotto questa quantità di comunicati noti in un anno, "più della metà spariti" non dice nulla
+ANNI_DA_TENERE = 6                  # decisione del proprietario, 2026-12-01: un comunicato serve per circa due anni; dopo sei esce dal file (resta nella storia di git)
+STATI_DA_TOGLIERE = ("storico", "abbinato", "non_pertinente")   # già lavorati: "nuovo" e "da_decidere" non escono mai da soli
 MAX_BYTE_PAGINA = 2_000_000
 PRIMO_ANNO_POSSIBILE = 2013         # il più vecchio che l'indice abbia mai elencato
 
@@ -389,6 +391,26 @@ def confronta(stato: dict, letti: dict[int, list[dict]], oggi: date, primo_caric
     return resoconto
 
 
+def togli_vecchi(stato: dict, oggi: date, anni_letti: set[int]) -> dict:
+    """Toglie da `stato` i comunicati già lavorati il cui `anno` è di ANNI_DA_TENERE o più anni prima di quello di oggi. Non tocca quelli di un anno che lo script sta leggendo (tornerebbero come nuovi alla lettura dopo) né quelli ancora da lavorare. Restituisce che cosa ha tolto e che cosa ha tenuto, per il rapporto; non scrive nulla."""
+    limite = oggi.year - ANNI_DA_TENERE
+    resoconto: dict = {"tolti": [], "da_lavorare": [], "ancora_letti": []}
+    tenuti = []
+    for comunicato in stato["comunicati"]:
+        if comunicato["anno"] > limite:
+            tenuti.append(comunicato)
+        elif comunicato["anno"] in anni_letti:
+            resoconto["ancora_letti"].append(comunicato)
+            tenuti.append(comunicato)
+        elif comunicato["stato"] in STATI_DA_TOGLIERE:
+            resoconto["tolti"].append(comunicato)
+        else:
+            resoconto["da_lavorare"].append(comunicato)
+            tenuti.append(comunicato)
+    stato["comunicati"] = tenuti
+    return resoconto
+
+
 def modo_aggiorna(opzioni) -> int:
     oggi = date.fromisoformat(opzioni.oggi) if opzioni.oggi else datetime.now(timezone.utc).date()
     rapporto = [f"# Comunicati ufficiali FISR, lettura del {oggi.isoformat()}", "",
@@ -431,6 +453,7 @@ def modo_aggiorna(opzioni) -> int:
             stato["primo_anno"] = max(letti)
         testo_prima = emetti_file(stato)
         resoconto = confronta(stato, letti, oggi, opzioni.primo_carico)
+        pulizia = {"tolti": [], "da_lavorare": [], "ancora_letti": []} if opzioni.primo_carico else togli_vecchi(stato, oggi, set(letti))
         errori = [f"comunicato {comunicato['id_scaricamento']}: {errore}" for comunicato in stato["comunicati"] for errore in controlla_comunicato(comunicato)]
         if errori:
             raise ErroreComunicati("controllo in uscita fallito: " + " | ".join(errori[:10]))
@@ -458,8 +481,20 @@ def modo_aggiorna(opzioni) -> int:
         rapporto.extend(["", f"## Date di pubblicazione cambiate nella fonte: {len(resoconto['date_cambiate'])}", ""])
         rapporto.extend(f"- `{c['id_scaricamento']}`: {c['prima']} → {c['dopo']}" for c in resoconto["date_cambiate"])
     if resoconto["spariti"]:
-        rapporto.extend(["", f"## Non più nella fonte: {len(resoconto['spariti'])}", "", "Restano nel file com'erano: lo script non cancella nulla."])
+        rapporto.extend(["", f"## Non più nella fonte: {len(resoconto['spariti'])}", "", "Restano nel file com'erano: un comunicato non si cancella perché sparisce dalla fonte."])
         rapporto.extend(f"- `{c['id_scaricamento']}` ({c['stato']}): {c['titolo']}" for c in resoconto["spariti"])
+    if pulizia["tolti"]:
+        anni = sorted({c["anno"] for c in pulizia["tolti"]})
+        rapporto.extend(["", f"## Tolti perché pubblicati {ANNI_DA_TENERE} o più anni fa: {len(pulizia['tolti'])}", "",
+                         f"Comunicati già lavorati del {', '.join(map(str, anni))} (decisione del proprietario, 2026-12-01): le righe restano nella storia di git."])
+        rapporto.extend(f"- `{c['id_scaricamento']}` ({c['anno']}, {c['stato']}): {c['titolo']}" for c in pulizia["tolti"])
+    if pulizia["da_lavorare"]:
+        rapporto.extend(["", f"## Più vecchi di {ANNI_DA_TENERE} anni ma ancora da lavorare: {len(pulizia['da_lavorare'])}", "", "Restano nel file finché qualcuno non li lavora."])
+        rapporto.extend(f"- `{c['id_scaricamento']}` ({c['anno']}, {c['stato']}): {c['titolo']}" for c in pulizia["da_lavorare"])
+    if pulizia["ancora_letti"]:
+        anni = sorted({c["anno"] for c in pulizia["ancora_letti"]})
+        rapporto.extend(["", f"## Non tolti perché l'anno è ancora tra quelli letti: {len(pulizia['ancora_letti'])}", "",
+                         f"L'indice ha ancora il {', '.join(map(str, anni))} tra gli anni più recenti: tolti oggi, tornerebbero come nuovi alla lettura dopo."])
 
     testo_dopo = emetti_file(stato)
     da_scrivere = testo_dopo != testo_prima or not opzioni.comunicati.exists() or opzioni.comunicati.read_text(encoding="utf-8") != testo_dopo
@@ -476,7 +511,7 @@ def modo_aggiorna(opzioni) -> int:
             return fallisci(str(errore), "Errore dopo la scrittura")
         if riletto != stato or opzioni.comunicati.read_text(encoding="utf-8") != testo_dopo:
             return fallisci("il file riletto non coincide con ciò che è stato scritto", "Errore dopo la scrittura")
-        print(f"scritto {opzioni.comunicati}: {conta(len(resoconto['nuovi']), 'comunicato nuovo', 'comunicati nuovi')}, {len(stato['comunicati'])} in tutto", file=sys.stderr)
+        print(f"scritto {opzioni.comunicati}: {conta(len(resoconto['nuovi']), 'comunicato nuovo', 'comunicati nuovi')}, {conta(len(pulizia['tolti']), 'tolto perché vecchio', 'tolti perché vecchi')}, {len(stato['comunicati'])} in tutto", file=sys.stderr)
     return chiudi(0)
 
 
