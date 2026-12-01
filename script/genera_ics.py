@@ -11,7 +11,7 @@ Cosa fa, nell'ordine:
   3. scrive calendario.ics e index.html nella cartella di uscita (il testo della pagina viene da pagina_web/modello_index.html) e vi copia gli altri file di pagina_web/ (stile.css…);
   4. rilegge il file .ics appena scritto e verifica che contenga esattamente gli eventi attesi, con le proprietà obbligatorie, righe conformi e la descrizione e i link calcolati dai dati.
 
-Le gare federali (lista FISR, regolamento di gara o comunicato tra gli indirizzi) hanno accanto alla scadenza delle iscrizioni la frase "iscrive la società di appartenenza, sul sito federale". I link di un evento: nella descrizione, in fondo, [URL] (la pagina dell'organizzatore) e [Regolamento FISR] (il regolamento di gara su fisr.info, preso da url_ufficiale o dalle fonti), ciascuno solo se c'è; nella proprietà URL e sul nome nella tabella della pagina un solo link, quello principale (url_ufficiale, altrimenti url_iscrizione).
+Le gare federali (lista FISR, regolamento di gara o comunicato tra gli indirizzi) hanno accanto alla scadenza delle iscrizioni la frase "tramite società di appartenenza". I link di un evento: nella descrizione, in fondo, [URL] (la pagina dell'organizzatore) e [Regolamento FISR] (il regolamento di gara su fisr.info, preso da url_ufficiale o dalle fonti), ciascuno solo se c'è; nella proprietà URL e sul nome nella tabella della pagina un solo link, quello principale (url_ufficiale, altrimenti url_iscrizione).
 
 Esce con codice 0 solo se tutto è andato bene; altrimenti 1 (errori nei dati o nell'uscita) o 2 (errori di uso o di sistema).
 """
@@ -83,7 +83,7 @@ ESPRESSIONE_REGOLAMENTO_FISR = re.compile(
 ETICHETTA_LINK_PRINCIPALE = "URL"                    # la pagina dell'organizzatore (o, in mancanza, quella d'iscrizione)
 ETICHETTA_LINK_REGOLAMENTO = "Regolamento FISR"      # il regolamento di gara su fisr.info
 DOMINI_FEDERALI = ("www.fisr.info", "fisr.info", "www.fisr.it", "fisr.it")
-TESTO_ISCRIZIONE_FEDERALE = "iscrive la società di appartenenza, sul sito federale"   # accanto alla scadenza delle gare federali (decisione del proprietario, 2026-12-01)
+TESTO_ISCRIZIONE_FEDERALE = "tramite società di appartenenza"   # accanto alla scadenza delle gare federali (decisione del proprietario, 2026-12-01; testo accorciato lo stesso giorno)
 
 SUFFISSO_UID = "@pattinaggiocorsa-calendario-pubblico"
 NOME_CALENDARIO = "Pattinaggio corsa — gare ed eventi Master/Amatori"
