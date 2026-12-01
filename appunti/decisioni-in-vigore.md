@@ -68,6 +68,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 - Che cosa mostra ogni evento, le etichette, i link: `script/LEGGIMI.md`, "Cosa vede chi consulta il calendario" (2026-11-05, 2026-11-06, 2026-11-17).
 - Testo e aspetto della pagina, che cosa viene generato a ogni merge: `script/LEGGIMI.md`, "La pagina pubblicata" (2026-11-05).
 - Solo qui. Pages serve l'ICS come `text/calendar` (2026-11-05).
+- Licenza di tutto il repository (CC BY-NC 4.0) e come citare la fonte: `LICENSE` e `README.md`, "Licenza"; le stesse due righe in fondo alla pagina, in `pagina_web/modello_index.html` (2026-12-01).
 
 ## Fonti nuove
 

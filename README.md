@@ -24,3 +24,9 @@ Per segnalare gare mancanti o correzioni usa [questo modulo](https://tally.so/r/
 	- ogni martedì → [arricchimento.md](agenti/arricchimento.md) (da Claude)
 	- ogni mese → [rilettura-mensile.md](agenti/rilettura-mensile.md) (da Claude)
 	- a ogni modifica sul ramo `main` → [pubblica.yml](.github/workflows/pubblica.yml) rigenera la pagina web e il calendario pubblici
+
+## Licenza
+
+Calendario, dati, testi e codice di questo progetto sono distribuiti con licenza [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): si possono riusare citando la fonte con la riga qui sotto; per un uso commerciale serve prima il permesso di aiBR3.
+
+Calendario pubblico del pattinaggio corsa per Master e Amatori, aiBR3, github.com/aiBR3/PattinaggioCorsa-calendario-pubblico, CC BY-NC 4.0

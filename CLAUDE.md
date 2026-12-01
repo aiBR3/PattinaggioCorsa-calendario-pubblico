@@ -38,7 +38,8 @@ Fasi del progetto e punti aperti: `appunti/stato.md`.
 
 ```
 CLAUDE.md                  ← questo file
-README.md                  ← per le persone: cos'è e come iscriversi
+README.md                  ← per le persone: cos'è, come iscriversi, licenza e come citare la fonte
+LICENSE                    ← licenza CC BY-NC 4.0 di tutto il repository (testo ufficiale), con il copyright
 CODEOWNERS                 ← elenca i file senza responsabile, quelli che raccolta e arricchimento scrivono ogni settimana; tutti gli altri sono del proprietario (che cosa ne segue per le PR: appunti/decisioni-in-vigore.md, "Chi scrive e chi fonde")
 appunti/decisioni-in-vigore.md ← indice per tema: in quale file sta ogni regola in vigore, e chi fa cosa
 appunti/decisioni.md       ← la storia delle decisioni, con data e motivo: ci si cerca, non si legge per intero
