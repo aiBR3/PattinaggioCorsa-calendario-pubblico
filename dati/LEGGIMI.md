@@ -26,7 +26,7 @@ Lo script rifiuta chiavi sconosciute, chiavi mancanti e valori incoerenti.
 | `fonti` | lista, **almeno una** | ogni voce: `url` + `letto_il` (data); per una pattinata di Pattiniamo l'Italia l'indirizzo del calendario con l'identificativo dell'evento come frammento (`…/basic.ics#UID`): da lì `converti_pattinate.py` riconosce la voce, quindi non si tocca a mano |
 | `verificato_il` | data o `""` | obbligatoria per `confermato` ed `escluso` |
 | `prova` | testo | obbligatoria se `categorie` non è vuota e per `confermato`/`escluso` |
-| `note` | testo | **pubbliche**: vanno nella descrizione dell'evento; solo cose utili a chi pattina |
+| `note` | testo | **pubbliche**: vanno nella descrizione dell'evento; solo cose utili a chi pattina; in italiano, con il termine originale tra parentesi accanto alla traduzione quando serve a ritrovarlo sulla pagina dell'organizzatore o nel modulo d'iscrizione, cioè per nomi di formule e di categorie ("classe d'età (Jahrgang)"); i nomi propri di gare, luoghi e impianti restano come sono (decisione 2026-12-01) |
 | `note_interne` | testo | dati di lavoro: dubbi, doppioni nella fonte, anomalie, cosa ricontrollare; mai pubblicate |
 
 Stati:
