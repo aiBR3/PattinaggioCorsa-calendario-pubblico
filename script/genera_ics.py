@@ -11,7 +11,7 @@ Cosa fa, nell'ordine:
   3. scrive calendario.ics e index.html nella cartella di uscita (il testo della pagina viene da pagina_web/modello_index.html) e vi copia gli altri file di pagina_web/ (stile.css…);
   4. rilegge il file .ics appena scritto e verifica che contenga esattamente gli eventi attesi, con le proprietà obbligatorie, righe conformi e la descrizione e i link calcolati dai dati.
 
-I link di un evento: nella descrizione, in fondo, [URL] (la pagina dell'organizzatore) e [Regolamento FISR] (il regolamento di gara su fisr.info, preso da url_ufficiale o dalle fonti), ciascuno solo se c'è; nella proprietà URL e sul nome nella tabella della pagina un solo link, quello principale (url_ufficiale, altrimenti url_iscrizione).
+Le gare federali (lista FISR, regolamento di gara o comunicato tra gli indirizzi) hanno accanto alla scadenza delle iscrizioni la frase "iscrive la società di appartenenza, sul sito federale". I link di un evento: nella descrizione, in fondo, [URL] (la pagina dell'organizzatore) e [Regolamento FISR] (il regolamento di gara su fisr.info, preso da url_ufficiale o dalle fonti), ciascuno solo se c'è; nella proprietà URL e sul nome nella tabella della pagina un solo link, quello principale (url_ufficiale, altrimenti url_iscrizione).
 
 Esce con codice 0 solo se tutto è andato bene; altrimenti 1 (errori nei dati o nell'uscita) o 2 (errori di uso o di sistema).
 """
@@ -25,6 +25,7 @@ import sys
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -81,6 +82,8 @@ ESPRESSIONE_REGOLAMENTO_FISR = re.compile(
 )
 ETICHETTA_LINK_PRINCIPALE = "URL"                    # la pagina dell'organizzatore (o, in mancanza, quella d'iscrizione)
 ETICHETTA_LINK_REGOLAMENTO = "Regolamento FISR"      # il regolamento di gara su fisr.info
+DOMINI_FEDERALI = ("www.fisr.info", "fisr.info", "www.fisr.it", "fisr.it")
+TESTO_ISCRIZIONE_FEDERALE = "iscrive la società di appartenenza, sul sito federale"   # accanto alla scadenza delle gare federali (decisione del proprietario, 2026-12-01)
 
 SUFFISSO_UID = "@pattinaggiocorsa-calendario-pubblico"
 NOME_CALENDARIO = "Pattinaggio corsa — gare ed eventi Master/Amatori"
@@ -446,6 +449,16 @@ def etichetta_categorie(evento: Evento) -> str:
     return "Da verificare"
 
 
+def e_gara_federale(evento: Evento) -> bool:
+    """Vero per una gara che ha tra i suoi indirizzi la lista federale, un regolamento di gara o un comunicato FISR. A queste gare partecipa solo chi è tesserato con una società affiliata, ed è la società a iscriverlo sul sito federale (regolamenti di gara, art. 2 e 4): una pagina pubblica di iscrizione non esiste e url_iscrizione resta vuoto (decisione del proprietario, 2026-12-01)."""
+    if evento.tipo != "gara":
+        return False
+    for indirizzo in (evento.url_ufficiale, evento.url_iscrizione, *(fonte.url for fonte in evento.fonti)):
+        if isinstance(indirizzo, str) and indirizzo and (urlsplit(indirizzo.strip()).hostname or "").lower() in DOMINI_FEDERALI:
+            return True
+    return False
+
+
 def descrizione_evento(evento: Evento) -> str:
     """Testo per chi consulta il calendario: poche righe, niente dati di lavoro (prova, fonti, stato: lo stato è già nel titolo come prefisso). Le etichette stanno tra parentesi quadre: i due punti li usano gli organizzatori nei loro testi e creerebbero confusione."""
     righe: list[str] = ["[Categorie ammesse] " + etichetta_categorie(evento)]
@@ -454,7 +467,10 @@ def descrizione_evento(evento: Evento) -> str:
     if evento.organizzatore:
         righe.append(f"[Organizzatore] {evento.organizzatore}")
     if evento.scadenza_iscrizione:
-        righe.append(f"[Scadenza iscrizioni] {formatta_data_it(evento.scadenza_iscrizione)}")
+        riga = f"[Scadenza iscrizioni] {formatta_data_it(evento.scadenza_iscrizione)}"
+        if e_gara_federale(evento):
+            riga += f" ({TESTO_ISCRIZIONE_FEDERALE})"
+        righe.append(riga)
     if evento.note:
         righe.append(f"[Informazioni] {evento.note}")
     for etichetta, indirizzo in collegamenti_descrizione(evento):
