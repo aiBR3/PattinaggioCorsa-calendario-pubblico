@@ -1498,14 +1498,14 @@
   url_ufficiale: "https://www.pattiniamolitalia.it/eventi/"
   url_iscrizione: ""
   scadenza_iscrizione: ""
-  stato: annunciato
+  stato: da_verificare
   fonti:
     - url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics#02g00ktcn98h6slo04b2b264hk@google.com
       letto_il: 2026-11-22
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Dubbio per il proprietario: il Weissensee è un lago alpino e l'uscita è a febbraio, potrebbe essere pattinaggio su ghiaccio; il titolo non lo dice. Nell'ultima parte del titolo ci sono il nome di una persona e una sigla, non copiati."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il Weissensee è un lago alpino e l'uscita è a febbraio: potrebbe essere pattinaggio su ghiaccio, ma il titolo non lo dice e nella fonte, riletta il 2026-12-01, l'evento non ha descrizione; per questo è `da_verificare` e non `escluso`, che vorrebbe una prova (decisione del proprietario, 2026-12-01). Nell'ultima parte del titolo ci sono il nome di una persona e una sigla, non copiati."
 
 - id: 2027-03-21-pattinata-assago-pavia-mi
   nome: "Pattinata – Assago Pavia"
@@ -1697,7 +1697,7 @@
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo l'ultima parte è 'Pincio': gruppo o luogo, da chiarire; organizzatore lasciato vuoto."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo l'ultima parte è 'Pincio': gruppo o luogo; organizzatore lasciato vuoto (decisione del proprietario, 2026-12-01)."
 
 - id: 2027-04-17-laquila-internazionali-ditalia-open-indoor
   nome: "Internazionali d'Italia Open Indoor - VII Memorial Romano Maria Cacciani"
@@ -2511,7 +2511,7 @@
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nella fonte è scritto 'Patinata Etnea': corretto in 'Pattinata', da confermare."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nella fonte è scritto 'Patinata Etnea': corretto in 'Pattinata' (accettato dal proprietario, 2026-12-01)."
 
 - id: 2027-09-04-pattinata-francigena-to
   nome: "Pattinata – Francigena"
@@ -2626,7 +2626,7 @@
   verificato_il: 2026-11-22
   prova: "Non è una pattinata: nel calendario di Pattiniamo l'Italia, letto il 2026-11-22, l'evento è intitolato 'Berlino Maraton', senza la sigla PPUG, ed è una gara. Le gare di Berlino si leggono dalla fonte scc-events-calendario."
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Indizio, non prova: la fonte mette la maratona di Berlino al 25/09/2027, mentre il programma ufficiale letto finora non elenca l'inline (punto aperto 'Estero' di appunti/decisioni.md)."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Indizio, non prova: la fonte mette la maratona di Berlino al 25/09/2027, mentre il programma ufficiale letto finora non elenca l'inline (punto aperto 'Estero' di appunti/stato.md)."
 
 - id: 2027-09-25-pollenza-memorial-gilda-leoperdi-trofeo
   nome: "XII Memorial Gilda Leoperdi - 2° Trofeo Città di Pollenza"
@@ -2741,7 +2741,7 @@
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il titolo dice solo 'Halloween Bologna Roller': luogo ricavato dal nome del gruppo, da confermare."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il titolo dice solo 'Halloween Bologna Roller': luogo ricavato dal nome del gruppo, scritto nel titolo (accettato dal proprietario, 2026-12-01)."
 
 - id: 2027-11-01-pattinata-tutti-santi-bologna-roller
   nome: "Pattinata – Tutti i Santi"
@@ -2764,7 +2764,7 @@
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il titolo dice solo 'Tutti i Santi di Bologna Roller': luogo ricavato dal nome del gruppo, da confermare."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il titolo dice solo 'Tutti i Santi di Bologna Roller': luogo ricavato dal nome del gruppo, scritto nel titolo (accettato dal proprietario, 2026-12-01)."
 
 - id: 2027-11-06-pattinata-meeting-pattiniamo-litalia
   nome: "Meeting Pattiniamo l'Italia"
