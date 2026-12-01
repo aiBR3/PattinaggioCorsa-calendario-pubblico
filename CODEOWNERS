@@ -1,6 +1,6 @@
 * @aiBR3
 
-# Eccezione (decisione 2026-11-17, appunti/decisioni.md): i file che la raccolta del lunedì e l'arricchimento del martedì scrivono ogni settimana non hanno un responsabile, così la loro pull request non resta bloccata.
+# Eccezione (decisione 2026-11-17, appunti/decisioni.md): i file che la raccolta e l'arricchimento scrivono ogni settimana non hanno un responsabile, così la loro pull request non resta bloccata.
 /dati/eventi.yaml
 /dati/societa.yaml
 /dati/segnalazioni.yaml
