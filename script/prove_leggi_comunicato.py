@@ -2,8 +2,8 @@
 """
 prove_leggi_comunicato.py — prove automatiche di leggi_comunicato.py su PDF costruiti.
 
-Non legge la rete e non tocca dati/comunicati.yaml: costruisce piccoli PDF di prova, risposte finte del sito e file temporanei. Protegge la decisione del 2026-11-26:
-  - si leggono solo i comunicati elencati in dati/comunicati.yaml, e l'indirizzo viene da lì;
+Non legge la rete e non tocca dati/fisr_comunicati.yaml: costruisce piccoli PDF di prova, risposte finte del sito e file temporanei. Protegge la decisione del 2026-11-26:
+  - si leggono solo i comunicati elencati in dati/fisr_comunicati.yaml, e l'indirizzo viene da lì;
   - la risposta deve arrivare da www.fisr.it ed essere davvero un PDF, entro la dimensione massima;
   - un PDF senza testo, cifrato o illeggibile dà un errore chiaro, mai un testo vuoto;
   - email e telefoni riconoscibili dalla forma escono oscurati, mentre date, orari e distanze restano;
@@ -173,7 +173,7 @@ def principale() -> int:
     # --- 4. Il programma intero ---------------------------------------------------------------------------------------
     with tempfile.TemporaryDirectory() as temporanea:
         cartella = Path(temporanea)
-        file = cartella / "comunicati.yaml"
+        file = cartella / "fisr_comunicati.yaml"
         file.write_text(c.emetti_file({"primo_anno": 2026, "comunicati": [COMUNICATO]}), encoding="utf-8")
         salvato = cartella / "13287.pdf"
         salvato.write_bytes(pdf)

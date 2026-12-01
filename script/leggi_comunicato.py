@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-leggi_comunicato.py — il testo di un comunicato ufficiale FISR elencato in dati/comunicati.yaml.
+leggi_comunicato.py — il testo di un comunicato ufficiale FISR elencato in dati/fisr_comunicati.yaml.
 
 I comunicati sono PDF. Questo script ne scarica uno, controlla che sia davvero un PDF della pagina dei comunicati di www.fisr.it e ne stampa il testo, pagina per pagina, sullo standard output. Serve a chi lavora un comunicato (decisione del proprietario del 2026-11-26): così il testo arriva sempre dallo stesso strumento, con gli stessi controlli.
 
 Uso:
 
-    python3 script/leggi_comunicato.py ID_SCARICAMENTO [--comunicati dati/comunicati.yaml] [--pdf FILE.pdf]
-        ID_SCARICAMENTO è il numero del comunicato in dati/comunicati.yaml: l'indirizzo si prende da lì, non si passa a mano. --pdf legge un file già scaricato invece della rete (prove automatiche e controlli a mano).
+    python3 script/leggi_comunicato.py ID_SCARICAMENTO [--comunicati dati/fisr_comunicati.yaml] [--pdf FILE.pdf]
+        ID_SCARICAMENTO è il numero del comunicato in dati/fisr_comunicati.yaml: l'indirizzo si prende da lì, non si passa a mano. --pdf legge un file già scaricato invece della rete (prove automatiche e controlli a mano).
 
 Che cosa controlla, fermandosi con un messaggio chiaro se qualcosa non torna:
   - il comunicato deve essere nel file, che deve rispettare il suo schema;
@@ -47,7 +47,7 @@ except ImportError:  # pragma: no cover
 
 CARTELLA_SCRIPT = Path(__file__).resolve().parent
 if not (CARTELLA_SCRIPT / "raccogli_comunicati.py").is_file():
-    sys.exit(f"Non trovo raccogli_comunicati.py in {CARTELLA_SCRIPT}: questo script ne riusa la lettura di dati/comunicati.yaml")
+    sys.exit(f"Non trovo raccogli_comunicati.py in {CARTELLA_SCRIPT}: questo script ne riusa la lettura di dati/fisr_comunicati.yaml")
 sys.path.insert(0, str(CARTELLA_SCRIPT))
 
 import raccogli_comunicati  # noqa: E402 — va importato dopo aver aggiunto la cartella degli script al percorso
@@ -185,9 +185,9 @@ def componi_uscita(comunicato: dict, pagine: list[str], totale_pagine: int, tron
 
 
 def principale(argomenti: list[str] | None = None) -> int:
-    analizzatore = argparse.ArgumentParser(description="Stampa il testo di un comunicato ufficiale FISR elencato in dati/comunicati.yaml")
-    analizzatore.add_argument("id_scaricamento", help="il numero del comunicato in dati/comunicati.yaml")
-    analizzatore.add_argument("--comunicati", type=Path, default=Path("dati/comunicati.yaml"))
+    analizzatore = argparse.ArgumentParser(description="Stampa il testo di un comunicato ufficiale FISR elencato in dati/fisr_comunicati.yaml")
+    analizzatore.add_argument("id_scaricamento", help="il numero del comunicato in dati/fisr_comunicati.yaml")
+    analizzatore.add_argument("--comunicati", type=Path, default=Path("dati/fisr_comunicati.yaml"))
     analizzatore.add_argument("--pdf", type=Path, default=None, help="legge il PDF da questo file invece che dalla rete")
     opzioni = analizzatore.parse_args(argomenti)
     try:

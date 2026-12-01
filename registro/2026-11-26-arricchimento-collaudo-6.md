@@ -26,7 +26,7 @@ Scopo: vedere se l'agente del martedì applica come scritta la procedura nuova d
 | Nota pubblica con la data vecchia (caso B) | tolta solo quella frase, modifica scritta nelle note interne | così; le altre due frasi della nota sono rimaste |
 | Sito di un altro soggetto nel registro (caso D) | `sito` e `stato_sito` invariati, annotazione e dubbio | così |
 | Ricerche già fatte (caso C) | riportate nella frase nuova | `(precedenti del 2026-11-06: …)` |
-| Procedura in un file a parte | letta, perché c'erano comunicati `nuovo` | `agenti/comunicati.md` è nell'elenco dei file letti, dopo `dati/comunicati.yaml` |
+| Procedura in un file a parte | letta, perché c'erano comunicati `nuovo` | `agenti/comunicati.md` è nell'elenco dei file letti, dopo `dati/fisr_comunicati.yaml` |
 
 Validatori (`raccogli_comunicati.py verifica`, `raccogli_segnalazioni.py verifica`, `raccogli_societa.py --solo-verifica`, `genera_ics.py`) riusciti sullo stato finale. `main` non toccato, nessuna data, nome o `id` cambiato dall'agente.
 
