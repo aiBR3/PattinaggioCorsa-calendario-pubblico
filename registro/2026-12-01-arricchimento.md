@@ -38,3 +38,11 @@ Voci nuove non lavorate: `2027-05-16-terni-memorial` (`escluso` dal regolamento 
 ## Errori
 
 Nessuno (un primo scaricamento dei regolamenti 7073 e 7102 non ha scritto il file; riuscito al secondo tentativo).
+
+## Revisione a mano della PR #111 (2026-12-01)
+
+Fatta da Claude su richiesta del proprietario, dopo il lavoro dell'agente.
+
+- `2027-04-17-laquila-internazionali-ditalia-open-indoor` (dubbio 2): aggiunto `7 giri in linea` a `distanze`, come nel regolamento 7073 riletto il 2026-12-01, e portato a quel giorno il suo `letto_il`. Corretto in `note_interne` il motivo per cui la frase sul sabato mattina resta nelle `note`: sta anche nel regolamento della nuova edizione (il 17/04/2027 è il primo giorno di gara, mentre prima il sabato era il secondo).
+- `2027-07-03-cantu-trofeo-cantu-bcc-cantu` e società `651` (dubbio 3): il nome esteso dell'organizzatore era già nel registro e sta nel regolamento 7102. Tolti dalle `note_interne` della voce e dalle `note` della società il nome con «Cra-Bcc» e la frazione dell'impianto, presi da un articolo che la regola 10 permette di aprire solo per leggere il nome. Restano scritte le ricerche fatte e la pagina aperta.
+- Non correggibile a posteriori: l'agente ha fatto un solo commit alla fine, invece di salvare anche dopo i comunicati come chiede la tabella "Limiti". Con quattro elementi lavorati non ha fatto differenza.
