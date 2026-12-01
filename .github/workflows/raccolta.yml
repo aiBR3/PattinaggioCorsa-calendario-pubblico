@@ -273,6 +273,8 @@ jobs:
           git add dati/segnalazioni.yaml
           if [ -f "registro/${OGGI}-segnalazioni.md" ]; then git add "registro/${OGGI}-segnalazioni.md"; fi
           git add dati/fisr_comunicati.yaml
+          # La memoria dei programmi dei regolamenti non conta tra le novità (un programma cambiato ha già scritto in eventi.yaml): entra solo con la PR.
+          git add dati/fisr_programmi_gare.yaml
           if [ -f "registro/${OGGI}-comunicati.md" ]; then git add "registro/${OGGI}-comunicati.md"; fi
           git commit -m "Aggiunge gare e pattinate trovate il ${OGGI}" \
             -m "Raccolta settimanale automatica (workflow raccolta.yml): gare di fisr.info dal ${DATA_MINIMA}, regolamenti di gara ${SCANSIONE_DA}-${SCANSIONE_A}; pattinate dal calendario di Pattiniamo l'Italia; comunicati ufficiali FISR nuovi elencati in dati/fisr_comunicati.yaml. Le voci esistenti sono state toccate solo per ciò che i rapporti elencano: promozioni e regolamenti cambiati (gare), date, titoli e annullamenti cambiati nella fonte (pattinate)."
@@ -290,7 +292,7 @@ jobs:
             echo
             echo "## Cosa resta in dubbio"
             echo
-            echo "Tutto ciò che il rapporto elenca come \`da_verificare\`, sotto \"Da controllare a mano prima del merge\" o come differenza rispetto a voci esistenti."
+            echo "Tutto ciò che il rapporto elenca come \`da_verificare\`, sotto \"Da controllare a mano prima del merge\", sotto \"Programmi Master/Amatori cambiati\" (la prova la rilegge l'agente del martedì) o come differenza rispetto a voci esistenti."
             echo
             echo "## Rapporto di conversione"
             echo

@@ -12,9 +12,13 @@ Esce con 0 se tutte le prove passano, con 1 alla prima che fallisce (dopo averle
 
 from __future__ import annotations
 
+import contextlib
 import copy
 import importlib.util
+import io
+import json
 import sys
+import tempfile
 from pathlib import Path
 
 PERCORSO_SCRIPT = Path(__file__).resolve().parent / "converti_fisr.py"
@@ -28,7 +32,8 @@ specifica.loader.exec_module(convertitore)
 
 FUNZIONI_ATTESE = ("costruisci_evento", "corrisponde_esistente", "promuovi", "aggiorna_dal_regolamento",
                    "segnala_possibili_doppioni", "emetti_evento", "numeri_regolamento", "aggiorna_nome", "normalizza_nome",
-                   "aggiungi_a_note_interne", "coda_arricchimento")
+                   "aggiungi_a_note_interne", "coda_arricchimento", "righe_del_programma", "descrivi_cambio_programma",
+                   "carica_programmi", "emetti_programmi", "verifica_programmi", "principale")
 mancanti = [nome for nome in FUNZIONI_ATTESE if not callable(getattr(convertitore, nome, None))]
 if mancanti:
     sys.exit(f"converti_fisr.py non ha più le funzioni {mancanti}: le prove vanno aggiornate insieme allo script")
@@ -239,6 +244,73 @@ def principale() -> int:
     nuova = voce_scritta(c.costruisci_evento(riga_finta("2027-03-20", titolo="Pattinata Prova Trofeo"), None, "2026-11-16"))
     segnalazioni = c.segnala_possibili_doppioni([nuova], [pattinata], set(), "2027-01-01")
     verifica("16. una pattinata non viene segnalata come gara sparita dalla lista", segnalazioni == [] and pattinata == prima, segnalazioni)
+
+    # 17-23. Programma cambiato senza che cambino date, scadenza o categorie (decisione 2026-12-01): giri completi dello script in una cartella temporanea
+    def regolamento_con_righe(numero: str, righe: list[tuple[str, str, str, str]]) -> dict:
+        regolamento = regolamento_finto(numero, ["MASTER OVER 30"])
+        regolamento["righe_programma"] = [{"categoria": a, "sesso": b, "distanza": d, "tipo": t} for a, b, d, t in righe]
+        return regolamento
+
+    programma_base = [("MASTER OVER 30", "F", "3000 m", "punti"), ("MASTER OVER 30", "M", "3000 m", "punti"), ("ALLIEVI", "M", "1000 m", "sprint")]
+    with tempfile.TemporaryDirectory() as cartella:
+        cartella = Path(cartella)
+        eventi, programmi, raccolta = cartella / "eventi.yaml", cartella / "fisr_programmi_gare.yaml", cartella / "raccolta.json"
+        voce = voce_scritta(c.costruisci_evento(riga_finta(), regolamento_con_righe("9100", programma_base), "2026-11-01"))
+        # la seconda gara è futura alla prima lettura e passata dalla terza: la sua voce di memoria deve sparire
+        regolamento_breve = regolamento_finto("9101", ["MASTER OVER 30"], dal="2026-11-25", al="2026-11-25", entro="2026-11-20")
+        regolamento_breve["denominazione"] = "Gara Breve"
+        passata = voce_scritta(c.costruisci_evento(riga_finta("2026-11-25", titolo="Gara Breve"), regolamento_breve, "2026-11-01"))
+        eventi.write_text("# prova\n\n" + "\n".join(c.emetti_evento(v) for v in (passata, voce)), encoding="utf-8")
+
+        def giro(letto_il: str, righe_programma: list[tuple[str, str, str, str]]) -> tuple[int, str]:
+            raccolta.write_text(json.dumps({"generato_il": letto_il + "T06:00:00+00:00", "fonte": "prova", "filtro_da": "2026-11-01",
+                                            "righe": [riga_finta()], "regolamenti_scansione": [regolamento_con_righe("9100", righe_programma), regolamento_breve]}), encoding="utf-8")
+            uscita = io.StringIO()
+            with contextlib.redirect_stdout(uscita), contextlib.redirect_stderr(io.StringIO()):
+                codice = c.principale(["--raccolta", str(raccolta), "--eventi", str(eventi), "--programmi", str(programmi), "--scrivi"])
+            return codice, uscita.getvalue()
+
+        def voce_letta() -> dict:
+            return next(v for v in c.yaml.safe_load(eventi.read_text(encoding="utf-8")) if str(v["id"]) == voce["id"])
+
+        codice, rapporto = giro("2026-11-16", programma_base)
+        memoria = c.carica_programmi(programmi)
+        verifica("17. primo carico: il programma si registra senza segnalazioni", codice == 0 and list(memoria) == ["9100", "9101"] and "Aggiornata il" not in str(voce_letta().get("note_interne")) and "primo carico" in rapporto, (codice, memoria))
+        verifica("17. il file scritto supera la verifica", c.verifica_programmi(programmi) == 0)
+        voce_prima = voce_letta()
+        codice, _ = giro("2026-11-23", list(reversed(programma_base)))
+        verifica("18. stesse righe in un altro ordine: nessun cambiamento, letto_il resta quello della prima lettura", codice == 0 and voce_letta() == voce_prima and c.carica_programmi(programmi)["9100"]["letto_il"] == "2026-11-16")
+        cambiato = [r for r in programma_base if r[1] != "M"] + [("MASTER OVER 30", "M", "5000 m", "eliminazione")]
+        codice, rapporto = giro("2026-11-30", cambiato)
+        dopo = voce_letta()
+        nota = str(dopo.get("note_interne"))
+        verifica("19. programma cambiato: la frase che l'arricchimento riconosce, con le righe tolte e aggiunte",
+                 codice == 0 and "Aggiornata il 2026-11-30 da converti_fisr.py, il regolamento di gara id_manif 9100 è cambiato: programma Master/Amatori cambiato" in nota
+                 and "'MASTER OVER 30 | M | 3000 m | punti'" in nota and "'MASTER OVER 30 | M | 5000 m | eliminazione'" in nota and "ALLIEVI" not in nota, nota)
+        verifica("19. prova, distanze, stato e verificato_il non cambiano", all(dopo.get(campo) == voce_prima.get(campo) for campo in ("prova", "distanze", "stato", "categorie", "verificato_il", "data_inizio")), dopo)
+        verifica("19. il rapporto lo elenca nella sua sezione, non tra i regolamenti cambiati", "## Programmi Master/Amatori cambiati (prova e distanze non toccate, decide chi rivede): 1" in rapporto and "## Regolamenti cambiati (voci aggiornate, prima → dopo): 0" in rapporto, rapporto)
+        memoria = c.carica_programmi(programmi)
+        verifica("19. la memoria tiene la lettura nuova e toglie la gara passata", list(memoria) == ["9100"] and memoria["9100"]["letto_il"] == "2026-11-30", memoria)
+        codice, _ = giro("2026-12-07", cambiato)
+        verifica("20. una seconda lettura uguale non riscrive la frase", codice == 0 and str(voce_letta().get("note_interne")) == nota)
+        # 21. un regolamento non letto in questa raccolta (sito irraggiungibile) resta in memoria, finché la gara non è passata
+        raccolta_senza = json.loads(raccolta.read_text(encoding="utf-8"))
+        raccolta_senza["generato_il"], raccolta_senza["regolamenti_scansione"] = "2026-12-14T06:00:00+00:00", []
+        raccolta.write_text(json.dumps(raccolta_senza), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            codice = c.principale(["--raccolta", str(raccolta), "--eventi", str(eventi), "--programmi", str(programmi), "--scrivi"])
+        verifica("21. regolamento non letto: la memoria resta com'era", codice == 0 and c.carica_programmi(programmi) == memoria)
+        # 22. file ritoccato a mano o rovinato: lo script si ferma senza scrivere eventi.yaml
+        testo_eventi = eventi.read_text(encoding="utf-8")
+        programmi.write_text(programmi.read_text(encoding="utf-8").replace('id_manif: "9100"', "id_manif: 9100"), encoding="utf-8")
+        codice, _ = giro("2026-12-21", programma_base)
+        verifica("22. file non valido: si ferma e non scrive eventi.yaml", codice == 1 and eventi.read_text(encoding="utf-8") == testo_eventi)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            verifica("22. --solo-verifica-programmi lo segnala", c.principale(["--solo-verifica-programmi", "--programmi", str(programmi)]) == 1)
+    # 23. righe con testo strano nel regolamento: nel file entrano sempre valide
+    strano = regolamento_con_righe("9102", [("MASTER | OVER 30", "F\n", "x" * 200, ""), ("ALLIEVI", "M", "1000 m", "sprint")])
+    righe = c.righe_del_programma(strano)
+    verifica("23. separatore e lunghezze corretti, solo righe Master/Amatori", len(righe) == 1 and righe[0].count(" | ") == 3 and bool(c.ESPRESSIONE_RIGA_PROGRAMMA.fullmatch(righe[0])), righe)
 
     superate = sum(esiti)
     print(f"\n{superate}/{len(esiti)} prove superate")
