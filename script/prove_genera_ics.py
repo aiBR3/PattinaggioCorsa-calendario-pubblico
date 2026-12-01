@@ -178,6 +178,23 @@ def prova_i_link_chiudono_la_descrizione() -> None:
     uguale(righe[0], "[Categorie ammesse] Master", "prima riga della descrizione")
 
 
+def riga_scadenza(**modifiche) -> str:
+    """La riga della scadenza nella descrizione, o stringa vuota se non c'è."""
+    evento, _ = evento_valido(**modifiche)
+    return next((riga for riga in genera_ics.descrizione_evento(evento).split("\n") if riga.startswith("[Scadenza iscrizioni]")), "")
+
+
+def prova_iscrizione_alle_gare_federali() -> None:
+    frase = f"[Scadenza iscrizioni] 20/05/2027 ({genera_ics.TESTO_ISCRIZIONE_FEDERALE})"
+    uguale(riga_scadenza(scadenza_iscrizione="2027-05-20"), frase, "gara della lista federale")
+    uguale(riga_scadenza(scadenza_iscrizione="2027-05-20", fonti=fonti(REGOLAMENTO)), frase, "gara con il solo regolamento tra le fonti")
+    uguale(riga_scadenza(scadenza_iscrizione="2027-05-20", url_ufficiale=ALTRO_REGOLAMENTO, fonti=fonti(ORGANIZZATORE)), frase, "gara con il regolamento come link principale")
+    uguale(riga_scadenza(scadenza_iscrizione="2027-05-20", fonti=fonti("https://www.fisr.it/corsa/comunicati-ufficiali/category/601-2026.html?download=13652")), frase, "gara con un comunicato FISR")
+    uguale(riga_scadenza(scadenza_iscrizione="2027-05-20", fonti=fonti(ORGANIZZATORE), paese="DE", url_iscrizione=ISCRIZIONE), "[Scadenza iscrizioni] 20/05/2027", "gara estera: nessuna frase")
+    uguale(riga_scadenza(scadenza_iscrizione="2027-05-20", fonti=fonti("https://fisr.info.esempio.example/gara", "https://esempio.example/?r=www.fisr.info")), "[Scadenza iscrizioni] 20/05/2027", "indirizzi che contengono fisr.info senza esserlo")
+    uguale(riga_scadenza(), "", "gara federale senza scadenza: nessuna riga")
+
+
 def testo_yaml(voce: dict) -> str:
     righe = []
     for indice, (chiave, valore) in enumerate(voce.items()):
@@ -198,7 +215,7 @@ def testo_yaml(voce: dict) -> str:
 
 def prova_file_ics_per_intero() -> None:
     voci = [
-        voce_grezza(id="2027-05-28-prova-con-due-link", nome="Gara con due link", url_ufficiale=ORGANIZZATORE,
+        voce_grezza(id="2027-05-28-prova-con-due-link", nome="Gara con due link", url_ufficiale=ORGANIZZATORE, scadenza_iscrizione="2027-05-20",
                     fonti=fonti(LISTA, REGOLAMENTO, ORGANIZZATORE)),
         voce_grezza(id="2027-05-28-prova-con-il-solo-regolamento", nome="Gara con il solo regolamento", url_ufficiale=ALTRO_REGOLAMENTO,
                     fonti=fonti(LISTA, ALTRO_REGOLAMENTO)),
@@ -222,6 +239,8 @@ def prova_file_ics_per_intero() -> None:
     uguale(str(due_link.get("description")).split("\n")[-2:], [f"[URL] {ORGANIZZATORE}", f"[Regolamento FISR] {REGOLAMENTO}"],
            "ultime righe della descrizione riletta dal file (due link)")
     uguale(str(due_link.get("url")), ORGANIZZATORE, "proprietà URL riletta dal file (due link)")
+    if f"[Scadenza iscrizioni] 20/05/2027 ({genera_ics.TESTO_ISCRIZIONE_FEDERALE})" not in str(due_link.get("description")).split("\n"):
+        raise AssertionError("nella descrizione riletta dal file manca la frase sulle iscrizioni accanto alla scadenza")
 
     solo_regolamento = eventi["Gara con il solo regolamento"]
     uguale(str(solo_regolamento.get("description")).split("\n")[-1], f"[Regolamento FISR] {ALTRO_REGOLAMENTO}",
@@ -279,6 +298,7 @@ PROVE = [
     prova_due_regolamenti_diversi,
     prova_indirizzo_che_somiglia_a_un_regolamento,
     prova_i_link_chiudono_la_descrizione,
+    prova_iscrizione_alle_gare_federali,
     prova_file_ics_per_intero,
     prova_paese_fuori_perimetro_solo_per_le_voci_escluse,
     prova_pattinata_annunciata,
