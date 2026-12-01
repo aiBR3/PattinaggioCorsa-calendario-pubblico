@@ -365,3 +365,11 @@ comunicati:
     url: "https://www.fisr.it/corsa/comunicati-ufficiali/category/601-2026.html?download=13602"
     stato: storico
     esito: ""
+
+  - id_scaricamento: 13650
+    anno: 2026
+    pubblicato_il: 2026-11-27
+    titolo: "CU 49 NEXT GENERATION IL FUTURO DEL PATTINAGGIO CORSA PARTE DAI GIOVANI"
+    url: "https://www.fisr.it/corsa/comunicati-ufficiali/category/601-2026.html?download=13650"
+    stato: non_pertinente
+    esito: "Letto il 2026-12-01: progetto di stage tecnici per le categorie Ragazzi 12 e Ragazzi, nessuna gara né Master o Amatori."
