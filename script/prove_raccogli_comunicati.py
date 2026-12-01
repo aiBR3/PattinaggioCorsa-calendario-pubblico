@@ -6,7 +6,8 @@ Non legge la rete e non tocca dati/fisr_comunicati.yaml: costruisce un indice e 
   - lo script elenca soltanto: i comunicati nuovi entrano come "nuovo" (come "storico" al primo carico), e stato ed esito scritti da chi li ha lavorati restano;
   - i titoli passano ripuliti; un titolo che cambia nella fonte riapre il comunicato già lavorato;
   - l'indirizzo della pagina di un anno si legge dall'indice; si leggono i due anni più recenti, mai uno precedente al primo anno del file;
-  - una pagina incompleta, una struttura cambiata, un link fuori posto o una quantità sospetta fermano tutto senza scrivere.
+  - una pagina incompleta, una struttura cambiata, un link fuori posto o una quantità sospetta fermano tutto senza scrivere;
+  - dopo sei anni escono dal file i comunicati già lavorati, mai quelli ancora da lavorare né quelli di un anno che si sta ancora leggendo (decisione del 2026-12-01).
 I titoli usati qui sono inventati.
 
 Uso:
@@ -276,6 +277,39 @@ def principale() -> int:
         vuoto.write_text(c.emetti_file({"primo_anno": 2026, "comunicati": []}), encoding="utf-8")
         verifica("9. un file con il primo anno e nessun comunicato è valido", c.principale(["verifica", "--comunicati", str(vuoto)]) == 0)
         verifica("9. --oggi che non è una data viene rifiutato", c.principale(["aggiorna", "--comunicati", str(vuoto), "--cartella-pagine", str(pagine), "--oggi", "lunedì"]) == 1)
+
+        # --- 10. Comunicati vecchi: dopo sei anni escono quelli già lavorati (decisione del 2026-12-01) ---------------------------
+        PERCORSI.update({anno: f"/corsa/comunicati-ufficiali/category/{700 + anno}-{anno}.html" for anno in range(2028, 2036)})
+        file.write_text(valido, encoding="utf-8")
+        lavora(13050, "abbinato", "Abbinato a 2027-05-23-provopoli-campionato-di-prova.")
+        lavora(13060, "da_decidere", "La gara non è nel calendario.")
+        del_2030, del_2031, del_2032 = [(15000, "CU 01 Comunicato del 2030", "2030-02-10")], [(15500, "CU 01 Comunicato del 2031", "2031-02-10")], [(16000, "CU 01 Comunicato del 2032", "2032-01-08")]
+        prepara({2031: 1, 2030: 1}, {2031: del_2031, 2030: del_2030})
+        codice = aggiorna("--scrivi", oggi=date(2031, 12, 29))
+        verifica("10. nel 2031 i comunicati del 2026 restano tutti", codice == 0 and sum(1 for x in c.carica_file(file)["comunicati"] if x["anno"] == 2026) == 9 and "Tolti perché" not in rapporto.read_text(encoding="utf-8"), rapporto.read_text(encoding="utf-8")[-400:])
+        lavora(15000, "non_pertinente", "Ranking.")
+        lavora(15500, "non_pertinente", "Ranking.")
+        prepara({2032: 1, 2031: 1}, {2032: del_2032, 2031: del_2031})
+        prima_della_pulizia = file.read_bytes()
+        verifica("10. senza --scrivi la pulizia sta solo nel rapporto", aggiorna(oggi=date(2032, 1, 12)) == 0 and file.read_bytes() == prima_della_pulizia and "Tolti perché pubblicati 6 o più anni fa: 8" in rapporto.read_text(encoding="utf-8"))
+        codice = aggiorna("--scrivi", oggi=date(2032, 1, 12))
+        stato = c.carica_file(file)
+        testo_rapporto = rapporto.read_text(encoding="utf-8")
+        verifica("10. nel 2032 escono i comunicati già lavorati del 2026 (storico, abbinato, non_pertinente); il da_decidere resta",
+                 codice == 0 and [(x["id_scaricamento"], x["stato"]) for x in stato["comunicati"] if x["anno"] == 2026] == [(13060, "da_decidere")], [(x["id_scaricamento"], x["anno"], x["stato"]) for x in stato["comunicati"]])
+        verifica("10. i comunicati del 2027 e degli anni dopo non si toccano", [(x["id_scaricamento"], x["stato"]) for x in stato["comunicati"] if x["anno"] > 2026] == [(13700, "nuovo"), (15000, "non_pertinente"), (15500, "non_pertinente"), (16000, "nuovo")], stato["comunicati"])
+        verifica("10. il rapporto elenca i tolti e quello rimasto da lavorare", "`13050` (2026, abbinato)" in testo_rapporto and "`13051` (2026, non_pertinente)" in testo_rapporto and "Più vecchi di 6 anni ma ancora da lavorare: 1" in testo_rapporto and "`13060` (2026, da_decidere)" in testo_rapporto, testo_rapporto[-900:])
+        verifica("10. il primo anno resta quello del primo carico, e il file supera la verifica", stato["primo_anno"] == 2026 and c.principale(["verifica", "--comunicati", str(file)]) == 0)
+        pulito = file.read_bytes()
+        verifica("10. la lettura dopo non cambia nulla", aggiorna("--scrivi", oggi=date(2032, 1, 19)) == 0 and file.read_bytes() == pulito and "Tolti perché" not in rapporto.read_text(encoding="utf-8"))
+        lavora(13060, "abbinato", "Abbinato a una voce.")
+        verifica("10. quando il da_decidere viene lavorato, esce alla lettura dopo", aggiorna("--scrivi", oggi=date(2032, 1, 26)) == 0 and all(x["anno"] > 2026 for x in c.carica_file(file)["comunicati"]) and "Tolti perché pubblicati 6 o più anni fa: 1" in rapporto.read_text(encoding="utf-8"))
+        # Un anno ancora letto non si svuota, anche se è vecchio: tolti oggi, i suoi comunicati tornerebbero come nuovi. Dalla rete non succede (la lettura dell'indice si ferma se l'anno più recente non è quello di oggi o il precedente), quindi la difesa si prova sulla funzione.
+        vecchio_ancora_letto = {"primo_anno": 2026, "comunicati": [{"id_scaricamento": 13000, "anno": 2026, "stato": "storico"}, {"id_scaricamento": 13001, "anno": 2026, "stato": "abbinato"}]}
+        pulizia = c.togli_vecchi(vecchio_ancora_letto, date(2033, 3, 7), {2026})
+        verifica("10. un anno ancora letto non si svuota", len(vecchio_ancora_letto["comunicati"]) == 2 and not pulizia["tolti"] and len(pulizia["ancora_letti"]) == 2, pulizia)
+        prepara({2033: 1, 2031: 1}, {2033: [(16500, "CU 01 Comunicato del 2033", "2033-01-08")]})
+        verifica("10. con un indice fermo a un anno vecchio la lettura si ferma prima di togliere qualcosa", c.principale(["aggiorna", "--comunicati", str(file), "--cartella-pagine", str(pagine), "--oggi", "2035-03-05", "--rapporto", str(rapporto), "--scrivi"]) == 1 and "non è stato toccato" in rapporto.read_text(encoding="utf-8"))
 
     superate = sum(esiti)
     print(f"\n{superate}/{len(esiti)} prove superate")
