@@ -24,16 +24,16 @@
   nome: "GRUPPO PATTINAGGIO SAN MINIATO"
   citta: "San Miniato (PI)"
   regione: "Toscana"
-  sito: ""
+  sito: "https://gruppopattinaggio.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Gruppo Pattinaggio San Miniato – GRUPPO PATTINAGGIO SAN MINIATO di corsa dal 1971'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Toscana 2025/26", "Campionato regionale strada Toscana 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["Campionato regionale Pista Toscana TUTTE le categorie (SAN MINIATO BASSO (PI) - 29/03/26)", "VII Memorial Moreno Guerri - Trofeo Citta' di San Miniato (San Miniato - 11/07/26 - 13/07/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Gruppo Pattinatori San Miniato pattinaggio' | '\"Gruppo Pattinaggio San Miniato\" pattinaggio corsa asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "91"
   nome_fisr: "A.H.P. PADOVA ASD"
@@ -58,16 +58,16 @@
   nome: "ASD SKATING CLUB ROVIGO"
   citta: ""
   regione: "Veneto"
-  sito: ""
+  sito: "https://www.skatingclubrovigo.it/"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Skating Club Rovigo'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO PROVINCIALE PD/RO/VR PISTA G/E/R12/R (ROVIGO - 15/03/26)", "40 MEMORIAL NAZIONALE ARTURO PONZETTI (ROVIGO - 02/05/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Skating Club Rovigo pattinaggio' | '\"skating club rovigo\" pattinaggio corsa asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "111"
   nome_fisr: "ADHP GRUPPO COSMO"
@@ -75,15 +75,15 @@
   nome: "ADHP Gruppo Cosmo Noale"
   citta: "Noale (VE)"
   regione: "Veneto"
-  sito: ""
+  sito: "https://www.adhpgruppocosmonoale.it"
   social: "https://www.instagram.com/adhp_gruppo_cosmo_noale/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati: gruppocosmonoaleice.com è dell'A.S.D. Gruppo Cosmo Noale Ice, società distinta (il Comune di Noale elenca separatamente 'A"
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Homepage - ADHP Gruppo Cosmo Noale'; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO PROVINCIALE TV/VE/VI PISTA G/E/R12/R (NOALE (VE) - 07/03/26)", "TROFEO CITTA' DI NOALE (NOALE (VE) - 25-26/04/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "113"
@@ -93,15 +93,15 @@
   citta: ""
   regione: "Veneto"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/asdpattinatorimarghera/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pattinatori Marghera pattinaggio' | '\"Pattinatori Marghera\" pattinaggio corsa asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "133"
   nome_fisr: "A.S.D.G.P.SAVONESI"
@@ -110,15 +110,15 @@
   citta: ""
   regione: "Liguria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/gpsavonesipattinaggiosavona/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Liguria 2025/26", "Campionato regionale strada Liguria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["Campionato Provinciale Pista IM/SP/SV categorie G/E (Savona (SV) - 22/03/2026)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'G.P. Savonesi pattinaggio' | '\"Savonesi\" pattinaggio corsa asd Savona'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "140"
   nome_fisr: "A.S.D.GRUPPO ROTELL.CO MANDURIA"
@@ -127,15 +127,15 @@
   citta: ""
   regione: "Puglia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/asdgrupporotellisticomanduriaARIANO/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Puglia 2025/26", "Campionato regionale strada Puglia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Gruppo Rotellistico Manduria pattinaggio' | '\"gruppo rotellistico\" Manduria pattinaggio corsa asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "173"
   nome_fisr: "S.CLUB COMINA"
@@ -178,15 +178,15 @@
   citta: ""
   regione: "Veneto"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/PattinatoriSSiro/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE INDOOR VENETO/FRIULI VENEZIA GIULIA G/E (BAGNOLI DI SOPRA (PD) - 08/02/26)", "35^ TROFEO COMUNE DI BAGNOLI di SOPRA- MEMORIAL GUERRINO MAGGIO E MARTA VANZETTO-TAPPA GPG (BAGNOLI DI SOPRA (PD) - 13/09/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pattinatori San Siro pattinaggio' | '\"Pattinatori San Siro\" pattinaggio corsa asd' | '\"Pattinatori San Siro\" Bagnoli pattinaggio facebook'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "218"
   nome_fisr: "PATT.CARONNO PERT."
@@ -194,16 +194,16 @@
   nome: "A.S.D. Pattinaggio Caronno Pertusella"
   citta: "Caronno Pertusella (VA)"
   regione: "Lombardia"
-  sito: ""
+  sito: "https://www.pattinaggiocaronno.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'ASD Pattinaggio Caronno Pertusella - Scuola Di Pattinaggio'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pattinaggio Caronno Pertusella' | '\"pattinaggio caronno pertusella\" asd sito'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "264"
   nome_fisr: "U.S.INVICTA SKATE"
@@ -245,16 +245,16 @@
   nome: "POLISPORTIVA BELLUSCO"
   citta: ""
   regione: "Lombardia"
-  sito: ""
+  sito: "https://www.pattinaggiobellusco.com"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Pattinaggio Bellusco - la Tua Destinazione per lo Sport sulle Rotelle!'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO ITALIANO PISTA A/J/S (BELLUSCO (MB) - 26-29 GIUGNO 2026)", "CAMPIONATO PROVINCIALE PISTA BG/BS/CO/CR/LC/MB/MI/VA cat. A/J/S/M (BELLUSCO - 19/04/26)", "CAMPIONATO REGIONALE PISTA LOMBARDIA cat. A/J/S/M (BELLUSCO - 12/04/26)", "25 TROFEO LORENZO BRIONI (BELLUSCO - 30/05/26 - 31/05/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Polisportiva Bellusco pattinaggio' | '\"Polisportiva Bellusco\" pattinaggio corsa asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "312"
   nome_fisr: "SKATING CLUB JESI"
@@ -279,16 +279,16 @@
   nome: ""
   citta: ""
   regione: "Marche"
-  sito: ""
+  sito: "https://www.seigiornisantamarianuova.com"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: '6 Giorni Rotellistica Santa Maria Nuova'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["6 GIORNI INTERNATIONAL 2026 (SANTA MARIA NUOVA (AN) - 6 - 9 AGOSTO 2026)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Santa Maria Nuova pattinaggio corsa Marche' | '\"santa maria nuova\" pattinaggio asd società rotellistica'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "371"
   nome_fisr: "NUOVO CIRC. PATT.RI"
@@ -314,15 +314,15 @@
   citta: ""
   regione: "Liguria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/rotellisticaventimigliese/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Liguria 2025/26", "Campionato regionale strada Liguria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Rotellistica Ventimigliese pattinaggio' | '\"Rotellistica Ventimigliese\" Ventimiglia'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "561"
   nome_fisr: "ANSPI POL.S.NAZARIO"
@@ -331,14 +331,14 @@
   citta: "Varazze"
   regione: "Liguria"
   sito: ""
-  social: "https://www.facebook.com/polisportivasannazario.varazze/"
+  social: "https://www.facebook.com/asdpattinaggiovarazze/"
   stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (fisr.it, ivg.it, registro CONI); pagina Facebook dal risultato con titolo 'Polisportiva San Nazario Varazze'."
+  fonte_sito: "indicato dal proprietario il 2026-12-02, al posto della pagina trovata con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Liguria 2025/26", "Campionato regionale strada Liguria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["Campionato Regionale Pista Liguria Categorie R12/R/A/J/S (Genova Pegli (GE) - 29/03/2026)", "Campionato Regionale Pista Liguria categorie G/E (Varazze (SV) - 28/03/2026)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "581"
@@ -347,16 +347,16 @@
   nome: ""
   citta: ""
   regione: "Veneto"
-  sito: ""
+  sito: "https://www.pattinaggiolegnago.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'A.S.D. Pattinaggio Legnago Codice FISR 581'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pattinaggio Legnago pattinatori asd' | '\"pattinaggio legnago\" pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "589"
   nome_fisr: "SPEED SKATING CASSANO"
@@ -365,15 +365,15 @@
   citta: ""
   regione: "Lombardia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=61586270780675"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO PROVINCIALE STRADA BG/BS/CO/CR/LC/MI/VA/MB cat. A/J/S/M (CASSANO D'ADDA - 15/03/26)", "16 GRAN PRIX CASSANO D'ADDA (CASSANO D'ADDA - 19/09/26 - 20/09/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Speed Skating Cassano pattinaggio' | '\"Speed Skating Cassano\" d'Adda pattinaggio corsa' | '\"Speed Skating Cassano\" pattinaggio'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "651"
   nome_fisr: "G.P.MOBILI CANTU'"
@@ -381,16 +381,16 @@
   nome: "GRUPPO PATTINATORI MOBILI CANTU'"
   citta: ""
   regione: "Lombardia"
-  sito: ""
+  sito: "https://www.gpmobilicantu.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_da_verificare"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: la pagina si carica con JavaScript e dalla shell non arriva testo che confermi nome e pattinaggio"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE STRADA LOMBARDIA CAT. A/J/S/M (CANTU' - 29 MARZO 2026)", "47 TROFEO CITTA' DI CANTU' (CANTU' - 04/07/26 - 05/07/26)"]
-  ultimo_controllo: 2026-12-01
-  note: "Ricerca web del 2026-12-01 senza esito; ricerche: 'Trofeo Città di Cantù 2027 pattinaggio corsa' | '«Trofeo Città di Cantù» inline pattinaggio corsa Toto Caimi' | '«Pattinatori Mobili Cantù» Cra Bcc pattinaggio' (precedenti del 2026-11-06: 'Gruppo Pattinatori Mobili Cantù pattinaggio' | '\"Mobili Cantù\" pattinatori Cantù pattinaggio corsa'). Il nome esteso sta anche nel regolamento di gara 7102 (2026-12-01)."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "696"
   nome_fisr: "OLIMPIADE PATT. SR"
@@ -415,15 +415,15 @@
   nome: "A.S.DIL. PADERNESE"
   citta: ""
   regione: "Lombardia"
-  sito: ""
+  sito: "https://www.aspadernese.it"
   social: "https://www.instagram.com/asd_padernese/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Le due ricerche dedicate non hanno dato nulla; la pagina Instagram col titolo \"ASD.Padernese\" è comparsa tra i risultati della ricerca \"asd castorina\" pattinagg"
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'A.S.D. Padernese – At the speed of passion!'; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["XIX TROFEO DI PRIMAVERA (PADERNO D'ADDA - 06/04/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "728"
@@ -449,16 +449,16 @@
   nome: "ASD PATTINATORI SPINEA"
   citta: ""
   regione: "Veneto"
-  sito: ""
+  sito: "https://www.pattinatorispinea.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Home | ASD PATTINATORI SPINEA'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE STRADA VENETO/FRIULI VENEZIA GIULIA R12/R/A/J/S/M (SPINEA (VE) - 12/04/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pattinatori Spinea pattinaggio' | '\"Pattinatori Spinea\" asd pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "768"
   nome_fisr: "FULGOR PUNTESE"
@@ -467,15 +467,15 @@
   citta: ""
   regione: "Sicilia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/groups/677126582350253/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Sicilia 2025/26", "Campionato regionale strada Sicilia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Fulgor Puntese\" pattinaggio' | '\"Fulgor Puntese\" pattinaggio corsa asd San Giovanni la Punta'."
+  ultimo_controllo: 2026-12-02
+  note: "Il social è un gruppo Facebook, non una pagina."
 
 - codice_fisr: "785"
   nome_fisr: "GS SCALTENIGO VE"
@@ -484,15 +484,15 @@
   citta: ""
   regione: "Veneto"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/grupposportivoscaltenigo/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["MEMORIAL 2026 MANUEL CALZAVARA E SAMUELE SPOLAORE (SCALTENIGO DI MIRANO (VE) - 20/09/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Gruppo Sportivo Scaltenigo pattinaggio' | '\"scaltenigo\" pattinaggio corsa Mirano'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "808"
   nome_fisr: "GRUPPO IMOLESE P."
@@ -501,15 +501,15 @@
   citta: "Imola (BO)"
   regione: "Emilia-Romagna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/GIPIMOLA/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Emilia-Romagna 2025/26", "Campionato regionale strada Emilia-Romagna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["Campionato regionale Indoor Emilia-Romagna Trofeo Bruno Morisi (Imola (BO) - 01/02/26)", "48 GRAN PREMIO CITTA' DI IMOLA (IMOLA - 19 APRILE 2026)", "47^ GRAN PREMIO CITTA' DI IMOLA (IMOLA - 07/12/25)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-24 senza esito; ricerche: 'pattinaggio corsa Imola «Gran Premio Indoor» dicembre 2026' | 'Imola pista pattinaggio via Benedetto Croce società pattinaggio corsa' (già provate il 2026-11-06: 'Gruppo Imolese Pattinaggio' | '«Gruppo Imolese Pattinaggio» Imola pattinaggio corsa' | 'Gruppo Imolese Pattinaggio Imola' | 'Gran Premio Indoor Città di Imola 2026 pattinaggio' | 'Gruppo Imolese Pattinaggio Memorial Massimo Panini indoor pattinaggio corsa')."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "827"
   nome_fisr: "LA VANGADINA MENA'"
@@ -518,15 +518,15 @@
   citta: ""
   regione: "Veneto"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/lavangadina/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["TROFEO LA VANGADINA IN CORSA CON AVIS (MENA' DI CASTAGNARO (VR) - 30/08/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'La Vangadina Menà pattinaggio' | '\"Vangadina\" pattinaggio corsa Menà Castagnaro'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "836"
   nome_fisr: "FORTITUDO FABRIANO"
@@ -586,15 +586,15 @@
   citta: "San Severino Marche (MC)"
   regione: "Marche"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/rotellistica.settempeda.9"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE STRADA MARCHE (SAN SEVERINO MARCHE (MC) - 28/03/26 - 29/03/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Rotellistica Settempeda pattinaggio' | '\"Rotellistica Settempeda\" San Severino Marche pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "919"
   nome_fisr: "ASA"
@@ -654,15 +654,15 @@
   citta: "Agrigento"
   regione: "Sicilia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100064060178196"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Sicilia 2025/26", "Campionato regionale strada Sicilia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Roller Agrigento pattinaggio' | '\"Roller Agrigento\" pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "959"
   nome_fisr: "S.C.GIUSSANO"
@@ -790,15 +790,15 @@
   citta: ""
   regione: "Sardegna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100083131883101"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Campionato regionale pista Sardegna 2025/26", "Campionato regionale strada Sardegna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'ASD Elmas pattinaggio corsa Sardegna' | '\"asd elmas\" pattinaggio corsa società'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "1220"
   nome_fisr: "ROTELL.ROSEDA MERATE"
@@ -824,15 +824,15 @@
   citta: "Salerno"
   regione: ""
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/landiskate.salerno/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Landi Skate Salerno pattinaggio' | '\"Landi Skate\" Salerno asd pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "1260"
   nome_fisr: "ROLLING BOSICA"
@@ -892,15 +892,15 @@
   citta: "Monastir (SU)"
   regione: "Sardegna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/groups/391324809487/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Sardegna 2025/26", "Campionato regionale strada Sardegna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Folgore Monastir pattinaggio' | '\"Folgore Monastir\" asd pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: "Il social è un gruppo Facebook, non una pagina."
 
 - codice_fisr: "1511"
   nome_fisr: "ASS.DIL.APAV FARA"
@@ -994,15 +994,15 @@
   citta: "Priolo Gargallo"
   regione: "Sicilia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=61565541824479"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Sicilia 2025/26", "Campionato regionale strada Sicilia 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: ["Campionato provinciale Strada AG/CT/SR CAMP.INTERPROVINCIALE STRADA SR/CT/AG (Priolo - 31/05/26)", "Campionato provinciale Pista SR camp. Provinciale pista pattinodromo Priolo (Priolo - 14/03/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Sporting Club Pattinaggio Priolo\" pattinaggio' | '\"Sporting Club\" Priolo pattinaggio corsa facebook'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "1950"
   nome_fisr: "GRUPPO PATT. SINNAI"
@@ -1011,15 +1011,15 @@
   citta: "Sinnai (CA)"
   regione: "Sardegna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100063707074355"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Sardegna 2025/26", "Campionato regionale strada Sardegna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["Campionato Regionale Pista Sardegna G/E - F/M (Sinnai (CA) - 19/04/26)", "Campionato Provinciale Pista CA/SU/SS G/E F/M (Sinnai (CA) - 12/04/26)", "Campionato Regionale Strada Sardegna G/E (Settimo San Pietro (CA) - 29/03/26)", "Campionati Regionali Sardegna Strada - R12/R/A/J/S/M (Settimo San Pietro (SU) - 28/03/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Gruppo Pattinatori Sinnai pattinaggio' | '\"gruppo pattinatori sinnai\" facebook instagram'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "1983"
   nome_fisr: "PATT.RI CETONA"
@@ -1028,15 +1028,15 @@
   citta: ""
   regione: "Toscana"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/groups/264867132146/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Toscana 2025/26", "Campionato regionale strada Toscana 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Pattinatori Cetona\" pattinaggio' | 'Cetona pattinaggio corsa asd pattinatori'."
+  ultimo_controllo: 2026-12-02
+  note: "Il social è un gruppo Facebook, non una pagina."
 
 - codice_fisr: "2050"
   nome_fisr: "F.CLUB TARANTO"
@@ -1095,15 +1095,15 @@
   nome: ""
   citta: "San Benedetto del Tronto (AP)"
   regione: "Marche"
-  sito: ""
+  sito: "https://www.pattinatorisambenedettesi.com"
   social: "https://www.facebook.com/PattinatoriSambenedettesi.it/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (Wikipedia, registro CONI, Comune, giornali). Facebook dal risultato 'Pattinatori Sambenedettesi - Corsa' (facebook.com/Pat"
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Home - Pattinatori Sambenedettesi'; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["38 MEETING CITTA' SAN BENEDETTO DEL TRONTO (SAN BENEDETTO DEL TRONTO - 01/08/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "2448"
@@ -1113,15 +1113,15 @@
   citta: "Lamezia Terme (CZ)"
   regione: "Calabria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/PattinaggioLamezia/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Calabria 2025/26", "Campionato regionale strada Calabria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE CORSA SU STRADA CALABRIA (COSENZA - CS - 12/04/26)", "CAMPIONATO REGIONALE CALABRIA - PISTA - TUTTE LE CATEGORIE (AMANTEA (CS) - 21/03/26)", "CAMPIONATO REGIONALE INDOOR CALABRIA (CASOLE BRUZIO - 01/02/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pattinaggio Lamezia pattinaggio corsa asd' | '\"Pattinaggio Lamezia\" Lamezia Terme'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "2538"
   nome_fisr: "EURO S.CLUB"
@@ -1197,15 +1197,15 @@
   nome: "ASD AZZURRA PATTINAGGIO"
   citta: "Trebaseleghe (PD)"
   regione: "Veneto"
-  sito: ""
+  sito: "https://www.azzurrapattinaggiocorsa.com"
   social: "https://www.facebook.com/AzzurraPattinaggioCorsaTrebaseleghe/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati; pagina Facebook dal risultato con titolo 'Azzurra Pattinaggio Corsa Trebaseleghe'. Nome e città anche da orangogo.it e gra"
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Azzurra Pattinaggio Corsa Trebaseleghe – Velocità, passione e il colore del cielo: questa è Azzurra!'; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE STRADA VENETO G/E (TREBASELEGHE (PD) - 11/04/26)", "20^ TROFEO CITTA' DI TREBASELEGHE (TREBASELEGHE (PD) - 26-27/09/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "2796"
@@ -1215,15 +1215,15 @@
   citta: ""
   regione: "Umbria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/www.rollerteamcentroitalia.it/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Umbria 2025/26", "Campionato regionale strada Umbria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE PISTA UMBRIA (TERNI - 29/03/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Roller Team Centro Italia\" pattinaggio' | '\"Roller Team Centro Italia\" asd Umbria facebook instagram'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "2884"
   nome_fisr: "PATTINAGGIO RIETI"
@@ -1324,8 +1324,8 @@
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: ""
+  ultimo_controllo: 2026-12-02
+  note: "Il 2026-12-02 il proprietario ha trovato il sito personale di un istruttore, che pubblica anche le notizie della squadra: non usato (niente contatti di persone, regola 9)."
 
 - codice_fisr: "3151"
   nome_fisr: "HOCKEY EMPOLI"
@@ -1453,15 +1453,15 @@
   citta: ""
   regione: "Puglia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/asd.pattinatori.scuola.speedygonzales/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Puglia 2025/26", "Campionato regionale strada Puglia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Speedy Gonzales pattinaggio corsa Puglia' | '\"pattinatori speedy gonzales\" Taranto asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "3339"
   nome_fisr: "POL.FIT FOR FUN"
@@ -1470,14 +1470,14 @@
   citta: ""
   regione: "Puglia"
   sito: ""
-  social: "https://www.facebook.com/fitforfunpattinaggio/"
+  social: "https://www.facebook.com/profile.php?id=61575800152227"
   stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (elenchi FISR, Agenzia delle Entrate, directory). Facebook dal risultato 'ASD Pol Fit For Fun Pattinaggio' (facebook.com/fi"
+  fonte_sito: "indicato dal proprietario il 2026-12-02, al posto della pagina trovata con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Puglia 2025/26", "Campionato regionale strada Puglia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["3 MEMORIAL NAZIONALE PIERFRANCESCO MAZZA (SAN GIORGIO IONICO (TA) - 21/06/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "3370"
@@ -1511,8 +1511,8 @@
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Emilia-Romagna 2025/26", "Campionato regionale strada Emilia-Romagna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Nuova Rinascita\" pattinaggio corsa Emilia-Romagna' | '\"Nuova Rinascita\" Ravenna pattinaggio sito facebook'."
+  ultimo_controllo: 2026-12-02
+  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Nuova Rinascita\" pattinaggio corsa Emilia-Romagna' | '\"Nuova Rinascita\" Ravenna pattinaggio sito facebook'. Il 2026-12-02 il proprietario ha trovato asdrinascita.it, che è di Rinascita Rimini A.S.D.: non usato finché non si conferma che è questa società."
 
 - codice_fisr: "3438"
   nome_fisr: "B-SIDE R.FOLIGNO"
@@ -1555,15 +1555,15 @@
   citta: ""
   regione: "Umbria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/PattinAmelia/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Campionato regionale pista Umbria 2025/26", "Campionato regionale strada Umbria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE STRADA UMBRIA - TUTTE LE CATEGORIE (TERNI - 12/04/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pattinamelia Amelia pattinaggio' | '\"Pattinamelia\" asd pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "3570"
   nome_fisr: "SPEEDY WHEELS LT"
@@ -1589,15 +1589,15 @@
   citta: ""
   regione: "Liguria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/sportinside.ceparana/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Liguria 2025/26", "Campionato regionale strada Liguria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["Campionato Regionale Pista Liguria Categorie R12/R/A/J/S (Genova Pegli (GE) - 29/03/2026)", "Campionato Provinciale Pista IM/SP/SV categorie R12/R/A/J/S (Genova Pegli (GE) - 21/03/2026)"]
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Sport Inside pattinaggio corsa Liguria asd' | '\"sport inside\" pattinaggio asd Savona Genova'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "3623"
   nome_fisr: "NOI TEAM BOVOLONE"
@@ -1606,15 +1606,15 @@
   citta: "Bovolone (VR)"
   regione: "Veneto"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/pattinaggiobovolone/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Noi Team Bovolone\" pattinaggio'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "3626"
   nome_fisr: "ROAD RUNNERS"
@@ -1674,15 +1674,15 @@
   citta: "Pesaro (PU)"
   regione: "Marche"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/torollski.school"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Torollski Center\" pattinaggio'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "3662"
   nome_fisr: "POL.VA ACIS"
@@ -1708,14 +1708,14 @@
   citta: "Campobasso"
   regione: "Molise"
   sito: ""
-  social: "https://www.facebook.com/p/ASD-Centro-Sportivo-Pattinaggio-Campobasso-100076194978742/"
+  social: "https://www.facebook.com/profile.php?id=100076194978742"
   stato_sito: "solo_social"
   fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (giornali molisani, trovalosport); pagina Facebook dal risultato con titolo 'ASD Centro Sportivo Pattinaggio Campobasso'."
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale strada Molise 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "3682"
@@ -1725,15 +1725,15 @@
   citta: "Galbiate (LC)"
   regione: "Lombardia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/SalagalbiatePattinaggio"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'GS Sala al Barro pattinaggio Galbiate'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "3696"
   nome_fisr: "SKATING TRAPANI"
@@ -1895,15 +1895,15 @@
   citta: "Piacenza"
   regione: "Emilia-Romagna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/greenteampiacenza/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Emilia-Romagna 2025/26", "Campionato regionale strada Emilia-Romagna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Green Team Piacenza pattinaggio'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "3895"
   nome_fisr: "SKATING ACADEMY PISA"
@@ -1946,14 +1946,14 @@
   citta: ""
   regione: ""
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/AretusaSkateInline/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "3946"
@@ -1962,15 +1962,15 @@
   nome: "Piace Skaters ASD"
   citta: "Piacenza"
   regione: "Emilia-Romagna"
-  sito: ""
+  sito: "https://piaceskaters.it"
   social: "https://www.facebook.com/piaceskaters/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati; pagina Facebook dal risultato con titolo 'Piace Skaters asd'. Città dagli articoli di piacenzasera.it e liberta.it."
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Home Page - piaceskaters'; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Emilia-Romagna 2025/26", "Campionato regionale strada Emilia-Romagna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4000"
@@ -1996,15 +1996,15 @@
   nome: ""
   citta: "Senigallia (AN)"
   regione: "Marche"
-  sito: ""
+  sito: "https://lunasportsacademy.it"
   social: "https://www.facebook.com/lunasportsacademy/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Facebook dal risultato \"LunA Sports Academy asd\"; città da più articoli (\"Luna Sports Academy Senigallia campione regionale su strada\", quisenigallia.it). Nessu"
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'LunA Sports Academy'; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["INTERNATIONAL VESMACO RACE (SENIGALLIA - 14/05/26 - 17/05/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4014"
@@ -2013,15 +2013,15 @@
   nome: "ASD SPORT LAB PONTECAGNANO"
   citta: ""
   regione: "Campania"
-  sito: ""
+  sito: "https://asdsportlab.eu"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Pattinaggio a Rotelle Pontecagnano e Salerno | ASD Sport Lab'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Campania 2025/26", "Campionato regionale strada Campania 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE PISTA CAMPANIA (PONTECAGNANO FAIANO - 24/05/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4018"
@@ -2031,14 +2031,14 @@
   citta: ""
   regione: "Emilia-Romagna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100064679320170"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Emilia-Romagna 2025/26", "Campionato regionale strada Emilia-Romagna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4020"
@@ -2082,14 +2082,14 @@
   citta: ""
   regione: "Sardegna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/speedroller.uta/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato regionale pista Sardegna 2025/26", "Campionato regionale strada Sardegna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4056"
@@ -2115,15 +2115,15 @@
   nome: "Pattinatori Libertas Ambrosiana ASD"
   citta: "Sesto San Giovanni"
   regione: "Lombardia"
-  sito: ""
+  sito: "https://www.pattinatorilibertas.it"
   social: "https://www.facebook.com/pattinatorilibertas/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (scheda del Comune di Sesto San Giovanni, Rollerblade, Eventbrite); pagina Facebook dal risultato con titolo 'Pattinatori L"
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Pattinatori Libertas Ambrosiana'; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4092"
@@ -2150,14 +2150,14 @@
   citta: ""
   regione: "Emilia-Romagna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/RollerSkateRavenna/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Campionato regionale pista Emilia-Romagna 2025/26", "Campionato regionale strada Emilia-Romagna 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4157"
@@ -2166,15 +2166,15 @@
   nome: ""
   citta: ""
   regione: "Marche"
-  sito: ""
+  sito: "https://pattinaggiocivitanova.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Corsi di Pattinaggio a Civitanova | Civitanova Skating Team ASD'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4160"
@@ -2184,14 +2184,14 @@
   citta: "Carbonia"
   regione: "Sardegna"
   sito: ""
-  social: "https://www.facebook.com/p/Scuola-di-pattinaggio-Roller-Carbonia-100055885698878/"
+  social: "https://www.facebook.com/profile.php?id=100055885698878"
   stato_sito: "solo_social"
   fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (giornali sulcitani, fisr.it); pagina Facebook dal risultato con titolo 'Scuola di pattinaggio Roller Carbonia'."
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Sardegna 2025/26", "Campionato regionale strada Sardegna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4167"
@@ -2201,15 +2201,15 @@
   citta: ""
   regione: "Abruzzo"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100063724322812"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale strada Abruzzo 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Pescara Roller Team pattinaggio asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "4171"
   nome_fisr: "SKATING VEROLAVECCHIA"
@@ -2217,15 +2217,15 @@
   nome: ""
   citta: ""
   regione: "Lombardia"
-  sito: ""
+  sito: "https://www.skatingverolavecchia.it/"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Pagina di ingresso - A.S.D. Skating Verolavecchia - WEBSITE X5 DEMO VERSION'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4185"
@@ -2234,15 +2234,15 @@
   nome: ""
   citta: ""
   regione: "Lombardia"
-  sito: ""
+  sito: "https://pattinaggiocalusco.blogspot.com"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'PATTINAGGIO CALUSCO'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4191"
@@ -2269,14 +2269,14 @@
   citta: ""
   regione: "Puglia"
   sito: ""
-  social: "https://www.facebook.com/people/ASD-Accademia-Sport-Rotellistici/100063726061468/"
+  social: "https://www.facebook.com/profile.php?id=100063726061468"
   stato_sito: "solo_social"
   fonte_sito: "ricerca web del 2026-11-06: Facebook dal risultato \"ASD Accademia Sport Rotellistici\". Nessun sito della società nei risultati; la città non emerge."
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Puglia 2025/26", "Campionato regionale strada Puglia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO REGIONALE PISTA PUGLIA (MANDURIA (TA) - 12/04/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4239"
@@ -2286,14 +2286,14 @@
   citta: ""
   regione: "Toscana"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/Pattinatorimaremmani/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Toscana 2025/26", "Campionato regionale strada Toscana 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4285"
@@ -2320,14 +2320,14 @@
   citta: "Spilimbergo"
   regione: "Friuli-Venezia Giulia"
   sito: ""
-  social: "https://www.facebook.com/p/Polisportiva-Aquila-Spilimbergo-ASD-100067768247584/"
+  social: "https://www.facebook.com/profile.php?id=100064244763400"
   stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (registro CONI, orangogo, fisrfvg.it); pagina Facebook dal risultato con titolo 'Polisportiva Aquila Spilimbergo ASD'; nei "
+  fonte_sito: "indicato dal proprietario il 2026-12-02, al posto della pagina trovata con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Friuli-Venezia Giulia 2025/26", "Campionato regionale strada Friuli-Venezia Giulia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["Campionato regionale Pista Friuli-VG GIOVANISSIMI/ESORDIENTI (SPILIMBERGO - 08/03/26)", "MOSAICO ROLLER NEXT GEN (SPILIMBERGO (PN) - 10/05/26)"]
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4302"
@@ -2337,15 +2337,15 @@
   citta: "Treviso"
   regione: "Veneto"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/futureinlineASD/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Campionato regionale pista Veneto 2025/26", "Campionato regionale strada Veneto 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Future Inline pattinaggio corsa Veneto asd'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "4326"
   nome_fisr: "ASD TERRASARDA PATT."
@@ -2354,14 +2354,14 @@
   citta: ""
   regione: "Sardegna"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100075698903206"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Sardegna 2025/26", "Campionato regionale strada Sardegna 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4333"
@@ -2371,15 +2371,15 @@
   citta: ""
   regione: "Liguria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100076435609976"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Liguria 2025/26", "Campionato regionale strada Liguria 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: ["CAMPIONATO ITALIANO STRADA A/J/S/M (VADO LIGURE (SV) - 04/09/26 - 07/09/26)", "Campionato regionale Strada Liguria Tutte le categorie (Savona (SV) - 15/03/2026)"]
-  ultimo_controllo: 2026-11-06
-  note: "Il sito dell'evento Campionato Italiano Strada 2026, vadosustrada2026.it, è compromesso (pagine interne di spam, 2026-11-06): non linkare. Sito della società non trovato."
+  ultimo_controllo: 2026-12-02
+  note: "Il sito dell'evento Campionato Italiano Strada 2026, vadosustrada2026.it, è compromesso (pagine interne di spam, 2026-11-06): non linkare."
 
 - codice_fisr: "4349"
   nome_fisr: "SKYROLLER"
@@ -2387,15 +2387,15 @@
   nome: ""
   citta: "Macerata"
   regione: "Marche"
-  sito: ""
+  sito: "https://www.skyroller.it"
   social: "https://www.facebook.com/skyroller.it/"
-  stato_sito: "solo_social"
-  fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (solo Cronache Maceratesi e Resto del Carlino); pagina Facebook dal risultato con titolo 'Skyroller'; città dagli articoli "
+  stato_sito: "sito_da_verificare"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: la pagina si carica con JavaScript e dalla shell non arriva testo che confermi nome e pattinaggio; il social era stato trovato con la ricerca web del 2026-11-06"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4359"
@@ -2405,15 +2405,15 @@
   citta: ""
   regione: "Marche"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/Picenumpassionskate/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: 'Picenum Passion Skate pattinaggio'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "4383"
   nome_fisr: "A.S.D.ATENA"
@@ -2422,14 +2422,14 @@
   citta: ""
   regione: ""
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/asdatena.pattinaggio/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4385"
@@ -2438,15 +2438,15 @@
   nome: ""
   citta: ""
   regione: "Abruzzo"
-  sito: ""
+  sito: "https://sportlaquila.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Home - S.D.S. Specialisti dello sport'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale strada Abruzzo 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4393"
@@ -2473,14 +2473,14 @@
   citta: ""
   regione: "Sicilia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/asdpattinatoricanicattinesi/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Sicilia 2025/26", "Campionato regionale strada Sicilia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4401"
@@ -2490,14 +2490,14 @@
   citta: ""
   regione: "Sicilia"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=61560051012132"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Campionato regionale pista Sicilia 2025/26", "Campionato regionale strada Sicilia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4413"
@@ -2507,14 +2507,14 @@
   citta: ""
   regione: "Liguria"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100095069880211"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Liguria 2025/26", "Campionato regionale strada Liguria 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4424"
@@ -2524,14 +2524,14 @@
   citta: ""
   regione: "Puglia"
   sito: ""
-  social: "https://www.facebook.com/p/ASD-Salento-In-Line-100092035934141/"
+  social: "https://www.facebook.com/profile.php?id=100092035934141"
   stato_sito: "solo_social"
   fonte_sito: "ricerca web del 2026-11-06: Nessun dominio proprio nei risultati (solo articoli sul campionato regionale di Galatina); pagina Facebook dal risultato con titolo 'ASD Salento In-Line'; nei r"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Puglia 2025/26", "Campionato regionale strada Puglia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4440"
@@ -2541,14 +2541,14 @@
   citta: ""
   regione: "Toscana"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100057537485995"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Toscana 2025/26", "Campionato regionale strada Toscana 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4441"
@@ -2558,14 +2558,14 @@
   citta: ""
   regione: "Molise"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=61553960566180"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale strada Molise 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4443"
@@ -2574,21 +2574,21 @@
   nome: ""
   citta: ""
   regione: "Lazio"
-  sito: ""
+  sito: "https://poliziapenitenziaria.gov.it/polizia-penitenziaria-site/it/pattinaggio_a_rotelle.page"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Corpo di Polizia Penitenziaria - Pattinaggio a Rotelle'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lazio 2025/26", "Campionato regionale strada Lazio 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4448"
   nome_fisr: "A.S.D. SKATING IN LINE PRIOLO"
   sigle_fisr: ["A.S.D. SKATING IN LINE PRIOLO"]
-  nome: "ASD SPORTING CLUB PATTINAGGIO PRIOLO"
+  nome: ""
   citta: "Priolo Gargallo"
   regione: "Sicilia"
   sito: ""
@@ -2599,8 +2599,8 @@
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Sicilia 2025/26", "Campionato regionale strada Sicilia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Skating In Line Priolo\" pattinaggio' | '\"Skating in Line Priolo\" facebook instagram asd'."
+  ultimo_controllo: 2026-12-02
+  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"Skating In Line Priolo\" pattinaggio' | '\"Skating in Line Priolo\" facebook instagram asd'. Il 2026-12-02 tolto il nome esteso, uguale a quello del codice 1901 mentre la sigla è diversa; la pagina Facebook indicata dal proprietario per entrambi è stata assegnata al 1901, la cui sigla corrisponde."
 
 - codice_fisr: "4452"
   nome_fisr: "A.S.D. ROLLER AVELLINO"
@@ -2609,14 +2609,14 @@
   citta: ""
   regione: "Campania"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=100032295116583"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Campania 2025/26", "Campionato regionale strada Campania 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4472"
@@ -2625,15 +2625,15 @@
   nome: ""
   citta: ""
   regione: ""
-  sito: ""
+  sito: "https://www.riminiroller.it"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Pattinaggio, freestyle e street hockey - Rimini Roller'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4493"
@@ -2643,14 +2643,14 @@
   citta: ""
   regione: "Campania"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/chrollersalerno/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale pista Campania 2025/26", "Campionato regionale strada Campania 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: "4497"
@@ -2660,15 +2660,15 @@
   citta: ""
   regione: "Marche"
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/profile.php?id=61569352503886"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato regionale pista Marche 2025/26", "Campionato regionale strada Marche 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Ricerca web del 2026-11-06 senza esito; ricerche: '\"V Inline\" pattinaggio Marche asd' | '\"V-Inline\" OR \"V Inline ASD\" pattinaggio corsa'."
+  ultimo_controllo: 2026-12-02
+  note: ""
 
 - codice_fisr: "4533"
   nome_fisr: "ASD ROLLERESTE"
@@ -2677,14 +2677,14 @@
   citta: ""
   regione: ""
   sito: ""
-  social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  social: "https://www.facebook.com/RollerEsteSkating/"
+  stato_sito: "solo_social"
+  fonte_sito: "indicato dal proprietario il 2026-12-02"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Trofeo Bonacossa 2025/26"]
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
+  ultimo_controllo: 2026-12-02
   note: ""
 
 - codice_fisr: ""
@@ -2710,16 +2710,16 @@
   nome: "CUS Unical"
   citta: "Rende (CS)"
   regione: "Calabria"
-  sito: ""
+  sito: "https://www.cusunical.it/sport/pattinaggio/"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: 'Pattinaggio - CUS Unical'"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: []
   gare_organizzate: []
-  ultimo_controllo: 2026-11-06
-  note: "Organizzatore nei risultati 2025/26 (Calabria); non compare nelle classifiche di società. Sito da cercare."
+  ultimo_controllo: 2026-12-02
+  note: "Organizzatore nei risultati 2025/26 (Calabria); non compare nelle classifiche di società."
 
 - codice_fisr: ""
   nome_fisr: "PALESTRA GINNASTICA FE"
@@ -2727,16 +2727,16 @@
   nome: "Palestra Ginnastica Ferrara"
   citta: "Ferrara"
   regione: "Emilia-Romagna"
-  sito: ""
+  sito: "https://www.pgf-fe.com"
   social: ""
-  stato_sito: "senza_sito"
-  fonte_sito: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-02; aperto il 2026-12-02: la home ('Home - Palestra Ginnastica Ferrara') non parla di pattinaggio, la pagina della gara ('1°maggio Ferrara Inline 2026 - 67° Trofeo Internazionale del Lavoro \"Città di Ferrara\" - Palestra Ginnastica Ferrara') sì"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: []
   gare_organizzate: ["1 MAGGIO FERRARA INLINE - TROFEO INTERNAZIONALE DEL LAVORO (FERRARA - 01/05/26)"]
-  ultimo_controllo: 2026-11-06
-  note: "Organizza il Trofeo del Lavoro di Ferrara (1° maggio); non compare nelle classifiche di società 2025/26. Sito da cercare."
+  ultimo_controllo: 2026-12-02
+  note: "Organizza il Trofeo del Lavoro di Ferrara (1° maggio); pagina della gara: https://www.pgf-fe.com/1maggio-ferrara-inline-trofeo-internazionale-del-lavoro-citta-di-ferrara/. Non compare nelle classifiche di società 2025/26."
 
 - codice_fisr: ""
   nome_fisr: "SCC EVENTS"
