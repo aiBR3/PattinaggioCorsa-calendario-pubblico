@@ -7,7 +7,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 - Categorie, tipi di evento e perimetro geografico: `CLAUDE.md`, "Scopo" (2026-11-05).
 - Solo qui. Fuori dal calendario: i campionati regionali e provinciali FISR, anche quando ammettono i Master (2026-11-17); le pattinate che si ripetono ogni settimana nelle città (2026-11-22).
 - Solo qui. Il calendario è un file ICS pubblicato via GitHub Pages da questo repository; gli altri siti mettono solo un link `webcal://`; il ritardo di Google Calendar, 12–24 ore, è accettato (2026-11-05).
-- Solo qui. Nessuna licenza per ora; niente Releases (2026-11-05).
+- Solo qui. Niente Releases (2026-11-05).
 - Le gare già passate non si ricontrollano: `agenti/arricchimento.md`, tabella "Limiti" (2026-11-06).
 
 ## Chi scrive e chi fonde
