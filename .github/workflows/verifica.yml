@@ -61,6 +61,9 @@ jobs:
       - name: Prova i link scritti da genera_ics.py su voci costruite
         run: python3 script/prove_genera_ics.py
 
+      - name: Prova gli avvisi dei guasti su risposte di GitHub costruite
+        run: python3 script/prove_segnala_guasti.py
+
       - name: Genera e verifica l'uscita
         run: >
           python3 script/genera_ics.py
