@@ -63,6 +63,10 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 
 - Quali voci, quali giri, che cosa scrive e che cosa segnala soltanto: `agenti/rilettura-mensile.md`; la configurazione dell'attività: `agenti/attivita-pianificata.md` (2026-11-22).
 
+## Avvisi dei guasti
+
+- Le issue dei guasti di raccolta, arricchimento e rilettura (chi segnala, che cosa guarda il controllo, etichette, doppioni, che cosa resta scoperto): `script/LEGGIMI.md`, "Avvisi dei guasti"; chi mette le etichette: `CLAUDE.md`, Convenzioni; quando gli agenti lanciano lo script: passo 0 e passo 4 dei loro prompt (2026-12-03).
+
 ## Calendario e pagina
 
 - Che cosa mostra ogni evento, le etichette, i link: `script/LEGGIMI.md`, "Cosa vede chi consulta il calendario" (2026-11-05, 2026-11-06, 2026-11-17).

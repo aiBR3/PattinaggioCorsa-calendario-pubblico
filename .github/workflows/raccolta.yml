@@ -10,6 +10,8 @@
 #
 # Tracce (regola 5): i rapporti di ogni esecuzione sono allegati al job come artefatto; quando c'è una PR sono anche committati in registro/. Il riassunto del job dice cosa è successo.
 #
+# Avvisi dei guasti (decisione del proprietario, 2026-12-03): alla fine il job "avvisi" apre o commenta la issue "Guasto: raccolta", assegnata al proprietario, se un job è fallito o se è fallito uno dei passi che lasciano proseguire (pattinate, segnalazioni, comunicati). È l'unico job che può scrivere nelle issue e non scrive nel repository. Come funziona: script/LEGGIMI.md, "Avvisi dei guasti".
+#
 # Requisiti una tantum (impostazioni del repository, le fa il proprietario):
 #   Settings → Actions → General → Workflow permissions: "Allow GitHub Actions to create and approve pull requests" attivo.
 # Nota: su una PR aperta con il token di Actions verifica.yml non parte da sola (GitHub la tiene in attesa di "Approve workflows to run"), perciò questo workflow esegue da sé genera_ics.py prima di aprire la PR.
@@ -35,6 +37,11 @@ on:
         default: ""
       solo_segnalazioni:
         description: "Solo la lettura delle segnalazioni, senza raccolta e senza PR (per provare chiave e modulo)"
+        required: false
+        type: boolean
+        default: false
+      prova_avvisi:
+        description: "Apre o commenta la issue dei guasti anche senza guasti, per provare avvisi e notifiche (insieme a solo_segnalazioni: niente raccolta e niente PR)"
         required: false
         type: boolean
         default: false
@@ -93,6 +100,11 @@ jobs:
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
+    # Gli esiti dei passi che lasciano proseguire, per il job degli avvisi: il job resta verde anche quando falliscono.
+    outputs:
+      pattinate: ${{ steps.pattinate.outcome }}
+      unisci_segnalazioni: ${{ steps.unisci_segnalazioni.outcome }}
+      comunicati: ${{ steps.comunicati.outcome }}
     steps:
       - name: Scarica il repository
         uses: actions/checkout@v6
@@ -385,3 +397,56 @@ jobs:
               echo "</details>"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Avvisi dei guasti: parte sempre, anche quando gli altri job sono falliti o saltati, e scrive solo se c'è qualcosa da segnalare. La chiave "esecuzione-N" è la stessa che usa `segnala_guasti.py controlla` per l'ultima raccolta finita male: lo stesso guasto non viene segnalato due volte, nemmeno rilanciando i job di questa esecuzione.
+  avvisi:
+    name: Segnala i guasti nella issue
+    needs: [segnalazioni, raccolta]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v6
+
+      # Lo script usa solo la libreria standard: basta il Python della macchina, senza dipendenze da installare.
+      - name: Apre o commenta la issue dei guasti della raccolta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESITO_SEGNALAZIONI: ${{ needs.segnalazioni.result }}
+          ESITO_RACCOLTA: ${{ needs.raccolta.result }}
+          ESITO_PATTINATE: ${{ needs.raccolta.outputs.pattinate }}
+          ESITO_UNIONE_SEGNALAZIONI: ${{ needs.raccolta.outputs.unisci_segnalazioni }}
+          ESITO_COMUNICATI: ${{ needs.raccolta.outputs.comunicati }}
+          PROVA: ${{ github.event.inputs.prova_avvisi }}
+          INDIRIZZO_ESECUZIONE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          cose=()
+          if [ "${ESITO_SEGNALAZIONI}" != "success" ]; then
+            cose+=(--cosa "lettura delle segnalazioni dal modulo: esito ${ESITO_SEGNALAZIONI}")
+          fi
+          case "${ESITO_RACCOLTA}" in
+            success|skipped) ;;
+            *) cose+=(--cosa "job di raccolta (fisr.info, conversione, PR): esito ${ESITO_RACCOLTA}") ;;
+          esac
+          if [ "${ESITO_PATTINATE}" = "failure" ]; then
+            cose+=(--cosa "pattinate di Pattiniamo l'Italia: lettura fallita, nessuna pattinata toccata")
+          fi
+          if [ "${ESITO_UNIONE_SEGNALAZIONI}" = "failure" ]; then
+            cose+=(--cosa "segnalazioni: non unite ai candidati, dati/segnalazioni.yaml non toccato")
+          fi
+          if [ "${ESITO_COMUNICATI}" = "failure" ]; then
+            cose+=(--cosa "comunicati FISR: elenco fallito, dati/fisr_comunicati.yaml non toccato")
+          fi
+          if [ "${PROVA}" = "true" ]; then
+            cose+=(--cosa "prova degli avvisi lanciata a mano da Actions: non è un guasto vero")
+          fi
+          if [ "${#cose[@]}" -eq 0 ]; then
+            echo "Nessun guasto: nessuna issue."
+            exit 0
+          fi
+          python3 script/segnala_guasti.py segnala --tipo raccolta "${cose[@]}" --url "${INDIRIZZO_ESECUZIONE}" --chiave "esecuzione-${GITHUB_RUN_ID}" --scrivi
