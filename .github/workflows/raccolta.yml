@@ -10,6 +10,8 @@
 #
 # Tracce (regola 5): i rapporti di ogni esecuzione sono allegati al job come artefatto; quando c'è una PR sono anche committati in registro/. Il riassunto del job dice cosa è successo.
 #
+# Raccolta tenuta attiva (decisione del proprietario, 2026-12-05): a ogni esecuzione il job "mantieni_attivo" riattiva questo workflow con l'API di GitHub, perché GitHub spegne i workflow a orario di un repository pubblico dopo 60 giorni senza attività. Come funziona e che cosa non si sa: script/LEGGIMI.md, paragrafo "Il workflow raccolta.yml".
+#
 # Avvisi dei guasti (decisione del proprietario, 2026-12-03): alla fine il job "avvisi" apre o commenta la issue "Guasto: raccolta", assegnata al proprietario, se un job è fallito o se è fallito uno dei passi che lasciano proseguire (pattinate, segnalazioni, comunicati). È l'unico job che può scrivere nelle issue e non scrive nel repository. Come funziona: script/LEGGIMI.md, "Avvisi dei guasti".
 #
 # Requisiti una tantum (impostazioni del repository, le fa il proprietario):
@@ -398,10 +400,43 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # Riattiva raccolta.yml a ogni esecuzione, a orario o a mano, indipendente dagli altri job: su un workflow già attivo la chiamata non cambia nulla. Ha solo il permesso di gestire i workflow: non scarica il repository, non legge i dati del calendario e non scrive nel repository. Se fallisce, lo segnala il job "avvisi".
+  mantieni_attivo:
+    name: Tiene attiva la raccolta a orario
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Riattiva raccolta.yml e controlla che risulti attivo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GITHUB_REPOSITORY:-}" ]; then
+            echo "::error::GITHUB_REPOSITORY è vuoto: non so quale repository riattivare."
+            exit 1
+          fi
+          percorso="repos/${GITHUB_REPOSITORY}/actions/workflows/raccolta.yml"
+          if ! gh api -X PUT "${percorso}/enable" --silent; then
+            echo "::error::GitHub ha rifiutato la riattivazione di raccolta.yml (il motivo è nella riga sopra)."
+            exit 1
+          fi
+          if ! stato=$(gh api "${percorso}" --jq '.state'); then
+            echo "::error::GitHub non ha detto in che stato è raccolta.yml dopo la riattivazione (il motivo è nella riga sopra)."
+            exit 1
+          fi
+          if [ "${stato}" != "active" ]; then
+            echo "::error::Dopo la riattivazione raccolta.yml risulta nello stato '${stato}' invece di 'active'."
+            exit 1
+          fi
+          echo "raccolta.yml riattivato: stato ${stato}."
+          echo "Raccolta tenuta attiva: \`raccolta.yml\` riattivato, stato \`${stato}\`." >> "$GITHUB_STEP_SUMMARY"
+
   # Avvisi dei guasti: parte sempre, anche quando gli altri job sono falliti o saltati, e scrive solo se c'è qualcosa da segnalare. La chiave "esecuzione-N" è la stessa che usa `segnala_guasti.py controlla` per l'ultima raccolta finita male: lo stesso guasto non viene segnalato due volte, nemmeno rilanciando i job di questa esecuzione.
   avvisi:
     name: Segnala i guasti nella issue
-    needs: [segnalazioni, raccolta]
+    needs: [segnalazioni, raccolta, mantieni_attivo]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -421,6 +456,7 @@ jobs:
           ESITO_PATTINATE: ${{ needs.raccolta.outputs.pattinate }}
           ESITO_UNIONE_SEGNALAZIONI: ${{ needs.raccolta.outputs.unisci_segnalazioni }}
           ESITO_COMUNICATI: ${{ needs.raccolta.outputs.comunicati }}
+          ESITO_MANTIENI_ATTIVO: ${{ needs.mantieni_attivo.result }}
           PROVA: ${{ github.event.inputs.prova_avvisi }}
           INDIRIZZO_ESECUZIONE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -441,6 +477,9 @@ jobs:
           fi
           if [ "${ESITO_COMUNICATI}" = "failure" ]; then
             cose+=(--cosa "comunicati FISR: elenco fallito, dati/fisr_comunicati.yaml non toccato")
+          fi
+          if [ "${ESITO_MANTIENI_ATTIVO}" != "success" ]; then
+            cose+=(--cosa "riattivazione di raccolta.yml contro lo spegnimento dopo 60 giorni senza attività: esito ${ESITO_MANTIENI_ATTIVO}")
           fi
           if [ "${PROVA}" = "true" ]; then
             cose+=(--cosa "prova degli avvisi lanciata a mano da Actions: non è un guasto vero")
