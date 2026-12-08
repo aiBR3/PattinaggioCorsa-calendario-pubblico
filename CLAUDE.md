@@ -33,6 +33,7 @@ Chi lo consulta: chi si iscrive al calendario, da iPhone (app Calendario) o da A
 - **Il 10 e il 25 del mese**, attività pianificata "scoperta" (`agenti/scoperta.md`): cerca le gare che il calendario non ha ancora, nelle fonti affidate a un agente e con una ricerca aperta (frasi in `agenti/scoperta-ricerche.md`); apre una PR propria dal ramo `scoperta/AAAA-MM-GG` solo se trova qualcosa.
 - **Il 1° luglio e il 1° novembre**, `societa.yml`: script, nessun modello decide. Aggiorna il registro delle società da fisr.info e, se cambia, apre una PR dal ramo `societa/AAAA-MM-GG`.
 - **Ogni giorno**, `controllo.yml`: script, nessun modello decide. Controlla che raccolta e arricchimento abbiano lavorato e, se no, apre una issue dei guasti (`script/LEGGIMI.md`, "Avvisi dei guasti").
+- **Il 1° del mese**, `promemoria.yml`: script. Apre una issue per il proprietario con i suoi compiti a calendario (`script/LEGGIMI.md`, "Promemoria mensile").
 - **Il proprietario** rivede e fonde (che cosa fa e come: `appunti/compiti-del-proprietario.md`). A ogni merge su `main`, `pubblica.yml` genera calendario e pagina e li pubblica su GitHub Pages.
 
 Fasi del progetto e punti aperti: `appunti/stato.md`.
@@ -62,7 +63,7 @@ script/LEGGIMI.md          ← che cosa fa ogni script, come si lavora in locale
 script/                    ← raccolta, conversione, generazione del calendario e le loro prove automatiche (elenco in script/LEGGIMI.md)
 pagina_web/modello_index.html ← testo della pagina pubblicata (segnaposto {{...}})
 pagina_web/stile.css        ← CSS della pagina; ogni altro file in pagina_web/ viene pubblicato così com'è
-.github/workflows/         ← verifica.yml (sulle PR), pubblica.yml (su main → Pages), raccolta.yml (ogni settimana → PR), societa.yml (due volte l'anno → PR), controllo.yml (ogni giorno → issue dei guasti)
+.github/workflows/         ← verifica.yml (sulle PR), pubblica.yml (su main → Pages), raccolta.yml (ogni settimana → PR), societa.yml (due volte l'anno → PR), controllo.yml (ogni giorno → issue dei guasti), promemoria.yml (ogni mese → issue del promemoria)
 agenti/                    ← prompt dei compiti: arricchimento.md (arricchimento del martedì), comunicati.md (la sua procedura per i comunicati FISR, letta solo quando ce ne sono di nuovi), rilettura-mensile.md (rilettura delle gare già confermate), scoperta.md (scoperta di gare nuove) e scoperta-ricerche.md (le sue frasi di ricerca, che cambia il proprietario), attivita-pianificata.md (testo e configurazione delle attività pianificate)
 registro/                  ← un rapporto per esecuzione: AAAA-MM-GG-raccolta-fisr.json, AAAA-MM-GG-conversione-fisr.md, AAAA-MM-GG-pattinate.md, AAAA-MM-GG-segnalazioni.md e AAAA-MM-GG-comunicati.md (raccolta), AAAA-MM-GG-arricchimento.md, AAAA-MM-GG-rilettura.md, AAAA-MM-GG-scoperta.md, AAAA-MM-GG-societa.md
 uscita/                    ← generato localmente, ignorato da git

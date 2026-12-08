@@ -5,6 +5,7 @@ Che cosa fa il proprietario (aiBR3) e come, anche a regime. I procedimenti che a
 ## Che cosa gli arriva da solo
 
 - **Issue dei guasti** (filtro `label:automatico`; come nascono: `script/LEGGIMI.md`, "Avvisi dei guasti"): le guarda, rimedia e le chiude; il guasto successivo ne apre una nuova. Un workflow a orario spento (`raccolta.yml` o `societa.yml`) che la riattivazione automatica non ha rimesso in funzione si riattiva a mano dalla sua pagina in Actions.
+- **Issue del promemoria** (filtro `label:promemoria`; come nasce: `script/LEGGIMI.md`, "Promemoria mensile"): il 1° del mese, con la lista della sezione "A calendario"; la chiude quando ha fatto.
 - **Pull request.** Le fonde solo lui: nel ruleset "Protezione su main" è l'unico che può scavalcare "Restrict updates", quindi spunta "Merge without waiting for requirements to be met (bypass rules)" e preme "Bypass rules and merge"; un'approvazione decade ai commit successivi (2026-11-22). GitHub chiede la sua revisione quando una PR tocca file fuori dalle eccezioni di `CODEOWNERS`: è il segno che c'è altro oltre ai dati. Le cose da decidere stanno in cima al testo della PR o al commento dell'agente; le decide lui:
 
 | Che cosa decide | Dove sta la regola che ferma l'agente |
@@ -24,7 +25,7 @@ Che cosa fa il proprietario (aiBR3) e come, anche a regime. I procedimenti che a
 ## A calendario
 
 - **Ogni mese, Skate Terminal**: si legge a mano come dicono le `note` della fonte `skate-terminal` in `dati/fonti.yaml`, anche chiedendolo a Claude in una chat; una pista diventa una voce solo dalla pagina dell'organizzatore.
-- **Ogni mese, le fonti `da_verificare`** di `dati/fonti.yaml`: da attivare o scartare (procedimento qui sotto).
+- **Ogni mese, le fonti `da_verificare`** di `dati/fonti.yaml`: da attivare o scartare (procedimento "Attivare una fonte" di `appunti/compiti-del-proprietario.md`).
 
 ## Quando cambia qualcosa
 
