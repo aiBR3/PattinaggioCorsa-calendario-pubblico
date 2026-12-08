@@ -3,6 +3,7 @@
 # Quando: a ogni push su main che tocca dati, script, pagina_web o questo workflow (cioè dopo ogni merge di una PR), oppure a mano da "Actions → Run workflow".
 # Cosa: genera calendario.ics + index.html da dati/eventi.yaml e li pubblica.
 # Requisito: Settings → Pages → Source = "GitHub Actions".
+# Se generazione o pubblicazione non finiscono bene, il job "avvisi" apre o commenta la issue `Guasto: pubblicazione` (script/LEGGIMI.md, "Avvisi dei guasti").
 
 name: Pubblica il calendario
 
@@ -69,3 +70,38 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Avvisi dei guasti: parte sempre, anche quando gli altri job sono falliti o saltati, e scrive solo se qualcosa non è finito bene (decisione del proprietario, 2026-12-08: con la fusione automatica la pubblicazione non la farà più partire lui, e senza questo job i suoi errori non li vedrebbe). La chiave "esecuzione-N" evita di segnalare due volte lo stesso guasto, anche rilanciando i job di questa esecuzione.
+  avvisi:
+    name: Segnala i guasti nella issue
+    needs: [genera, pubblica]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v6
+
+      # Lo script usa solo la libreria standard: basta il Python della macchina, senza dipendenze da installare.
+      - name: Apre o commenta la issue dei guasti della pubblicazione
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESITO_GENERA: ${{ needs.genera.result }}
+          ESITO_PUBBLICA: ${{ needs.pubblica.result }}
+          INDIRIZZO_ESECUZIONE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          cose=()
+          if [ "${ESITO_GENERA}" != "success" ]; then
+            cose+=(--cosa "generazione di calendario e pagina (genera_ics.py): esito ${ESITO_GENERA}; il sito resta com'era")
+          elif [ "${ESITO_PUBBLICA}" != "success" ]; then
+            cose+=(--cosa "pubblicazione su GitHub Pages: esito ${ESITO_PUBBLICA}; il sito resta com'era")
+          fi
+          if [ "${#cose[@]}" -eq 0 ]; then
+            echo "Nessun guasto: nessuna issue."
+            exit 0
+          fi
+          python3 script/segnala_guasti.py segnala --tipo pubblicazione "${cose[@]}" --url "${INDIRIZZO_ESECUZIONE}" --chiave "esecuzione-${GITHUB_RUN_ID}" --scrivi
