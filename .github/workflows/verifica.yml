@@ -64,6 +64,12 @@ jobs:
       - name: Prova gli avvisi dei guasti su risposte di GitHub costruite
         run: python3 script/prove_segnala_guasti.py
 
+      - name: Prova il registro delle società su pagine costruite
+        run: python3 script/prove_raccogli_societa.py
+
+      - name: Controlla dati/societa.yaml
+        run: python3 script/raccogli_societa.py --solo-verifica
+
       - name: Genera e verifica l'uscita
         run: >
           python3 script/genera_ics.py

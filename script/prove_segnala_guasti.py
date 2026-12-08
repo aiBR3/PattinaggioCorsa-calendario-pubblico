@@ -153,6 +153,7 @@ def prove_ingressi() -> None:
     verifica("nessuna cosa: errore", "manca --cosa" in errore_di(sg.valida_cose, []))
     verifica("troppe cose: errore", "troppe" in errore_di(sg.valida_cose, ["a"] * 11))
     verifica("tipo sconosciuto: errore", "--tipo" in errore_di(sg.valida_tipo, "pubblicazione"))
+    verifica("ogni tipo ha la sua etichetta e ogni etichetta di guasto ha il suo tipo", {f"guasto: {t}" for t in sg.DESCRIZIONE_DEI_TIPI} == set(sg.ETICHETTE) - {sg.ETICHETTA_AUTOMATICO}, sorted(sg.ETICHETTE))
     verifica("chiave con maiuscole o spazi: errore", "--chiave" in errore_di(sg.valida_chiave, "Esecuzione 12"))
     verifica("url di un altro repository: errore", "--url" in errore_di(sg.valida_url, "https://github.com/altro/repo/actions/runs/1", REPO))
     verifica("url con parentesi: errore", "--url" in errore_di(sg.valida_url, f"https://github.com/{REPO}/x)(y", REPO))
@@ -233,6 +234,11 @@ def prove_segnala() -> None:
     api = ApiFinta()
     risultato, _ = segnala(api, sg.Guasto("rilettura", ["passo 3: il push è stato rifiutato"]))
     verifica("guasto senza chiave né link: apre la issue senza cercare chiavi", risultato == "aperta" and not [c for c in api.chiamate if "state=all" in c[1]], api.chiamate)
+
+    api = ApiFinta(etichette_iniziali=etichette(*sg.ETICHETTE), issue_iniziali=[issue(14, "raccolta")])
+    risultato, _ = segnala(api, sg.Guasto("societa", ["aggiornamento del registro delle società: esito failure"], f"https://github.com/{REPO}/actions/runs/78", "esecuzione-78"))
+    nuove = [dati for metodo, percorso, dati in api.scritture() if percorso == f"{R}/issues"]
+    verifica("guasto del registro delle società: issue sua, con la sua etichetta, accanto a quella della raccolta", risultato == "aperta" and [(d["title"], d["labels"]) for d in nuove] == [("Guasto: societa", ["automatico", "guasto: societa"])] and "societa.yml" in nuove[0]["body"], api.scritture())
 
     class ApiCheRispondeMale(ApiFinta):
         def chiama(self, metodo, percorso, dati=None):
