@@ -33,6 +33,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 - Campi, stati e prefissi nel titolo delle voci: `dati/LEGGIMI.md`, "Schema di `dati/eventi.yaml`" (stati e `note` 2026-11-05; `organizzatore`, `distanze` e gare aperte per anno di nascita 2026-11-06; `id` e `nome_fonte` 2026-11-16; `url_ufficiale` 2026-11-17 e 2026-12-01; `url_iscrizione` delle gare federali 2026-12-01; codici di paese fuori perimetro e pattinate 2026-11-22; spostato da `CLAUDE.md` 2026-11-26; `luogo` e lingua delle `note` 2026-12-01).
 - L'ordine delle frasi in `note_interne`, con la traccia dell'arricchimento per ultima: `script/LEGGIMI.md`, "Cosa decide `converti_fisr.py` e cosa no", voce "note interne" (2026-11-17, 2026-11-22).
 - Schemi di fonti, società e segnalazioni: `dati/LEGGIMI.md` (registro delle società 2026-11-06; segnalazioni 2026-11-22).
+- Come si aggiorna da sé il registro delle società: `script/LEGGIMI.md`, paragrafo "Il workflow `societa.yml`"; le date: `CLAUDE.md`, "Come gira il calendario" (2026-12-08).
 - Le parole da usare ("regolamento di gara"): `CLAUDE.md`, Convenzioni (2026-11-05).
 - Solo qui. Più gare dello stesso organizzatore nello stesso giorno e luogo: una voce sola (2026-11-06).
 - Solo qui. `DTSTAMP` deterministico (2026-11-05).
@@ -65,7 +66,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 
 ## Avvisi dei guasti
 
-- Le issue dei guasti di raccolta, arricchimento e rilettura (chi segnala, che cosa guarda il controllo, etichette, doppioni, che cosa resta scoperto): `script/LEGGIMI.md`, "Avvisi dei guasti"; chi mette le etichette: `CLAUDE.md`, Convenzioni; quando gli agenti lanciano lo script: passo 0 e passo 4 dei loro prompt (2026-12-03).
+- Le issue dei guasti di raccolta, arricchimento, rilettura e registro delle società (chi segnala, che cosa guarda il controllo, etichette, doppioni, che cosa resta scoperto): `script/LEGGIMI.md`, "Avvisi dei guasti"; chi mette le etichette: `CLAUDE.md`, Convenzioni; quando gli agenti lanciano lo script: passo 0 e passo 4 dei loro prompt (2026-12-03; registro delle società 2026-12-08).
 
 ## Calendario e pagina
 

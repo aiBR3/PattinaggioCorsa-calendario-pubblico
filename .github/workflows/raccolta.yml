@@ -10,7 +10,7 @@
 #
 # Tracce (regola 5): i rapporti di ogni esecuzione sono allegati al job come artefatto; quando c'è una PR sono anche committati in registro/. Il riassunto del job dice cosa è successo.
 #
-# Raccolta tenuta attiva (decisione del proprietario, 2026-12-05): a ogni esecuzione il job "mantieni_attivo" riattiva questo workflow con l'API di GitHub, perché GitHub spegne i workflow a orario di un repository pubblico dopo 60 giorni senza attività. Come funziona e che cosa non si sa: script/LEGGIMI.md, paragrafo "Il workflow raccolta.yml".
+# Raccolta tenuta attiva (decisione del proprietario, 2026-12-05): a ogni esecuzione il job "mantieni_attivo" riattiva questo workflow con l'API di GitHub, perché GitHub spegne i workflow a orario di un repository pubblico dopo 60 giorni senza attività; dal 2026-12-08 riattiva anche societa.yml, che parte solo due volte l'anno. Come funziona e che cosa non si sa: script/LEGGIMI.md, paragrafo "Il workflow raccolta.yml".
 #
 # Avvisi dei guasti (decisione del proprietario, 2026-12-03): alla fine il job "avvisi" apre o commenta la issue "Guasto: raccolta", assegnata al proprietario, se un job è fallito o se è fallito uno dei passi che lasciano proseguire (pattinate, segnalazioni, comunicati). È l'unico job che può scrivere nelle issue e non scrive nel repository. Come funziona: script/LEGGIMI.md, "Avvisi dei guasti".
 #
@@ -400,15 +400,15 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Riattiva raccolta.yml a ogni esecuzione, a orario o a mano, indipendente dagli altri job: su un workflow già attivo la chiamata non cambia nulla. Ha solo il permesso di gestire i workflow: non scarica il repository, non legge i dati del calendario e non scrive nel repository. Se fallisce, lo segnala il job "avvisi".
+  # Riattiva raccolta.yml e societa.yml a ogni esecuzione, a orario o a mano, indipendente dagli altri job: su un workflow già attivo la chiamata non cambia nulla. societa.yml parte solo due volte l'anno, quindi da solo non resterebbe attivo (decisione del proprietario, 2026-12-08). Ha solo il permesso di gestire i workflow: non scarica il repository, non legge i dati del calendario e non scrive nel repository. Se fallisce per uno dei due, prova comunque l'altro e lo segnala il job "avvisi".
   mantieni_attivo:
-    name: Tiene attiva la raccolta a orario
+    name: Tiene attivi i workflow a orario
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       actions: write
     steps:
-      - name: Riattiva raccolta.yml e controlla che risulti attivo
+      - name: Riattiva raccolta.yml e societa.yml e controlla che risultino attivi
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -417,21 +417,30 @@ jobs:
             echo "::error::GITHUB_REPOSITORY è vuoto: non so quale repository riattivare."
             exit 1
           fi
-          percorso="repos/${GITHUB_REPOSITORY}/actions/workflows/raccolta.yml"
-          if ! gh api -X PUT "${percorso}/enable" --silent; then
-            echo "::error::GitHub ha rifiutato la riattivazione di raccolta.yml (il motivo è nella riga sopra)."
+          falliti=0
+          for workflow in raccolta.yml societa.yml; do
+            percorso="repos/${GITHUB_REPOSITORY}/actions/workflows/${workflow}"
+            if ! gh api -X PUT "${percorso}/enable" --silent; then
+              echo "::error::GitHub ha rifiutato la riattivazione di ${workflow} (il motivo è nella riga sopra)."
+              falliti=$((falliti + 1))
+              continue
+            fi
+            if ! stato=$(gh api "${percorso}" --jq '.state'); then
+              echo "::error::GitHub non ha detto in che stato è ${workflow} dopo la riattivazione (il motivo è nella riga sopra)."
+              falliti=$((falliti + 1))
+              continue
+            fi
+            if [ "${stato}" != "active" ]; then
+              echo "::error::Dopo la riattivazione ${workflow} risulta nello stato '${stato}' invece di 'active'."
+              falliti=$((falliti + 1))
+              continue
+            fi
+            echo "${workflow} riattivato: stato ${stato}."
+            echo "Workflow tenuto attivo: \`${workflow}\` riattivato, stato \`${stato}\`." >> "$GITHUB_STEP_SUMMARY"
+          done
+          if [ "${falliti}" -gt 0 ]; then
             exit 1
           fi
-          if ! stato=$(gh api "${percorso}" --jq '.state'); then
-            echo "::error::GitHub non ha detto in che stato è raccolta.yml dopo la riattivazione (il motivo è nella riga sopra)."
-            exit 1
-          fi
-          if [ "${stato}" != "active" ]; then
-            echo "::error::Dopo la riattivazione raccolta.yml risulta nello stato '${stato}' invece di 'active'."
-            exit 1
-          fi
-          echo "raccolta.yml riattivato: stato ${stato}."
-          echo "Raccolta tenuta attiva: \`raccolta.yml\` riattivato, stato \`${stato}\`." >> "$GITHUB_STEP_SUMMARY"
 
   # Avvisi dei guasti: parte sempre, anche quando gli altri job sono falliti o saltati, e scrive solo se c'è qualcosa da segnalare. La chiave "esecuzione-N" è la stessa che usa `segnala_guasti.py controlla` per l'ultima raccolta finita male: lo stesso guasto non viene segnalato due volte, nemmeno rilanciando i job di questa esecuzione.
   avvisi:
@@ -479,7 +488,7 @@ jobs:
             cose+=(--cosa "comunicati FISR: elenco fallito, dati/fisr_comunicati.yaml non toccato")
           fi
           if [ "${ESITO_MANTIENI_ATTIVO}" != "success" ]; then
-            cose+=(--cosa "riattivazione di raccolta.yml contro lo spegnimento dopo 60 giorni senza attività: esito ${ESITO_MANTIENI_ATTIVO}")
+            cose+=(--cosa "riattivazione dei workflow a orario (raccolta.yml, societa.yml) contro lo spegnimento dopo 60 giorni senza attività: esito ${ESITO_MANTIENI_ATTIVO}")
           fi
           if [ "${PROVA}" = "true" ]; then
             cose+=(--cosa "prova degli avvisi lanciata a mano da Actions: non è un guasto vero")

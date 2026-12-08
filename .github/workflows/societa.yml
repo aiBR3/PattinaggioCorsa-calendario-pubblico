@@ -1,0 +1,209 @@
+# Registro delle società da fisr.info, due volte a stagione (decisione del proprietario, 2026-12-08).
+#
+# Quando: il 1° luglio, a metà stagione, e il 1° novembre, a stagione federale finita (va da ottobre a settembre), alle 04:37 UTC; oppure a mano da "Actions → Run workflow", con la possibilità di indicare la stagione.
+# Cosa: esegue script/raccogli_societa.py sulla stagione dell'anno in corso (parametro "anno" di fisr.info: 2027 = stagione 2026/27), con i regolamenti di gara dell'ultima raccolta committata in registro/; se dati/societa.yaml cambia apre una pull request dal ramo societa/AAAA-MM-GG, una sola alla volta. Non scrive mai su main, non cerca sul web e non apre i siti delle società. Come funziona: script/LEGGIMI.md, paragrafo "Il workflow societa.yml".
+#
+# Lo tiene attivo il job "mantieni_attivo" di raccolta.yml, che parte ogni settimana: da solo questo workflow, con due esecuzioni l'anno, verrebbe spento da GitHub dopo 60 giorni senza attività. Se il job di aggiornamento fallisce, il job "avvisi" apre o commenta la issue "Guasto: societa" (script/LEGGIMI.md, "Avvisi dei guasti").
+
+name: Registro delle società da fisr.info
+
+on:
+  schedule:
+    - cron: "37 4 1 7,11 *"
+  workflow_dispatch:
+    inputs:
+      anno:
+        description: "Parametro anno di fisr.info, per esempio 2027 per la stagione 2026/27 (vuoto: l'anno in corso)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Un aggiornamento alla volta.
+concurrency:
+  group: societa
+  cancel-in-progress: false
+
+jobs:
+  societa:
+    name: Aggiorna il registro e apre la PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v6
+
+      - name: Prepara Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Installa le dipendenze
+        run: pip install -r script/requisiti.txt
+
+      - name: Calcola i parametri
+        id: parametri
+        env:
+          ANNO: ${{ github.event.inputs.anno }}
+        run: |
+          set -euo pipefail
+          oggi=$(date -u +%Y-%m-%d)
+          if [ -n "${ANNO}" ]; then
+            if ! [[ "${ANNO}" =~ ^20[0-9][0-9]$ ]]; then
+              echo "::error::anno deve essere un anno di quattro cifre, per esempio 2027 (ricevuto '${ANNO}')"
+              exit 1
+            fi
+            anno="${ANNO}"
+          else
+            anno=$(date -u +%Y)
+          fi
+          # I nomi dei file iniziano con la data: l'ultimo in ordine alfabetico è la raccolta più recente.
+          shopt -s nullglob
+          raccolte=(registro/*-raccolta-fisr.json)
+          raccolta=""
+          if [ "${#raccolte[@]}" -gt 0 ]; then
+            raccolta="${raccolte[-1]}"
+          fi
+          numero=$(gh pr list --state open --json number,headRefName \
+            --jq '[.[] | select(.headRefName | startswith("societa/"))] | first | .number // empty')
+          {
+            echo "oggi=${oggi}"
+            echo "anno=${anno}"
+            echo "raccolta=${raccolta}"
+            echo "pr_aperta=${numero}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Registro delle società del ${oggi}: anno ${anno} di fisr.info, regolamenti da ${raccolta:-nessun file di raccolta}."
+          if [ -n "${numero}" ]; then
+            echo "::notice::La PR #${numero} di un aggiornamento precedente è ancora aperta: questa esecuzione non ne aprirà un'altra."
+          fi
+
+      - name: Aggiorna dati/societa.yaml
+        env:
+          ANNO: ${{ steps.parametri.outputs.anno }}
+          OGGI: ${{ steps.parametri.outputs.oggi }}
+          RACCOLTA: ${{ steps.parametri.outputs.raccolta }}
+        run: |
+          set -euo pipefail
+          argomenti=(--anno "${ANNO}" --registro dati/societa.yaml --rapporto "registro/${OGGI}-societa.md")
+          if [ -n "${RACCOLTA}" ]; then
+            argomenti+=(--raccolta "${RACCOLTA}")
+          fi
+          python3 script/raccogli_societa.py "${argomenti[@]}"
+
+      - name: Allega il rapporto al job
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: societa-${{ steps.parametri.outputs.oggi || 'senza-data' }}
+          path: registro/${{ steps.parametri.outputs.oggi }}-societa.md
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Controlla se il registro è cambiato
+        id: novita
+        run: |
+          if git diff --quiet -- dati/societa.yaml; then
+            echo "cambiato=false" >> "$GITHUB_OUTPUT"
+            echo "dati/societa.yaml non è cambiato."
+          else
+            echo "cambiato=true" >> "$GITHUB_OUTPUT"
+            echo "dati/societa.yaml è cambiato: $(git diff --numstat -- dati/societa.yaml)"
+          fi
+
+      - name: Apre la pull request
+        if: steps.novita.outputs.cambiato == 'true' && steps.parametri.outputs.pr_aperta == ''
+        env:
+          ANNO: ${{ steps.parametri.outputs.anno }}
+          OGGI: ${{ steps.parametri.outputs.oggi }}
+          RACCOLTA: ${{ steps.parametri.outputs.raccolta }}
+        run: |
+          set -euo pipefail
+          ramo="societa/${OGGI}"
+          stagione="$((ANNO - 1))/${ANNO:2:2}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "${ramo}"
+          git add dati/societa.yaml "registro/${OGGI}-societa.md"
+          git commit -m "Aggiorna il registro delle società, stagione ${stagione}" \
+            -m "Aggiornamento automatico (workflow societa.yml): classifiche di società, risultati e regolamenti di gara di fisr.info. I campi compilati a mano o dall'arricchimento non sono stati toccati."
+          git push origin "${ramo}"
+          {
+            echo "## Cosa cambia"
+            echo
+            echo "Aggiornamento automatico del ${OGGI} (workflow \`societa.yml\`) di \`dati/societa.yaml\` per la stagione ${stagione}: società nuove, sigle, classifiche, gare organizzate, siti candidati trovati nei regolamenti e data dell'ultimo controllo. \`raccogli_societa.py\` non tocca mai nome, città, sito, social, stato del sito, fonte del sito e note."
+            echo
+            echo "## Fonti"
+            echo
+            echo "fisr.info: classifiche di società nazionali e regionali, pagine dei risultati (\"Organizzato da\") della stagione e regolamenti di gara elencati in \`${RACCOLTA:-nessun file di raccolta}\`."
+            echo
+            echo "## Cosa resta in dubbio"
+            echo
+            echo "Gli organizzatori non abbinati a un codice e i siti candidati elencati nel rapporto: si sistemano a mano o li verifica l'arricchimento. Se una PR di raccolta aperta tocca le stesse società, GitHub può segnalare un conflitto: si fonde prima quella di raccolta, si chiude questa e si rilancia il workflow a mano."
+            echo
+            echo "## Rapporto"
+            echo
+            cat "registro/${OGGI}-societa.md"
+          } > /tmp/corpo_pr.md
+          gh pr create --base main --head "${ramo}" \
+            --title "Aggiorna il registro delle società, stagione ${stagione}" \
+            --body-file /tmp/corpo_pr.md
+
+      - name: Riassunto
+        if: always()
+        env:
+          CAMBIATO: ${{ steps.novita.outputs.cambiato }}
+          PR_APERTA: ${{ steps.parametri.outputs.pr_aperta }}
+          OGGI: ${{ steps.parametri.outputs.oggi }}
+        run: |
+          {
+            echo "### Registro delle società del ${OGGI:-?}"
+            if [ "${CAMBIATO}" = "true" ] && [ -z "${PR_APERTA}" ]; then
+              echo "Registro cambiato: pull request aperta sul ramo \`societa/${OGGI}\`."
+            elif [ "${CAMBIATO}" = "true" ]; then
+              echo "Registro cambiato, ma la PR #${PR_APERTA} è ancora aperta: nessuna nuova PR. Il rapporto è nell'artefatto del job."
+            elif [ "${CAMBIATO}" = "false" ]; then
+              echo "Registro non cambiato: nessuna PR."
+            else
+              echo "Esecuzione interrotta prima della scrittura del registro: vedere i passi in rosso; dati/societa.yaml non è stato toccato."
+            fi
+            if [ -f "registro/${OGGI}-societa.md" ]; then
+              echo
+              echo "<details><summary>Rapporto</summary>"
+              echo
+              cat "registro/${OGGI}-societa.md"
+              echo
+              echo "</details>"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Avvisi dei guasti: parte sempre e scrive solo se il job di aggiornamento non è finito bene. La chiave "esecuzione-N" evita di segnalare due volte lo stesso guasto, anche rilanciando i job di questa esecuzione.
+  avvisi:
+    name: Segnala i guasti nella issue
+    needs: [societa]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v6
+
+      # Lo script usa solo la libreria standard: basta il Python della macchina, senza dipendenze da installare.
+      - name: Apre o commenta la issue dei guasti del registro delle società
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESITO: ${{ needs.societa.result }}
+          INDIRIZZO_ESECUZIONE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "${ESITO}" = "success" ]; then
+            echo "Nessun guasto: nessuna issue."
+            exit 0
+          fi
+          python3 script/segnala_guasti.py segnala --tipo societa --cosa "aggiornamento del registro delle società (fisr.info, scrittura, PR): esito ${ESITO}" --url "${INDIRIZZO_ESECUZIONE}" --chiave "esecuzione-${GITHUB_RUN_ID}" --scrivi
