@@ -65,7 +65,7 @@ Metti le piste in ordine di data, le più vicine prima, e lavorane al massimo 8.
 
 ## Passo 5: fonti nuove
 
-Una fonte nuova si aggiunge in fondo a `dati/fonti.yaml` con lo schema di `dati/LEGGIMI.md`, `stato: da_verificare` e `ultimo_controllo: OGGI`, solo se non è già nel file (confronta `url` e dominio). Ce ne sono di due tipi:
+Una fonte nuova si aggiunge a `dati/fonti.yaml` al suo posto in ordine di `id`, non in fondo, con lo schema di `dati/LEGGIMI.md`, `stato: da_verificare` e `ultimo_controllo: OGGI`, solo se non è già nel file (confronta `url` e dominio). Ce ne sono di due tipi:
 
 - **una pagina che elenca più gare del perimetro** (il calendario di una federazione, di un circuito, di un organizzatore con più eventi): nelle `note` che cosa offre e come si legge;
 - **il sito di una gara che si ripete, con la sola edizione passata** (passo 4, punto 3): `metodo: agente`, `frequenza: stagionale`, `copre: [gare]`, `affidabilita: organizzatore` e il `paese` della gara; nelle `note` il nome della gara, l'ultima edizione letta (date e indirizzo della pagina) e la pagina dove il sito annuncia gli eventi, se c'è. Il sito di un aggregatore, di un giornale o di un portale turistico non è mai una fonte di questo tipo (decisione del proprietario, 2026-12-08).
