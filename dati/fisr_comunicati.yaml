@@ -373,3 +373,11 @@ comunicati:
     url: "https://www.fisr.it/corsa/comunicati-ufficiali/category/601-2026.html?download=13650"
     stato: non_pertinente
     esito: "Letto il 2026-12-01: progetto di stage tecnici per le categorie Ragazzi 12 e Ragazzi, nessuna gara né Master o Amatori."
+
+  - id_scaricamento: 13665
+    anno: 2026
+    pubblicato_il: 2026-12-01
+    titolo: "CU 50 NEW GENERATION - STAGE TECNICO PATTINAGGIO CORSA - CAT- R - R12 - ELMAS (CA) 19 DICEMBRE 2026"
+    url: "https://www.fisr.it/corsa/comunicati-ufficiali/category/601-2026.html?download=13665"
+    stato: non_pertinente
+    esito: "Letto il 2026-12-08: stage tecnico federale per le categorie R12 e R a Elmas il 19 dicembre 2026, nessuna gara né Master o Amatori."
