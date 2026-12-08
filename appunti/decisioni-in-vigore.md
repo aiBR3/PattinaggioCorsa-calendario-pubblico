@@ -66,7 +66,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 
 ## Avvisi dei guasti
 
-- Le issue dei guasti di raccolta, arricchimento, rilettura e registro delle società (chi segnala, che cosa guarda il controllo, etichette, doppioni, che cosa resta scoperto): `script/LEGGIMI.md`, "Avvisi dei guasti"; chi mette le etichette: `CLAUDE.md`, Convenzioni; quando gli agenti lanciano lo script: passo 0 e passo 4 dei loro prompt (2026-12-03; registro delle società 2026-12-08).
+- Le issue dei guasti di raccolta, arricchimento, rilettura, scoperta e registro delle società (chi segnala, che cosa guarda il controllo, etichette, doppioni, che cosa resta scoperto): `script/LEGGIMI.md`, "Avvisi dei guasti"; chi mette le etichette: `CLAUDE.md`, Convenzioni; quando gli agenti lanciano lo script: passo 0 e passo 4 dei loro prompt (2026-12-03; registro delle società 2026-12-08).
 
 ## Calendario e pagina
 
@@ -78,7 +78,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 ## Fonti nuove
 
 - Skate Terminal, come si usa e perché solo a mano: `dati/fonti.yaml`, fonte `skate-terminal` (2026-11-22).
-- Solo qui. Scoperta di nuove gare: ricerca aperta ogni 2 settimane (2026-11-05). Se è in funzione lo dice `appunti/stato.md`.
+- Scoperta di nuove gare (fonti lette, ricerca aperta, limiti, che cosa scrive): `agenti/scoperta.md`; le frasi della ricerca aperta e la loro rotazione: `agenti/scoperta-ricerche.md`, che cambia solo il proprietario; la configurazione dell'attività: `agenti/attivita-pianificata.md` (ogni 2 settimane 2026-11-05; prompt, frasi e rotazione 2026-12-08). Se è in funzione lo dice `appunti/stato.md`.
 
 ## Architettura: chi fa cosa
 
@@ -94,5 +94,5 @@ Quando gira ogni livello: `CLAUDE.md`, "Come gira il calendario".
 | 3 | Verifica e classificazione: decide se la gara ammette Master/Amatori e cita la prova | script per i regolamenti di gara FISR (`converti_fisr.py`, art. 10); modello capace per le pagine degli organizzatori |
 | 4 | Supervisore: commenta la PR con riassunto e dubbi evidenziati | modello capace |
 | 5 | Pubblicazione: ICS + pagina via Pages | workflow Actions, dopo il merge del proprietario |
-| 6 | Scoperta: ricerca aperta di nuove gare e nuove fonti → propone aggiunte a `fonti.yaml` | modello capace |
+| 6 | Scoperta: ricerca aperta di nuove gare e nuove fonti → voci nuove con la prova e fonti `da_verificare` in `fonti.yaml` (`agenti/scoperta.md`) | modello capace |
 | 7 | Segnalazioni: dal modulo pubblico ai candidati ripuliti di `dati/segnalazioni.yaml` | script (`raccogli_segnalazioni.py`); i candidati li lavora il modello capace del livello 2b |
