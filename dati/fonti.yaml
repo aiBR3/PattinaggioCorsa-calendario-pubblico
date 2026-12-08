@@ -386,3 +386,15 @@
   stato: da_verificare
   note: "Censite il 2026-11-17: Francia (ffrs-calendario), Spagna (rfep-velocidad), Portogallo (fpp-velocidade), Austria (rollsport-austria) e Germania (driv-speedskating) hanno ora una voce propria. Restano da trovare la federazione svizzera (swiss-skate.ch porta a un sito estraneo: indirizzo non valido) e quella slovena (una ricerca web senza esito). A livello europeo: worldskate-europe-calendario."
   ultimo_controllo: 2026-11-17
+
+- id: lausitzer-sportevents-termine
+  nome: "Lausitzer-Sportevents e.V. — calendario degli eventi"
+  url: https://lausitzer-sportevents.de/marathon/termine/
+  paese: DE
+  metodo: agente
+  frequenza: stagionale
+  copre: [gare]
+  affidabilita: organizzatore
+  stato: da_verificare
+  note: "Trovata dalla scoperta il 2026-12-08. Calendario dell'organizzatore dello Spreewaldmarathon (Burg) e del Lausitz-Marathon (Klettwitz), che hanno le gare sui pattini già nel calendario (2027-04-24-burg-spreewaldmarathon-skate-marathon, 2027-05-08-klettwitz-lausitz-marathon-skate-marathon). La pagina 'Unsere Höhepunkte 2027' elenca date e luoghi delle sei manifestazioni dell'anno (Frostwiesen-Lauf 23-24/01, Schneeglöckchenlauf 19-21/03, Spreewaldmarathon 22-25/04, Lausitz-Marathon 08/05, Weinlauf 12/06, Lausitzer Seenland 100 03-04/07) e linka le pagine di iscrizione (anmeldung/anm.php?N=…), ma non dice quali hanno la gara sui pattini: quello sta sui siti dei singoli eventi. Dalla shell si legge (200). Serve ad accorgersi di una data che cambia; Seenland 100 2027 non ha gare sui pattini (voce escluso)."
+  ultimo_controllo: 2026-12-08
