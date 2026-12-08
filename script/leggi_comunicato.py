@@ -2,7 +2,7 @@
 """
 leggi_comunicato.py — il testo di un comunicato ufficiale FISR elencato in dati/fisr_comunicati.yaml.
 
-I comunicati sono PDF. Questo script ne scarica uno, controlla che sia davvero un PDF della pagina dei comunicati di www.fisr.it e ne stampa il testo, pagina per pagina, sullo standard output. Serve a chi lavora un comunicato (decisione del proprietario del 2026-11-26): così il testo arriva sempre dallo stesso strumento, con gli stessi controlli.
+I comunicati sono PDF. Questo script ne scarica uno, controlla che sia davvero un PDF della pagina dei comunicati di www.fisr.it e ne stampa il testo, pagina per pagina, sullo standard output. Serve a chi lavora un comunicato: così il testo arriva sempre dallo stesso strumento, con gli stessi controlli.
 
 Uso:
 
@@ -36,7 +36,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-# I comunicati non sono cifrati, quindi le librerie di crittografia non servono. Dichiararle assenti fa scegliere a pypdf il suo ripiego in puro Python: dove quelle installate dal sistema sono guaste, importarle manda in errore tutto pypdf (appunti/diario.md, 2026-11-26).
+# I comunicati non sono cifrati, quindi le librerie di crittografia non servono. Dichiararle assenti fa scegliere a pypdf il suo ripiego in puro Python: dove quelle installate dal sistema sono guaste, importarle manda in errore tutto pypdf (succede con il Python 3.11 dell'ambiente delle attività pianificate).
 sys.modules.setdefault("cryptography", None)
 sys.modules.setdefault("Crypto", None)
 

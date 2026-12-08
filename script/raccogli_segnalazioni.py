@@ -2,7 +2,7 @@
 """
 raccogli_segnalazioni.py — dal modulo pubblico delle segnalazioni (Tally) ai candidati di dati/segnalazioni.yaml.
 
-Chiunque può compilare il modulo, quindi tutto ciò che arriva da lì è testo scritto da sconosciuti: può essere sbagliato, può essere spam, può essere una frase costruita apposta per sembrare un ordine a chi la legge (persona, script o agente). Questo script è il filtro: lascia passare solo valori chiusi (tipo, paese, date) e tre testi corti ripuliti (nome, luogo, link); tutto il resto resta nel modulo. Decisioni del proprietario del 2026-11-22 (appunti/decisioni.md).
+Chiunque può compilare il modulo, quindi tutto ciò che arriva da lì è testo scritto da sconosciuti: può essere sbagliato, può essere spam, può essere una frase costruita apposta per sembrare un ordine a chi la legge (persona, script o agente). Questo script è il filtro: lascia passare solo valori chiusi (tipo, paese, date) e tre testi corti ripuliti (nome, luogo, link); tutto il resto resta nel modulo.
 
 Tre modi d'uso:
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-raccogli_fisr.py — raccolta (livello 1) dal calendario corsa di fisr.info.
+raccogli_fisr.py — raccolta dal calendario corsa di fisr.info.
 
 Legge la lista per stagione (corsa_calendario.php) e, a richiesta, il regolamento di ogni gara (corsa_trofeo_modulo.php?id_manif=N). Restituisce dati GREZZI in JSON: non classifica, non scarta, non corregge i nomi. Chi decide è un altro passo.
 
 Uso:
-    python3 script/raccogli_fisr.py --uscita registro/raccolta.json [--anno 2026] [--anno 2027] [--da 2026-01-01] [--regolamenti] [--pausa 0.5]
+    python3 script/raccogli_fisr.py --uscita dati/fisr_raccolta.json [--anno 2026] [--anno 2027] [--da 2026-01-01] [--regolamenti] [--pausa 0.5]
 
   --anno N      parametro "anno" di fisr.info: N=2026 dà la stagione 2025/26, N=2027 la 2026/27, e così via. Senza --anno: la stagione corrente.
   --da DATA     tiene solo le righe con data di inizio >= DATA (dopo il parsing).

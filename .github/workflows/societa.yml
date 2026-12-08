@@ -1,7 +1,7 @@
-# Registro delle società da fisr.info, due volte a stagione (decisione del proprietario, 2026-12-08).
+# Registro delle società da fisr.info, due volte a stagione.
 #
 # Quando: il 1° luglio, a metà stagione, e il 1° novembre, a stagione federale finita (va da ottobre a settembre), alle 04:37 UTC; oppure a mano da "Actions → Run workflow", con la possibilità di indicare la stagione.
-# Cosa: esegue script/raccogli_societa.py sulla stagione dell'anno in corso (parametro "anno" di fisr.info: 2027 = stagione 2026/27), con i regolamenti di gara dell'ultima raccolta committata in registro/; se dati/societa.yaml cambia apre una pull request dal ramo societa/AAAA-MM-GG, una sola alla volta. Non scrive mai su main, non cerca sul web e non apre i siti delle società. Come funziona: script/LEGGIMI.md, paragrafo "Il workflow societa.yml".
+# Cosa: esegue script/raccogli_societa.py sulla stagione dell'anno in corso (parametro "anno" di fisr.info: 2027 = stagione 2026/27), con i regolamenti di gara dell'ultima raccolta committata (dati/fisr_raccolta.json); se dati/societa.yaml cambia apre una pull request dal ramo societa/AAAA-MM-GG, una sola alla volta. Non scrive mai su main, non cerca sul web e non apre i siti delle società. Come funziona: script/LEGGIMI.md, paragrafo "Il workflow societa.yml".
 #
 # Lo tiene attivo il job "mantieni_attivo" di raccolta.yml, che parte ogni settimana: da solo questo workflow, con due esecuzioni l'anno, verrebbe spento da GitHub dopo 60 giorni senza attività. Se il job di aggiornamento fallisce, il job "avvisi" apre o commenta la issue "Guasto: societa" (script/LEGGIMI.md, "Avvisi dei guasti").
 
@@ -61,12 +61,10 @@ jobs:
           else
             anno=$(date -u +%Y)
           fi
-          # I nomi dei file iniziano con la data: l'ultimo in ordine alfabetico è la raccolta più recente.
-          shopt -s nullglob
-          raccolte=(registro/*-raccolta-fisr.json)
+          # L'ultima raccolta committata; se manca, il registro si aggiorna senza i regolamenti di gara.
           raccolta=""
-          if [ "${#raccolte[@]}" -gt 0 ]; then
-            raccolta="${raccolte[-1]}"
+          if [ -f dati/fisr_raccolta.json ]; then
+            raccolta="dati/fisr_raccolta.json"
           fi
           numero=$(gh pr list --state open --json number,headRefName \
             --jq '[.[] | select(.headRefName | startswith("societa/"))] | first | .number // empty')
@@ -88,7 +86,7 @@ jobs:
           RACCOLTA: ${{ steps.parametri.outputs.raccolta }}
         run: |
           set -euo pipefail
-          argomenti=(--anno "${ANNO}" --registro dati/societa.yaml --rapporto "registro/${OGGI}-societa.md")
+          argomenti=(--anno "${ANNO}" --registro dati/societa.yaml --rapporto "uscita/${OGGI}-societa.md")
           if [ -n "${RACCOLTA}" ]; then
             argomenti+=(--raccolta "${RACCOLTA}")
           fi
@@ -99,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: societa-${{ steps.parametri.outputs.oggi || 'senza-data' }}
-          path: registro/${{ steps.parametri.outputs.oggi }}-societa.md
+          path: uscita/${{ steps.parametri.outputs.oggi }}-societa.md
           if-no-files-found: ignore
           retention-days: 90
 
@@ -127,7 +125,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "${ramo}"
-          git add dati/societa.yaml "registro/${OGGI}-societa.md"
+          git add dati/societa.yaml
           git commit -m "Aggiorna il registro delle società, stagione ${stagione}" \
             -m "Aggiornamento automatico (workflow societa.yml): classifiche di società, risultati e regolamenti di gara di fisr.info. I campi compilati a mano o dall'arricchimento non sono stati toccati."
           git push origin "${ramo}"
@@ -146,7 +144,7 @@ jobs:
             echo
             echo "## Rapporto"
             echo
-            cat "registro/${OGGI}-societa.md"
+            cat "uscita/${OGGI}-societa.md"
           } > /tmp/corpo_pr.md
           gh pr create --base main --head "${ramo}" \
             --title "Aggiorna il registro delle società, stagione ${stagione}" \
@@ -170,11 +168,11 @@ jobs:
             else
               echo "Esecuzione interrotta prima della scrittura del registro: vedere i passi in rosso; dati/societa.yaml non è stato toccato."
             fi
-            if [ -f "registro/${OGGI}-societa.md" ]; then
+            if [ -f "uscita/${OGGI}-societa.md" ]; then
               echo
               echo "<details><summary>Rapporto</summary>"
               echo
-              cat "registro/${OGGI}-societa.md"
+              cat "uscita/${OGGI}-societa.md"
               echo
               echo "</details>"
             fi

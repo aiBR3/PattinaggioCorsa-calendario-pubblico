@@ -10,7 +10,7 @@ Da dove vengono i dati, per una stagione (parametro "anno" di fisr.info: 2026 = 
 Cosa NON fa: non cerca sul web, non apre i siti delle società, non decide nulla. I siti trovati nei regolamenti finiscono in `siti_candidati` finché una persona (o l'agente di arricchimento) non li verifica e li promuove a `sito`. I campi compilati a mano (nome, citta, sito, social, stato_sito, fonte_sito, note) non vengono mai sovrascritti: lo script aggiunge, non toglie.
 
 Uso:
-  python3 script/raccogli_societa.py --anno 2026 --registro dati/societa.yaml [--raccolta registro/AAAA-MM-GG-raccolta-fisr.json] [--rapporto registro/AAAA-MM-GG-societa.md] [--pausa 0.3] [--senza-risultati] [--senza-regolamenti]
+  python3 script/raccogli_societa.py --anno 2026 --registro dati/societa.yaml [--raccolta dati/fisr_raccolta.json] [--rapporto uscita/AAAA-MM-GG-societa.md] [--pausa 0.3] [--senza-risultati] [--senza-regolamenti]
   python3 script/raccogli_societa.py --solo-verifica --registro dati/societa.yaml
 
 Controlli: ogni pagina letta deve avere la forma attesa (tabella con codice numerico, intestazione "Organizzato da"), altrimenti la pagina viene segnalata nel rapporto e ignorata; il registro viene riletto e validato dopo la scrittura (chiavi, codici unici, URL, date); se qualcosa non torna lo script si ferma con un messaggio chiaro e non lascia un file a metà.
@@ -450,6 +450,7 @@ def principale(argomenti: list[str] | None = None) -> int:
     rapporto += ["", f"Registro scritto: {len(registro)} società, {con_sito} con sito, {con_candidati} con siti candidati da verificare."]
     testo = "\n".join(rapporto) + "\n"
     if opzioni.rapporto:
+        opzioni.rapporto.parent.mkdir(parents=True, exist_ok=True)
         opzioni.rapporto.write_text(testo, encoding="utf-8")
     print(testo)
     return 0

@@ -2701,7 +2701,7 @@
   verificato_il: 2026-11-22
   prova: "Non è una pattinata: nel calendario di Pattiniamo l'Italia, letto il 2026-11-22, l'evento è intitolato 'Berlino Maraton', senza la sigla PPUG, ed è una gara. Le gare di Berlino si leggono dalla fonte scc-events-calendario."
   note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Indizio, non prova: la fonte mette la maratona di Berlino al 25/09/2027, mentre il programma ufficiale letto finora non elenca l'inline (punto aperto 'Estero' di appunti/stato.md)."
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Indizio, non prova: la fonte mette la maratona di Berlino al 25/09/2027, mentre il programma ufficiale letto finora non elenca l'inline."
 
 - id: 2027-09-25-pollenza-memorial-gilda-leoperdi-trofeo
   nome: "XII Memorial Gilda Leoperdi - 2° Trofeo Città di Pollenza"

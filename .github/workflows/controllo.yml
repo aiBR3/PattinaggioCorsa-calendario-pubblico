@@ -1,4 +1,4 @@
-# Controllo giornaliero dei guasti: guarda se raccolta e arricchimento hanno fatto il loro lavoro e, se no, apre o commenta la issue dei guasti (decisione del proprietario, 2026-12-08).
+# Controllo giornaliero dei guasti: guarda se raccolta e arricchimento hanno fatto il loro lavoro e, se no, apre o commenta la issue dei guasti.
 #
 # Quando: ogni giorno alle 13:41 UTC (dopo le 12:00 UTC del martedì, l'ora da cui `controlla` si aspetta il commento dell'arricchimento), oppure a mano da "Actions → Run workflow".
 # Cosa: esegue `python3 script/segnala_guasti.py controlla --scrivi`, lo stesso controllo che gli agenti lanciano all'avvio: così un arricchimento che non parte affatto, o una raccolta che GitHub non fa partire, apre una issue anche se nessun agente gira. Che cosa guarda e che cosa resta scoperto: script/LEGGIMI.md, "Avvisi dei guasti".

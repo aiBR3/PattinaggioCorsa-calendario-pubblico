@@ -1,6 +1,6 @@
 # Attività pianificata "Arricchimento calendario pattinaggio corsa"
 
-L'attività pianificata Claude che ogni martedì esegue `agenti/arricchimento.md` la crea e la gestisce il proprietario dalla pagina delle attività pianificate (claude.ai/code/routines, oppure dall'app Claude per computer, scheda Code → Scheduled). Questo file è la memoria della sua configurazione: se l'attività va ricreata, si ricopia da qui. Il testo del prompt è volutamente corto: tutto il procedimento sta in `agenti/arricchimento.md`, nel repository, così si cambia con una PR senza toccare l'attività.
+L'attività pianificata Claude che ogni martedì esegue `agenti/arricchimento.md` la crea e la gestisce il proprietario dalla pagina delle attività pianificate (claude.ai/code/routines, oppure dall'app Claude per computer, scheda Code → Scheduled). Questo file è la memoria della sua configurazione: se l'attività va ricreata, si ricopia da qui. Il testo del prompt è volutamente corto: tutto il procedimento sta in `agenti/arricchimento.md`, nel repository, così si cambia con una PR senza toccare l'attività. Un prompt nuovo si collauda a mano, anche in cieco, prima di creare la sua attività.
 
 ## Testo del prompt (da incollare tale e quale)
 
@@ -11,7 +11,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 
 1. `CLAUDE.md` vale per intero: se non è già nel tuo contesto, leggilo. Per ora non leggere altro: che cosa consultare, e quando, lo dice il Passo 0 del prompt del punto 2.
 2. Leggi per intero `agenti/arricchimento.md` ed eseguilo alla lettera, dal Passo 0 al Passo 4, rispettando la tabella "Limiti". È il tuo unico compito: non fare altro.
-3. Regole che prevalgono su tutto: il ramo su cui fare commit e push lo decide `agenti/arricchimento.md` (il ramo `raccolta/AAAA-MM-GG` della PR di raccolta aperta, altrimenti `arricchimento/AAAA-MM-GG`), anche se le istruzioni della sessione propongono un ramo `claude/…`, che non va usato; non scrivere mai su `main`; non fondere e non approvare pull request; non inventare (campo sconosciuto = campo vuoto); non copiare contatti di persone; modifica `dati/eventi.yaml` e `dati/societa.yaml` solo con sostituzioni testuali mirate; commit e push ogni 5 voci; lascia traccia in `registro/` e, nei casi che dice il passo 4, in `appunti/diario.md`.
+3. Regole che prevalgono su tutto: il ramo su cui fare commit e push lo decide `agenti/arricchimento.md` (il ramo `raccolta/AAAA-MM-GG` della PR di raccolta aperta, altrimenti `arricchimento/AAAA-MM-GG`), anche se le istruzioni della sessione propongono un ramo `claude/…`, che non va usato; non scrivere mai su `main`; non fondere e non approvare pull request; non inventare (campo sconosciuto = campo vuoto); non copiare contatti di persone; modifica `dati/eventi.yaml` e `dati/societa.yaml` solo con sostituzioni testuali mirate; commit e push ogni 5 voci; nei casi che dice il passo 4, lascia una voce in `appunti/diario.md`.
 4. Finisci con un messaggio in italiano: i numeri (voci nuove lavorate, voci vecchie ricontrollate, siti trovati e per quale via, confermate, escluse, dubbi) e il link alla PR. Se un passo si blocca, scrivi cosa è successo e dove ti sei fermato, poi fermati.
 ```
 
@@ -25,8 +25,8 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | un ambiente dedicato (nome suggerito `Calendario pattinaggio`) con Network access = **Full** | L'ambiente `Default` ha accesso di rete `Trusted`: solo registri di pacchetti e GitHub. L'agente deve raggiungere dalla shell fisr.info, attivita.rollergames.it, web.archive.org e i siti degli organizzatori, che non si conoscono in anticipo: con `Trusted` ogni `curl` fallisce e l'arricchimento non trova nulla. In alternativa a `Full`: `Custom` con `fisr.info`, `www.fisr.info`, `attivita.rollergames.it`, `web.archive.org` e la casella "Also include default list of common package managers"; ma i siti degli organizzatori resterebbero fuori |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |
-| Modello | Opus 5.5 | Scelta del proprietario (2026-11-06) |
-| Effort | Medium (Medio) | Idem; è il livello con cui è passato il terzo collaudo cieco (`registro/2026-11-06-arricchimento-collaudo-3.md`) |
+| Modello | Opus 5.5 | Scelta del proprietario |
+| Effort | Medium (Medio) | Scelta del proprietario |
 | Connettori | nessuno (togliere tutti quelli proposti) | GitHub non serve come connettore: le chiamate `gh api` passano dal proxy git della sessione. Meno connettori, meno cose che l'agente può toccare |
 | Approvazione | automatica (modalità predefinita delle esecuzioni pianificate: un classificatore approva o blocca le azioni) | Senza, l'esecuzione si fermerebbe alla prima richiesta di permesso, di notte |
 
@@ -39,7 +39,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 
 # Attività pianificata "Rilettura mensile calendario pattinaggio corsa"
 
-Seconda attività pianificata Claude (decisione del proprietario, 2026-11-22): esegue `agenti/rilettura-mensile.md`. Anche questa la crea e la gestisce il proprietario, dalla stessa pagina delle attività pianificate; questa sezione è la memoria della sua configurazione. Collaudo cieco prima della creazione: `registro/2026-11-22-rilettura-collaudo-1.md`.
+Seconda attività pianificata Claude: esegue `agenti/rilettura-mensile.md`. Anche questa la crea e la gestisce il proprietario, dalla stessa pagina delle attività pianificate; questa sezione è la memoria della sua configurazione.
 
 ## Testo del prompt (da incollare tale e quale)
 
@@ -64,8 +64,8 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | lo stesso ambiente dell'arricchimento, con Network access = **Full** | L'agente apre dalla shell i siti degli organizzatori, che cambiano con le gare: con `Trusted` ogni `curl` fallisce |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |
-| Modello | Opus 5.5 | Scelta del proprietario (2026-11-22). I collaudi ciechi sono passati sia con Sonnet (`registro/2026-11-22-rilettura-collaudo-1.md`) sia con Opus a impegno medio (`registro/2026-11-22-rilettura-collaudo-2.md`): Opus è più lento e più costoso, e nel collaudo non ha dato falsi allarmi |
-| Effort | Medium (Medio) | Impostato dal proprietario nell'attività il 2026-11-22, come per l'arricchimento; è il livello del collaudo 2. Dalla sessione l'impegno di un'attività non si legge: fa fede la pagina dell'attività |
+| Modello | Opus 5.5 | Scelta del proprietario. Anche Sonnet fa il lavoro, più in fretta e spendendo meno; Opus non ha dato falsi allarmi |
+| Effort | Medium (Medio) | Come per l'arricchimento. Dalla sessione l'impegno di un'attività non si legge: fa fede la pagina dell'attività |
 | Connettori | nessuno (togliere tutti quelli proposti) | Come per l'arricchimento: `gh api` passa dal proxy git della sessione |
 | Approvazione | automatica | Senza, l'esecuzione si fermerebbe alla prima richiesta di permesso, di notte |
 | Correzione automatica delle pull request | spenta | Come per l'arricchimento |
@@ -80,7 +80,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 
 # Attività pianificata "Scoperta calendario pattinaggio corsa"
 
-Terza attività pianificata Claude (decisione del proprietario, 2026-12-08): esegue `agenti/scoperta.md`. Anche questa la crea e la gestisce il proprietario, dalla stessa pagina delle attività pianificate; questa sezione è la memoria della sua configurazione. Collaudo cieco prima della creazione: `registro/2026-12-08-scoperta-collaudo-1.md`.
+Terza attività pianificata Claude: esegue `agenti/scoperta.md`. Anche questa la crea e la gestisce il proprietario, dalla stessa pagina delle attività pianificate; questa sezione è la memoria della sua configurazione.
 
 ## Testo del prompt (da incollare tale e quale)
 
@@ -101,7 +101,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 |---|---|---|
 | Nome | `Scoperta calendario pattinaggio corsa` | |
 | Prompt | il testo qui sopra | |
-| Trigger | il 10 e il 25 di ogni mese alle 06:41 (ora locale del proprietario, Europe/Rome): dopo la creazione, da Edit → Custom, con l'espressione cron `CRON_TZ=Europe/Rome 41 6 10,25 * *` | Ogni due settimane (decisione del 2026-11-05), fuori dai giorni della rilettura (1–7 e 15–21); due giorni fissi del mese, quindi nessuna esecuzione a vuoto. Il giorno serve anche al prompt per scegliere le frasi (passo 3) |
+| Trigger | il 10 e il 25 di ogni mese alle 06:41 (ora locale del proprietario, Europe/Rome): dopo la creazione, da Edit → Custom, con l'espressione cron `CRON_TZ=Europe/Rome 41 6 10,25 * *` | Ogni due settimane, fuori dai giorni della rilettura (1–7 e 15–21); due giorni fissi del mese, quindi nessuna esecuzione a vuoto. Il giorno serve anche al prompt per scegliere le frasi (passo 3) |
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | lo stesso ambiente dell'arricchimento, con Network access = **Full** | L'agente apre dalla shell i siti degli organizzatori, che non si conoscono in anticipo |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |

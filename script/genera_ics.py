@@ -83,7 +83,7 @@ ESPRESSIONE_REGOLAMENTO_FISR = re.compile(
 ETICHETTA_LINK_PRINCIPALE = "URL"                    # la pagina dell'organizzatore (o, in mancanza, quella d'iscrizione)
 ETICHETTA_LINK_REGOLAMENTO = "Regolamento FISR"      # il regolamento di gara su fisr.info
 DOMINI_FEDERALI = ("www.fisr.info", "fisr.info", "www.fisr.it", "fisr.it")
-TESTO_ISCRIZIONE_FEDERALE = "tramite società di appartenenza"   # accanto alla scadenza delle gare federali (decisione del proprietario, 2026-12-01; testo accorciato lo stesso giorno)
+TESTO_ISCRIZIONE_FEDERALE = "tramite società di appartenenza"   # accanto alla scadenza delle gare federali
 
 SUFFISSO_UID = "@pattinaggiocorsa-calendario-pubblico"
 NOME_CALENDARIO = "Pattinaggio corsa — gare ed eventi Master/Amatori"
@@ -319,7 +319,7 @@ def converti_evento(grezzo, posizione: int, esito: Esito) -> Evento | None:
     stato = converti_testo(grezzo["stato"], "stato", contesto, esito, obbligatorio=True)
     if stato and stato not in STATI_AMMESSI:
         esito.errore(f"{contesto}: 'stato' {stato!r} non ammesso; ammessi: {sorted(STATI_AMMESSI)}")
-    # Perimetro. Un paese fuori dall'elenco è ammesso solo per una voce "escluso": è la memoria di un evento scartato proprio perché fuori perimetro, così nessuno lo ripropone (decisione 2026-11-22); una voce esclusa non viene pubblicata.
+    # Perimetro. Un paese fuori dall'elenco è ammesso solo per una voce "escluso": è la memoria di un evento scartato proprio perché fuori perimetro, così nessuno lo ripropone; una voce esclusa non viene pubblicata.
     if paese and paese not in PAESI_AMMESSI:
         if stato != "escluso":
             esito.errore(f"{contesto}: 'paese' {paese!r} fuori perimetro; ammessi: {sorted(PAESI_AMMESSI)}; un altro paese è ammesso solo con stato 'escluso' (se il perimetro cambia, aggiorna CLAUDE.md, dati/LEGGIMI.md e questo script)")
@@ -428,7 +428,7 @@ def collegamento_regolamento(evento: Evento) -> str:
 
 
 def collegamenti_descrizione(evento: Evento) -> list[tuple[str, str]]:
-    """Le righe dei link in fondo alla descrizione, come coppie (etichetta, indirizzo), ciascuna solo se c'è: la pagina dell'organizzatore sotto [URL], poi il regolamento di gara sotto [Regolamento FISR]. L'etichetta dice sempre che cos'è il link: una voce che ha solo il regolamento mostra solo [Regolamento FISR] (decisione del proprietario, 2026-11-17)."""
+    """Le righe dei link in fondo alla descrizione, come coppie (etichetta, indirizzo), ciascuna solo se c'è: la pagina dell'organizzatore sotto [URL], poi il regolamento di gara sotto [Regolamento FISR]. L'etichetta dice sempre che cos'è il link: una voce che ha solo il regolamento mostra solo [Regolamento FISR]."""
     righe: list[tuple[str, str]] = []
     principale = collegamento_evento(evento)
     if principale and not numero_regolamento(principale):
@@ -450,7 +450,7 @@ def etichetta_categorie(evento: Evento) -> str:
 
 
 def e_gara_federale(evento: Evento) -> bool:
-    """Vero per una gara che ha tra i suoi indirizzi la lista federale, un regolamento di gara o un comunicato FISR. A queste gare partecipa solo chi è tesserato con una società affiliata, ed è la società a iscriverlo sul sito federale (regolamenti di gara, art. 2 e 4): una pagina pubblica di iscrizione non esiste e url_iscrizione resta vuoto (decisione del proprietario, 2026-12-01)."""
+    """Vero per una gara che ha tra i suoi indirizzi la lista federale, un regolamento di gara o un comunicato FISR. A queste gare partecipa solo chi è tesserato con una società affiliata, ed è la società a iscriverlo sul sito federale (regolamenti di gara, art. 2 e 4): una pagina pubblica di iscrizione non esiste e url_iscrizione resta vuoto."""
     if evento.tipo != "gara":
         return False
     for indirizzo in (evento.url_ufficiale, evento.url_iscrizione, *(fonte.url for fonte in evento.fonti)):

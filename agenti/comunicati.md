@@ -1,6 +1,6 @@
 # Comunicati FISR: procedura per l'agente del martedì
 
-Questo file si legge solo quando `dati/fisr_comunicati.yaml` ha comunicati con `stato: nuovo`: lo dice il passo 2 di `agenti/arricchimento.md`, di cui questa procedura è una parte. Valgono le sue regole, la sua tabella "Limiti" e i suoi passi 0, 1 e 4. Decisioni del proprietario del 2026-11-22 e del 2026-11-26.
+Questo file si legge solo quando `dati/fisr_comunicati.yaml` ha comunicati con `stato: nuovo`: lo dice il passo 2 di `agenti/arricchimento.md`, di cui questa procedura è una parte. Valgono le sue regole, la sua tabella "Limiti" e i suoi passi 0, 1 e 4.
 
 ## Che cosa sono
 
@@ -36,7 +36,7 @@ Valgono i punti 6, 7 e 8 del passo 3 di `agenti/arricchimento.md`: si compila so
 - `note`: ciò che serve a chi pattina, cioè giorni e orari delle gare Master o Amatori, prova del percorso, come ci si iscrive;
 - `fonti`: l'`url` del comunicato così com'è scritto in `dati/fisr_comunicati.yaml`, con `letto_il: OGGI`;
 - `categorie`, `prova` e `stato` secondo il punto 7: il comunicato è un documento FISR e vale come prova (regola 3). La citazione dice numero e data del comunicato e il titolo della sezione, per esempio `Comunicato ufficiale FISR n. 37 del 24 luglio 2026, "Gare previste": «Categoria Master F/M …»`. Se la voce ha già una prova, la frase nuova si accoda; in tutti e due i casi metti `verificato_il: OGGI`;
-- `url_ufficiale` non diventa mai il comunicato (decisione del 2026-11-26): lo compila il passo 3 di `agenti/arricchimento.md` (pagina dell'evento, regolamento di gara o home del sito dell'organizzatore).
+- `url_ufficiale` non diventa mai il comunicato: lo compila il passo 3 di `agenti/arricchimento.md` (pagina dell'evento, regolamento di gara o home del sito dell'organizzatore).
 
 In `note_interne`, prima della frase `Arricchimento`, aggiungi una frase `Comunicato n. N del AAAA-MM-GG letto il OGGI: …` con i campi compilati e, se il comunicato cita il sito dell'evento o dell'organizzatore, `sito citato: INDIRIZZO`.
 
