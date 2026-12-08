@@ -13,7 +13,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 ## Chi scrive e chi fonde
 
 - Solo pull request, e su `main` fonde solo il proprietario: `CLAUDE.md`, regola 1 (2026-11-05).
-- Solo qui. Come fonde: nel ruleset "Protezione su main" il proprietario è l'unico che può scavalcare "Restrict updates", quindi fonde ogni PR scavalcando le regole del ramo; un'approvazione decade ai commit successivi (2026-11-22).
+- Come fonde il proprietario, e ogni altro procedimento che applica solo lui: `appunti/compiti-del-proprietario.md` (2026-11-22; il file dal 2026-12-08).
 - Solo qui. Chi deve rivedere che cosa: tutto è del proprietario tranne i file elencati in `CODEOWNERS`, quelli che raccolta e arricchimento scrivono ogni settimana (2026-11-17, 2026-11-22); `appunti/diario.md` resta del proprietario (2026-11-24). Finché una PR tocca solo quei file GitHub non chiede nessuna revisione; se tocca altro chiede quella del proprietario: è l'avviso che nella PR c'è qualcosa da guardare oltre ai dati (verificato sulla PR #93).
 - Solo qui. Le sessioni Claude e le attività pianificate lavorano con un account GitHub secondario, senza permessi di amministratore; nei file il suo nome non si scrive (2026-11-22).
 - Solo qui. GitHub Pages pubblica solo dal ramo `main` (2026-11-22).
@@ -57,7 +57,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 
 ## Arricchimento del martedì
 
-- Procedimento, limiti, che cosa l'agente decide da solo e che cosa non tocca mai, su quale ramo scrive: `agenti/arricchimento.md` (2026-11-06, 2026-11-17; pattinate 2026-11-22; regolamento cambiato 2026-11-24; revisione dopo i collaudi 4, 5 e 6, note pubbliche dopo uno spostamento di data, sito di un altro soggetto nel registro, "FISR" come organizzatore 2026-11-26; limiti tarati 2026-12-01). La procedura per i comunicati FISR sta in un file a parte, `agenti/comunicati.md`, letto solo quando ce ne sono di nuovi (2026-11-26).
+- Procedimento, limiti, che cosa l'agente decide da solo e che cosa non tocca mai, su quale ramo scrive: `agenti/arricchimento.md` (2026-11-06, 2026-11-17; pattinate 2026-11-22; regolamento cambiato 2026-11-24; revisione dopo i collaudi 4, 5 e 6, note pubbliche dopo uno spostamento di data, sito di un altro soggetto nel registro, "FISR" come organizzatore 2026-11-26; limiti tarati 2026-12-01; voci nate da segnalazioni confermate anche dal ricontrollo 2026-12-08). La procedura per i comunicati FISR sta in un file a parte, `agenti/comunicati.md`, letto solo quando ce ne sono di nuovi (2026-11-26).
 - Modello, impegno, orario, rete, approvazione: `agenti/attivita-pianificata.md`, "Configurazione" (2026-11-06, "Fase 3 attiva").
 
 ## Rilettura

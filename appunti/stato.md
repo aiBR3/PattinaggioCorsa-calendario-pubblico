@@ -11,7 +11,7 @@ Una riga per fase. Che cosa è successo in ciascuna sta in `appunti/decisioni.md
 - **Fase 2 — in funzione dal 2026-11-06:** la raccolta settimanale da fisr.info (`raccolta.yml`).
 - **Fase 3 — attiva dal 2026-11-06:** arricchimento e verifica con un modello, come attività pianificata; dal 2026-11-22 anche la rilettura.
 - **Fase 4 — avviata il 2026-11-17:** fonti nuove, una alla volta, a partire dal censimento (`registro/2026-11-17-censimento-fonti.md`). Attive dal 2026-11-22 le pattinate di Pattiniamo l'Italia e il modulo pubblico delle segnalazioni; dal 2026-11-26 lo script della raccolta elenca i comunicati FISR e l'agente del martedì li legge; dal 2026-12-08 la scoperta (ricerca aperta di gare e fonti nuove) ha il suo prompt, `agenti/scoperta.md`, e parte quando il proprietario crea l'attività. Che cosa viene dopo è nei punti aperti.
-- **A regime:** l'aggiornamento degli eventi senza intervento del proprietario (richiesta del 2026-11-06). Che cosa manca è nel punto aperto "Fusione automatica a regime".
+- **A regime:** l'aggiornamento degli eventi senza intervento del proprietario (richiesta del 2026-11-06). Che cosa manca è nel punto aperto "Fusione automatica a regime"; che cosa resta al proprietario anche allora: `appunti/compiti-del-proprietario.md`.
 
 ## Punti aperti
 
