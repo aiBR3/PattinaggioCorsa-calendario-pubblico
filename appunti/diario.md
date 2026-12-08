@@ -26,7 +26,7 @@ Le voci su difetti degli script ormai corretti, che una prova automatica impedis
 
 - **Volevo:** usare Claude in Chrome (con il login del proprietario) per attivare Pages.
 - **Successo:** "Browser extension is not connected".
-- **Invece:** per ora le operazioni nell'interfaccia GitHub le fa il proprietario. Da riprovare quando servirà per Facebook (Fase 4): l'estensione va collegata allo stesso account claude.ai.
+- **Invece:** le operazioni nell'interfaccia GitHub le fa il proprietario. Per usare l'estensione va collegata allo stesso account claude.ai.
 
 ## 2026-11-05 — Sessione Claude: WebFetch legge solo URL già comparsi nella conversazione
 
@@ -92,7 +92,7 @@ Le voci su difetti degli script ormai corretti, che una prova automatica impedis
 
 - **Volevo:** far trovare a un agente nuovo, con il solo prompt `agenti/arricchimento.md`, i siti degli organizzatori dei casi di prova 1 (Vado Ligure) e 2 (Pordenone), e dei 5 club italiani delle voci future pubblicate.
 - **Successo:** 0 siti su 7. Con 3 ricerche per evento (organizzatore + città; nome + anno; parte distintiva + "pattinaggio corsa") la ricerca web della sessione restituisce solo giornali locali, agenzie, PDF di FIDAL e Federciclismo, calcio e Formula 1; i siti delle piccole società non compaiono. Nemmeno le query esatte che il 2026-11-06 avevano portato a vadosustrada2026.it e skatingclubcomina.eu li fanno uscire. I giornali nell'estratto nominano però l'organizzatore e l'impianto (ivg.it: "Roller Sports Vado Ligure", stadio Chittolina).
-- **Invece:** per gli organizzatori già noti (SCC Events) la rilettura della pagina costa zero ricerche e funziona. Per i club italiani le strade da valutare (decisione del proprietario, PR #33): leggere un articolo di giornale al solo scopo di ricavare nome e dominio dell'organizzatore, poi una ricerca mirata con il nome esatto; aprire il regolamento di gara FISR (art. 1 nomina la società organizzatrice); cercare il club nell'elenco delle società affiliate FISR; oppure rimandare i piccoli club ai social della Fase 4 e non spendere ricerche. Dettagli in `registro/2026-11-06-arricchimento.md`.
+- **Invece:** per gli organizzatori già noti (SCC Events) la rilettura della pagina costa zero ricerche e funziona. Per i club italiani si cerca prima nel registro delle società e nel regolamento di gara, poi sul web (regola 10 di `CLAUDE.md`). Dettagli in `registro/2026-11-06-arricchimento.md`.
 
 ## 2026-11-06 — fisr.info: le classifiche di società danno il codice FISR, i regolamenti danno i siti
 
@@ -128,7 +128,7 @@ Le voci su difetti degli script ormai corretti, che una prova automatica impedis
 
 - **Volevo:** installare le dipendenze con `pip install -r script/requisiti.txt` (passo 0.4) e poi eseguire `genera_ics.py`.
 - **Successo:** `pip` è quello di sistema (Python 3.13), `python3` è 3.11: l'installazione riesce ma `genera_ics.py` risponde "Manca una dipendenza (No module named 'icalendar')". `python3 -m pip install` senza opzioni fallisce su PyYAML installato da Debian ("RECORD file not found").
-- **Invece:** `python3 -m pip install --ignore-installed -r script/requisiti.txt`. Da valutare se scriverlo così nel passo 0.4 di `agenti/arricchimento.md`.
+- **Invece:** `python3 -m pip install --ignore-installed -r script/requisiti.txt`.
 
 ## 2026-11-22 — Account di Claude: push rifiutato con l'app Claude sospesa
 
@@ -158,7 +158,7 @@ Le voci su difetti degli script ormai corretti, che una prova automatica impedis
 
 - **Volevo:** aprire dalla sessione una pagina Facebook e un profilo Instagram di una società (indirizzi indicati dal proprietario), per capire quale dei due social un agente legge meglio.
 - **Successo:** WebFetch li rifiuta entrambi (`robots_disallowed`: lo vietano i loro `robots.txt`); lo scaricamento con `curl` dalla shell, con l'intestazione di un browser, è stato bloccato dal controllo dei permessi della sessione.
-- **Invece:** i social non si leggono né con WebFetch né dalla shell: resta il browser (Fase 4). Tra i due si preferisce Facebook, che a chi non ha fatto l'accesso mostra più di Instagram (presentazione, ultimi post ed eventi delle pagine pubbliche), secondo le guide tecniche lette il 2026-12-02.
+- **Invece:** i social non si leggono né con WebFetch né dalla shell: resta il browser. Tra i due si preferisce Facebook, che a chi non ha fatto l'accesso mostra più di Instagram (presentazione, ultimi post ed eventi delle pagine pubbliche), secondo le guide tecniche lette il 2026-12-02.
 
 ## 2026-12-08 — Scoperta: le schede degli aggregatori dei risultati di ricerca non si leggono
 

@@ -1,4 +1,4 @@
-# Raccolta settimanale da fisr.info (Fase 2) e, dal 2026-11-22, dal calendario delle pattinate di Pattiniamo l'Italia.
+# Raccolta settimanale da fisr.info e, dal 2026-11-22, dal calendario delle pattinate di Pattiniamo l'Italia.
 #
 # Quando: ogni domenica alle 05:17 UTC (perché la domenica: appunti/decisioni.md, 2026-12-01), oppure a mano da "Actions → Run workflow" (con la possibilità di indicare un intervallo di id da scandire e una data minima).
 # Cosa: lancia gli script deterministici (raccogli_fisr.py → converti_fisr.py → genera_ics.py); se dati/eventi.yaml cambia (voci nuove, oppure voci esistenti promosse perché è arrivato il regolamento di gara o l'autorizzazione, oppure aggiornate perché il regolamento di gara è cambiato) apre una pull request, che il proprietario rivede (nomi, luoghi, organizzatori, regola 10 di CLAUDE.md) e fonde a mano. Non scrive mai su main. Non giudica: le voci hanno lo stato che converti_fisr.py sa dimostrare con il regolamento di gara (confermato/escluso) oppure da_verificare.
