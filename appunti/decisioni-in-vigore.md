@@ -66,7 +66,8 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 
 ## Avvisi dei guasti
 
-- Le issue dei guasti di raccolta, arricchimento, rilettura, scoperta, registro delle società, pubblicazione e controllo giornaliero (chi segnala, che cosa guarda il controllo, etichette, doppioni, che cosa resta scoperto): `script/LEGGIMI.md`, "Avvisi dei guasti"; chi mette le etichette: `CLAUDE.md`, Convenzioni; quando gli agenti lanciano lo script: passo 0 e passo 4 dei loro prompt (2026-12-03; registro delle società, pubblicazione e controllo giornaliero 2026-12-08).
+- Le issue dei guasti di raccolta, arricchimento, rilettura, scoperta, registro delle società, pubblicazione, controllo giornaliero e promemoria mensile (chi segnala, che cosa guarda il controllo, etichette, doppioni, che cosa resta scoperto): `script/LEGGIMI.md`, "Avvisi dei guasti"; chi mette le etichette: `CLAUDE.md`, Convenzioni; quando gli agenti lanciano lo script: passo 0 e passo 4 dei loro prompt (2026-12-03; registro delle società, pubblicazione, controllo giornaliero e promemoria 2026-12-08).
+- Il promemoria mensile del proprietario (una issue il 1° del mese, etichetta `promemoria`): `script/LEGGIMI.md`, "Promemoria mensile"; la lista che ricopia: `appunti/compiti-del-proprietario.md`, "A calendario" (2026-12-08).
 
 ## Calendario e pagina
 

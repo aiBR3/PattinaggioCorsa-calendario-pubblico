@@ -64,6 +64,9 @@ jobs:
       - name: Prova gli avvisi dei guasti su risposte di GitHub costruite
         run: python3 script/prove_segnala_guasti.py
 
+      - name: Prova il promemoria mensile su risposte di GitHub costruite
+        run: python3 script/prove_promemoria.py
+
       - name: Prova il registro delle società su pagine costruite
         run: python3 script/prove_raccogli_societa.py
 
