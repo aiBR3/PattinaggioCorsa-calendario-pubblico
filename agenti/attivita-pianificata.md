@@ -75,7 +75,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 
 - Per provarla subito: "Run now" nella pagina dell'attività. Nei giorni senza giro si ferma con "Oggi non è previsto nessun giro di rilettura": è il comportamento atteso. Per forzare un giro fuori calendario si avvia una sessione a mano con lo stesso testo più le parole "giro completo" (o "giro corto").
 - Senza novità non apre PR e non lascia tracce nel repository: l'esito si legge nella pagina dell'attività ("History") e nella notifica di fine esecuzione.
-- Quando apre una PR (ramo `rilettura/AAAA-MM-GG`), in cima al testo ci sono le cose da decidere: date o luoghi diversi, gare annullate o rinviate, campi che la pagina contraddice, pagine sparite o sospette. L'agente non le applica: le applica il proprietario, o le chiede in una chat.
+- Quando apre una PR (ramo `rilettura/AAAA-MM-GG`), in cima al testo ci sono le cose da decidere; l'agente non le applica: che cosa ne fa il proprietario sta in `appunti/compiti-del-proprietario.md`.
 - Il testo del prompt si cambia qui e poi nell'attività; `agenti/rilettura-mensile.md` si cambia solo con una PR.
 
 # Attività pianificata "Scoperta calendario pattinaggio corsa"
@@ -116,6 +116,6 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 
 - Per provarla subito: "Run now" nella pagina dell'attività. Fa un giro intero in qualunque giorno; il giorno decide solo quali frasi usa quando sono più di 10.
 - Senza voci nuove e senza fonti nuove non apre PR e non lascia tracce nel repository: l'esito si legge nella pagina dell'attività ("History") e nella notifica di fine esecuzione.
-- Quando apre una PR (ramo `scoperta/AAAA-MM-GG`), le voci nuove sono in una tabella in cima e le cose da decidere subito dopo. Una fonte nuova arriva sempre `da_verificare`: la attiva il proprietario, cambiando `stato` in `dati/fonti.yaml`.
+- Quando apre una PR (ramo `scoperta/AAAA-MM-GG`), le voci nuove sono in una tabella in cima e le cose da decidere subito dopo. Una fonte nuova arriva sempre `da_verificare`: come la attiva il proprietario, o la scarta, sta in `appunti/compiti-del-proprietario.md`.
 - Le frasi della ricerca aperta si cambiano in `agenti/scoperta-ricerche.md`, con una PR: l'attività non va toccata.
 - Il testo del prompt si cambia qui e poi nell'attività; `agenti/scoperta.md` si cambia solo con una PR.
