@@ -1553,29 +1553,6 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo l'ultima parte è 'Pesaro Fano': letta come luogo; nessun gruppo indicato."
 
-- id: 2027-04-03-pattinata-valporoller-scaligera-vr
-  nome: "Valporoller e Pattinata Scaligera"
-  nome_fonte: "Valporoller e Pattinata Scaligera VR"
-  data_inizio: 2027-04-03
-  data_fine: 2027-04-04
-  luogo: "provincia di Verona"
-  paese: IT
-  tipo: pattinata
-  categorie: []
-  distanze: []
-  organizzatore: "Verona Roller"
-  url_ufficiale: "https://www.pattiniamolitalia.it/eventi/"
-  url_iscrizione: ""
-  scadenza_iscrizione: ""
-  stato: annunciato
-  fonti:
-    - url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics#46cb99mal5a846md8l774vp16k@google.com
-      letto_il: 2026-11-22
-  verificato_il: ""
-  prova: ""
-  note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il titolo indica solo la provincia (VR). Nell'ultima parte c'è anche il nome di una persona, non copiato."
-
 - id: 2027-04-03-berlino-kids-skating-generali-berliner-halbmarathon
   nome: "Kids Skating al Generali Berliner Halbmarathon"
   nome_fonte: ""
@@ -1600,6 +1577,29 @@
   prova: "Non ammette né Master né Amatori: è una gara per bambini. Pagina ufficiale 'Kids & Youth beim GENERALI BERLINER HALBMARATHON', riquadro 'Kids Skating': 'Wann: 03.04.2027 … Distanzen: 500 m bis 1600 m … Für wen: 0 bis 14 Jahre'."
   note: ""
   note_interne: "Scoperta 2026-12-08: pista da scc-events-calendario (riga 'Kids Skating at the GENERALI BERLIN HALF MARATHON, APRIL 03, 2027, Inline skating'); ricerche: nessuna; pagine: https://www.scc-events.com/en/events/calendar, https://skating-generali-berliner-halbmarathon.de/deine-anmeldung/infos-zur-anmeldung/kids-skating/ (reindirizza a https://www.generali-berliner-halbmarathon.de/anmelden/kids-and-youth). Tenuta come memoria per non riproporla; la gara degli adulti del giorno dopo è la voce 2027-04-04-berlino-generali-berlin-half-marathon-inlineskating."
+
+- id: 2027-04-03-pattinata-valporoller-scaligera-vr
+  nome: "Valporoller e Pattinata Scaligera"
+  nome_fonte: "Valporoller e Pattinata Scaligera VR"
+  data_inizio: 2027-04-03
+  data_fine: 2027-04-04
+  luogo: "provincia di Verona"
+  paese: IT
+  tipo: pattinata
+  categorie: []
+  distanze: []
+  organizzatore: "Verona Roller"
+  url_ufficiale: "https://www.pattiniamolitalia.it/eventi/"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics#46cb99mal5a846md8l774vp16k@google.com
+      letto_il: 2026-11-22
+  verificato_il: ""
+  prova: ""
+  note: ""
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il titolo indica solo la provincia (VR). Nell'ultima parte c'è anche il nome di una persona, non copiato."
 
 - id: 2027-04-04-berlino-generali-berlin-half-marathon-inlineskating
   nome: "Generali Berlin Half Marathon Inlineskating"
@@ -1947,31 +1947,6 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nella fonte: 'Val Sugana'."
 
-- id: 2027-05-16-vitoria-gasteiz-maraton-martin-fiz
-  nome: "Elproex Vitoria-Gasteiz Maratón Martín Fiz"
-  nome_fonte: ""
-  data_inizio: 2027-05-16
-  data_fine: 2027-05-16
-  luogo: "Vitoria-Gasteiz, partenza da Mendizorroza"
-  paese: ES
-  tipo: gara
-  categorie: []
-  distanze: []
-  organizzatore: ""
-  url_ufficiale: "https://www.maratonmartinfiz.com/"
-  url_iscrizione: ""
-  scadenza_iscrizione: ""
-  stato: escluso
-  fonti:
-    - url: https://www.maratonmartinfiz.com/
-      letto_il: 2026-12-08
-    - url: https://www.maratonmartinfiz.com/reglamentos/
-      letto_il: 2026-12-08
-  verificato_il: 2026-12-08
-  prova: "Nell'edizione 2027 non c'è una gara sui pattini: la home del sito dell'organizzatore, letta il 2026-12-08, annuncia '16 de MAYO de 2027 … Salida: Mendizorroza, 8:30h' e sotto 'CORRAS LO QUE CORRAS... ¡TENEMOS UNA DISTANCIA PARA TI!' elenca solo 42K, 21K, 10K, 5K e TXIKI, tutte di corsa; la pagina 'Reglamentos' ha i soli regolamenti 2027 di 5K, 10K, 21K e 42K; nessuna pagina nomina pattini o roller."
-  note: ""
-  note_interne: "Scoperta 2026-12-08: pista da 'maratona pattini in linea 2027' (articolo di un giornale locale, senza anno, secondo cui una delle edizioni passate aveva introdotto la maratona sui pattini); ricerche: 'Maratón Martín Fiz patines Vitoria 2027'; pagine: https://www.maratonmartinfiz.com/, https://www.maratonmartinfiz.com/reglamentos/. Tenuta come memoria per non riproporla; da riguardare solo se l'organizzatore annuncia di nuovo la gara sui pattini (patines/roller)."
-
 - id: 2027-05-16-terni-memorial
   nome: "I Memorial"
   nome_fonte: "I° Memorial"
@@ -1996,6 +1971,31 @@
   prova: "Regolamento di gara id_manif 7103, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
   note: "Manifestazione di categoria B su strada. Campo di gara: Circuito stadale sviluppo mt 450, piazzale Senio Terni."
   note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
+- id: 2027-05-16-vitoria-gasteiz-maraton-martin-fiz
+  nome: "Elproex Vitoria-Gasteiz Maratón Martín Fiz"
+  nome_fonte: ""
+  data_inizio: 2027-05-16
+  data_fine: 2027-05-16
+  luogo: "Vitoria-Gasteiz, partenza da Mendizorroza"
+  paese: ES
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: ""
+  url_ufficiale: "https://www.maratonmartinfiz.com/"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: escluso
+  fonti:
+    - url: https://www.maratonmartinfiz.com/
+      letto_il: 2026-12-08
+    - url: https://www.maratonmartinfiz.com/reglamentos/
+      letto_il: 2026-12-08
+  verificato_il: 2026-12-08
+  prova: "Nell'edizione 2027 non c'è una gara sui pattini: la home del sito dell'organizzatore, letta il 2026-12-08, annuncia '16 de MAYO de 2027 … Salida: Mendizorroza, 8:30h' e sotto 'CORRAS LO QUE CORRAS... ¡TENEMOS UNA DISTANCIA PARA TI!' elenca solo 42K, 21K, 10K, 5K e TXIKI, tutte di corsa; la pagina 'Reglamentos' ha i soli regolamenti 2027 di 5K, 10K, 21K e 42K; nessuna pagina nomina pattini o roller."
+  note: ""
+  note_interne: "Scoperta 2026-12-08: pista da 'maratona pattini in linea 2027' (articolo di un giornale locale, senza anno, secondo cui una delle edizioni passate aveva introdotto la maratona sui pattini); ricerche: 'Maratón Martín Fiz patines Vitoria 2027'; pagine: https://www.maratonmartinfiz.com/, https://www.maratonmartinfiz.com/reglamentos/. Tenuta come memoria per non riproporla; da riguardare solo se l'organizzatore annuncia di nuovo la gara sui pattini (patines/roller)."
 
 - id: 2027-05-22-pattinata-milano-che-pattina
   nome: "Milano che Pattina"
@@ -2279,29 +2279,6 @@
   note: ""
   note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. Il cognome 'Boero' manca nel titolo della lista: preso dall'edizione 2026. Arricchimento 2026-12-08: sito trovato, pagina dell'evento assente (registro: sito del circuito Roller Speed Centro); home e pagina delle gare elencano ancora solo le gare 2026 (Fabriano 4/5 luglio, 46° Trofeo dell'Amicizia); nessun segno di compromissione; ricerche: nessuna (precedenti del 2026-11-06: 'Fortitudo Fabriano pattinaggio corsa' | 'Trofeo dell'Amicizia Memorial Donatella Boero Fabriano pattinaggio' | 'Fortitudo Pattinaggio Fabriano inline sito ufficiale'); pagine: https://www.rollerspeedcentro.it, https://www.rollerspeedcentro.it/le-gare/."
 
-- id: 2027-07-03-pattinata-cesenatico
-  nome: "Pattinata – Cesenatico"
-  nome_fonte: "Cesenatico"
-  data_inizio: 2027-07-03
-  data_fine: 2027-07-04
-  luogo: "Cesenatico"
-  paese: IT
-  tipo: pattinata
-  categorie: []
-  distanze: []
-  organizzatore: "Bologna Bladers e RockSteady"
-  url_ufficiale: "https://www.pattiniamolitalia.it/eventi/"
-  url_iscrizione: ""
-  scadenza_iscrizione: ""
-  stato: annunciato
-  fonti:
-    - url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics#03o7o1gg70gj24g0d4r3vk5t1d@google.com
-      letto_il: 2026-11-22
-  verificato_il: ""
-  prova: ""
-  note: ""
-  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
-
 - id: 2027-07-03-grossraschen-lausitzer-seenland-100
   nome: "Lausitzer Seenland 100"
   nome_fonte: ""
@@ -2326,6 +2303,29 @@
   prova: "Non è una gara di pattinaggio: la home del sito dell'organizzatore, letta il 2026-12-08, dice 'Das 22. LAUSITZER SEENLAND 100 startet am 03. und 04. Juli 2027' e 'Laufen, Walken, Wandern, Radeln, Run & Bike, Baden, Wein und Tanzen'; la pagina 'Die Strecken' elenca solo giri in bicicletta, corsa e camminata; nessuna gara sui pattini."
   note: ""
   note_interne: "Scoperta 2026-12-08: pista da 'Inline-Marathon 2027' e 'inline skating marathon Europe 2027' (un aggregatore la elenca tra le gare di pattinaggio in linea); ricerche: 'Lausitzer Seenland 100 Inline 2027'; pagine: https://www.seenland100.de/, https://lausitzer-sportevents.de/marathon/lausitzer-seenland-100-strecken/, https://lausitzer-sportevents.de/marathon/termine/. Stesso organizzatore di 2027-04-24-burg-spreewaldmarathon-skate-marathon e 2027-05-08-klettwitz-lausitz-marathon-skate-marathon. Tenuta come memoria per non riproporla."
+
+- id: 2027-07-03-pattinata-cesenatico
+  nome: "Pattinata – Cesenatico"
+  nome_fonte: "Cesenatico"
+  data_inizio: 2027-07-03
+  data_fine: 2027-07-04
+  luogo: "Cesenatico"
+  paese: IT
+  tipo: pattinata
+  categorie: []
+  distanze: []
+  organizzatore: "Bologna Bladers e RockSteady"
+  url_ufficiale: "https://www.pattiniamolitalia.it/eventi/"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics#03o7o1gg70gj24g0d4r3vk5t1d@google.com
+      letto_il: 2026-11-22
+  verificato_il: ""
+  prova: ""
+  note: ""
+  note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
 - id: 2027-07-10-le-mans-24-heures-rollers
   nome: "24 Heures Rollers du Mans"
