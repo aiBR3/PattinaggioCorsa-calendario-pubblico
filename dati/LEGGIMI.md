@@ -43,7 +43,7 @@ Stati:
 
 ## Schema di `dati/fonti.yaml`
 
-Una voce per fonte: `id`, `nome`, `url`, `paese`, `metodo` (`script`, `agente`, `browser`, `manuale`), `frequenza`, `copre` (`gare`, `pattinate`, `verifica`), `affidabilita` (`ufficiale`, `organizzatore`, `aggregatore`, `social`), `stato` (`attiva`, `da_verificare`, `scartata`), `note`, `ultimo_controllo` (data o `""`).
+Una voce per fonte, in ordine di `id` (una fonte nuova si inserisce al suo posto, non in fondo; decisione del proprietario, 2026-12-08): `id`, `nome`, `url`, `paese`, `metodo` (`script`, `agente`, `browser`, `manuale`), `frequenza`, `copre` (`gare`, `pattinate`, `verifica`), `affidabilita` (`ufficiale`, `organizzatore`, `aggregatore`, `social`), `stato` (`attiva`, `da_verificare`, `scartata`), `note`, `ultimo_controllo` (data o `""`).
 
 ## Schema di `dati/societa.yaml`
 
