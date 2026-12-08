@@ -20,7 +20,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 - Niente informazioni personali: `CLAUDE.md`, regola 9 (2026-11-05).
 - La memoria degli agenti è il repository, e che cosa si legge all'avvio: `CLAUDE.md`, primi due paragrafi (2026-11-05; 2026-11-22, "Avvio leggero").
 - Che cosa va nel diario e che cosa nel registro: `CLAUDE.md`, regola 5 (2026-11-24).
-- Un'informazione in un posto solo: `CLAUDE.md`, Convenzioni (2026-11-25).
+- Un'informazione in un posto solo; niente fasi né cose da fare nel repository: `CLAUDE.md`, Convenzioni (2026-11-25, 2026-12-09).
 
 ## Metodo
 
@@ -58,7 +58,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 ## Arricchimento del martedì
 
 - Procedimento, limiti, che cosa l'agente decide da solo e che cosa non tocca mai, su quale ramo scrive: `agenti/arricchimento.md` (2026-11-06, 2026-11-17; pattinate 2026-11-22; regolamento cambiato 2026-11-24; revisione dopo i collaudi 4, 5 e 6, note pubbliche dopo uno spostamento di data, sito di un altro soggetto nel registro, "FISR" come organizzatore 2026-11-26; limiti tarati 2026-12-01; voci nate da segnalazioni confermate anche dal ricontrollo 2026-12-08). La procedura per i comunicati FISR sta in un file a parte, `agenti/comunicati.md`, letto solo quando ce ne sono di nuovi (2026-11-26).
-- Modello, impegno, orario, rete, approvazione: `agenti/attivita-pianificata.md`, "Configurazione" (2026-11-06, "Fase 3 attiva").
+- Modello, impegno, orario, rete, approvazione: `agenti/attivita-pianificata.md`, "Configurazione" (2026-11-06).
 
 ## Rilettura
 
@@ -79,7 +79,7 @@ Indice per tema. Ogni riga dice in quale file sta la regola, cioè dove si legge
 ## Fonti nuove
 
 - Skate Terminal, come si usa e perché solo a mano: `dati/fonti.yaml`, fonte `skate-terminal` (2026-11-22).
-- Scoperta di nuove gare (fonti lette, ricerca aperta, limiti, che cosa scrive): `agenti/scoperta.md`; le frasi della ricerca aperta e la loro rotazione: `agenti/scoperta-ricerche.md`, che cambia solo il proprietario; la configurazione dell'attività: `agenti/attivita-pianificata.md` (ogni 2 settimane 2026-11-05; prompt, frasi e rotazione 2026-12-08). Se è in funzione lo dice `appunti/stato.md`.
+- Scoperta di nuove gare (fonti lette, ricerca aperta, limiti, che cosa scrive): `agenti/scoperta.md`; le frasi della ricerca aperta e la loro rotazione: `agenti/scoperta-ricerche.md`, che cambia solo il proprietario; la configurazione dell'attività: `agenti/attivita-pianificata.md` (ogni 2 settimane 2026-11-05; prompt, frasi e rotazione 2026-12-08).
 
 ## Architettura: chi fa cosa
 

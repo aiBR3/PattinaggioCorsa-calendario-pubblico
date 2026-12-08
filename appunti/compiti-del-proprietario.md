@@ -1,6 +1,6 @@
 # Compiti del proprietario
 
-Che cosa fa il proprietario (aiBR3) e come, anche a regime. I procedimenti che applica solo lui stanno qui e solo qui; gli altri file rimandano. Le regole che dicono ad agenti e script che cosa lasciargli restano invece nei loro prompt e nei `LEGGIMI.md`, perché è lì che le leggono: qui c'è come gli arriva ogni cosa e dove sta la regola. La configurazione delle attività pianificate sta in `agenti/attivita-pianificata.md` (decisione del proprietario, 2026-12-08).
+Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui stanno qui e solo qui; gli altri file rimandano. Le regole che dicono ad agenti e script che cosa lasciargli restano invece nei loro prompt e nei `LEGGIMI.md`, perché è lì che le leggono: qui c'è come gli arriva ogni cosa e dove sta la regola. La configurazione delle attività pianificate sta in `agenti/attivita-pianificata.md` (decisione del proprietario, 2026-12-08).
 
 ## Che cosa gli arriva da solo
 

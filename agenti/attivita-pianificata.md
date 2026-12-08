@@ -5,7 +5,7 @@ L'attività pianificata Claude che ogni martedì esegue `agenti/arricchimento.md
 ## Testo del prompt (da incollare tale e quale)
 
 ```
-Sei l'agente di arricchimento del calendario pubblico delle gare di pattinaggio corsa (Fase 3 del progetto). Lavora in italiano.
+Sei l'agente di arricchimento del calendario pubblico delle gare di pattinaggio corsa. Lavora in italiano.
 
 Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonato nella cartella di lavoro: entra nella cartella che contiene `CLAUDE.md` e `.git`. Se non c'è, aggiungilo alla sessione con `add_repo` (accesso push), clonalo come dice lo strumento e registralo con `register_repo_root`.
 
