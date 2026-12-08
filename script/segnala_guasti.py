@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento, la rilettura o l'aggiornamento del registro delle società non funzionano: una issue per tipo di guasto, assegnata a lui (decisione del proprietario, 2026-12-03). Come funziona e perché: script/LEGGIMI.md, "Avvisi dei guasti".
+segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento, la rilettura, la scoperta o l'aggiornamento del registro delle società non funzionano: una issue per tipo di guasto, assegnata a lui (decisione del proprietario, 2026-12-03). Come funziona e perché: script/LEGGIMI.md, "Avvisi dei guasti".
 
 Due comandi:
   segnala    apre la issue del tipo indicato, con le etichette `automatico` e `guasto: TIPO`, assegnata al proprietario; se una issue di quel tipo è già aperta, vi aggiunge un commento che lo nomina. Lo usano i job "avvisi" di raccolta.yml e di societa.yml e gli agenti quando un passo si blocca.
@@ -11,7 +11,7 @@ Una issue esterna non viene mai toccata: lo script considera sue solo le issue a
 Parla con GitHub solo con `gh api` (REST): nelle attività pianificate GraphQL non funziona (appunti/diario.md, 2026-11-05). Nel workflow l'autenticazione viene da GH_TOKEN. Usa solo la libreria standard.
 
 Uso:
-  python3 script/segnala_guasti.py segnala --tipo raccolta|arricchimento|rilettura|societa --cosa "…" [--cosa "…"] [--url URL] [--chiave CHIAVE] [--scrivi]
+  python3 script/segnala_guasti.py segnala --tipo raccolta|arricchimento|rilettura|scoperta|societa --cosa "…" [--cosa "…"] [--url URL] [--chiave CHIAVE] [--scrivi]
   python3 script/segnala_guasti.py controlla [--scrivi]
 Senza --scrivi legge da GitHub e stampa che cosa farebbe, senza scrivere nulla. Esce con 0 quando ha finito, anche se ha trovato guasti; con 1 quando non ha potuto fare il suo lavoro (ingressi non validi, gh assente, API che non risponde o risponde in una forma inattesa).
 """
@@ -37,6 +37,7 @@ DESCRIZIONE_DEI_TIPI = {
     "raccolta": "nella raccolta della domenica (`raccolta.yml`)",
     "arricchimento": "nell'arricchimento del martedì (`agenti/arricchimento.md`)",
     "rilettura": "nella rilettura del giovedì (`agenti/rilettura-mensile.md`)",
+    "scoperta": "nella scoperta del 10 e del 25 del mese (`agenti/scoperta.md`)",
     "societa": "nell'aggiornamento del registro delle società (`societa.yml`)",
 }
 ETICHETTE = {
@@ -44,6 +45,7 @@ ETICHETTE = {
     "guasto: raccolta": ("b60205", "Guasto della raccolta della domenica (raccolta.yml)"),
     "guasto: arricchimento": ("b60205", "Guasto dell'arricchimento del martedì"),
     "guasto: rilettura": ("b60205", "Guasto della rilettura del giovedì"),
+    "guasto: scoperta": ("b60205", "Guasto della scoperta del 10 e del 25 del mese"),
     "guasto: societa": ("b60205", "Guasto dell'aggiornamento del registro delle società (societa.yml)"),
 }
 
@@ -404,7 +406,7 @@ def controlla(api, repository: str, adesso: datetime, scrivi: bool, esito: Esito
 # ---------- riga di comando ----------
 
 def principale(argomenti: list[str] | None = None, api=None, adesso: datetime | None = None) -> int:
-    analizzatore = argparse.ArgumentParser(description="Avvisi dei guasti di raccolta, arricchimento, rilettura e registro delle società: una issue per tipo, assegnata al proprietario")
+    analizzatore = argparse.ArgumentParser(description="Avvisi dei guasti di raccolta, arricchimento, rilettura, scoperta e registro delle società: una issue per tipo, assegnata al proprietario")
     modi = analizzatore.add_subparsers(dest="modo", required=True)
     modo_segnala = modi.add_parser("segnala", help="apre o commenta la issue di un tipo di guasto")
     modo_segnala.add_argument("--tipo", required=True, help=", ".join(DESCRIZIONE_DEI_TIPI))

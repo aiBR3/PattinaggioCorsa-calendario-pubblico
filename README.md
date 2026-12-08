@@ -23,6 +23,7 @@ Per segnalare gare mancanti o correzioni usa [questo modulo](https://tally.so/r/
 	- ogni domenica → [raccolta.yml](.github/workflows/raccolta.yml) (da GitHub)
 	- ogni martedì → [arricchimento.md](agenti/arricchimento.md) (da Claude)
 	- ogni mese → [rilettura-mensile.md](agenti/rilettura-mensile.md) (da Claude)
+	- il 10 e il 25 di ogni mese → [scoperta.md](agenti/scoperta.md) cerca gare nuove (da Claude)
 	- a ogni modifica sul ramo `main` → [pubblica.yml](.github/workflows/pubblica.yml) rigenera la pagina web e il calendario pubblici
 
 ## Licenza

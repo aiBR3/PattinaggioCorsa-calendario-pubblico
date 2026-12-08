@@ -159,3 +159,9 @@ Le voci su difetti degli script ormai corretti, che una prova automatica impedis
 - **Volevo:** aprire dalla sessione una pagina Facebook e un profilo Instagram di una società (indirizzi indicati dal proprietario), per capire quale dei due social un agente legge meglio.
 - **Successo:** WebFetch li rifiuta entrambi (`robots_disallowed`: lo vietano i loro `robots.txt`); lo scaricamento con `curl` dalla shell, con l'intestazione di un browser, è stato bloccato dal controllo dei permessi della sessione.
 - **Invece:** i social non si leggono né con WebFetch né dalla shell: resta il browser (Fase 4). Tra i due si preferisce Facebook, che a chi non ha fatto l'accesso mostra più di Instagram (presentazione, ultimi post ed eventi delle pagine pubbliche), secondo le guide tecniche lette il 2026-12-02.
+
+## 2026-12-08 — Scoperta: le schede degli aggregatori dei risultati di ricerca non si leggono
+
+- **Volevo:** nel collaudo cieco della scoperta, leggere la data di alcune gare comparse nei risultati della ricerca aperta solo come schede di aggregatori (ahotu.com, myswitzerland.com, visitljubljana.com), per capire se fossero future.
+- **Successo:** dalla shell con `curl -sL -A "Mozilla/5.0"` ahotu.com e visitljubljana.com rispondono 403 e myswitzerland.com 406; con WebFetch ahotu.com dà `client_error` (nessun testo), mentre visitljubljana.com si legge (era un'edizione già passata).
+- **Invece:** le schede di ahotu.com non si aprono né dalla shell né con WebFetch: si salta il risultato, oppure, se il titolo nomina gara e città, si fa la ricerca mirata del passo 4 di `agenti/scoperta.md` per arrivare al sito dell'organizzatore. Per gli altri portali turistici si prova WebFetch (l'indirizzo è uscito da una ricerca), non la shell.

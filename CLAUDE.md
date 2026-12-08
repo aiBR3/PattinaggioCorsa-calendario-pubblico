@@ -30,6 +30,7 @@ Chi lo consulta: chi si iscrive al calendario, da iPhone (app Calendario) o da A
 - **Domenica**, `raccolta.yml`: script, nessun modello decide. Legge fisr.info, le pattinate di Pattiniamo l'Italia e il modulo pubblico delle segnalazioni, ed elenca i comunicati ufficiali FISR; se i dati cambiano apre una PR dal ramo `raccolta/AAAA-MM-GG`.
 - **Martedì**, attività pianificata "arricchimento" (`agenti/arricchimento.md`): applica la regola 10 alle voci nuove della PR, ricontrolla poche voci vecchie, lavora i candidati delle segnalazioni e legge i comunicati FISR nuovi (`agenti/comunicati.md`); scrive sullo stesso ramo e commenta la PR.
 - **Due volte al mese**, attività pianificata "rilettura" (`agenti/rilettura-mensile.md`): riapre le pagine degli organizzatori delle gare future già `confermato` o `non_autorizzato`; apre una PR propria solo se c'è qualcosa.
+- **Il 10 e il 25 del mese**, attività pianificata "scoperta" (`agenti/scoperta.md`): cerca le gare che il calendario non ha ancora, nelle fonti affidate a un agente e con una ricerca aperta (frasi in `agenti/scoperta-ricerche.md`); apre una PR propria dal ramo `scoperta/AAAA-MM-GG` solo se trova qualcosa.
 - **Il 1° luglio e il 1° novembre**, `societa.yml`: script, nessun modello decide. Aggiorna il registro delle società da fisr.info e, se cambia, apre una PR dal ramo `societa/AAAA-MM-GG`.
 - **Il proprietario** rivede e fonde. A ogni merge su `main`, `pubblica.yml` genera calendario e pagina e li pubblica su GitHub Pages.
 
@@ -60,8 +61,8 @@ script/                    ← raccolta, conversione, generazione del calendario
 pagina_web/modello_index.html ← testo della pagina pubblicata (segnaposto {{...}})
 pagina_web/stile.css        ← CSS della pagina; ogni altro file in pagina_web/ viene pubblicato così com'è
 .github/workflows/         ← verifica.yml (sulle PR), pubblica.yml (su main → Pages), raccolta.yml (ogni settimana → PR), societa.yml (due volte l'anno → PR)
-agenti/                    ← prompt dei compiti: arricchimento.md (arricchimento del martedì), comunicati.md (la sua procedura per i comunicati FISR, letta solo quando ce ne sono di nuovi), rilettura-mensile.md (rilettura delle gare già confermate), attivita-pianificata.md (testo e configurazione delle attività pianificate)
-registro/                  ← un rapporto per esecuzione: AAAA-MM-GG-raccolta-fisr.json, AAAA-MM-GG-conversione-fisr.md, AAAA-MM-GG-pattinate.md, AAAA-MM-GG-segnalazioni.md e AAAA-MM-GG-comunicati.md (raccolta), AAAA-MM-GG-arricchimento.md, AAAA-MM-GG-rilettura.md, AAAA-MM-GG-societa.md
+agenti/                    ← prompt dei compiti: arricchimento.md (arricchimento del martedì), comunicati.md (la sua procedura per i comunicati FISR, letta solo quando ce ne sono di nuovi), rilettura-mensile.md (rilettura delle gare già confermate), scoperta.md (scoperta di gare nuove) e scoperta-ricerche.md (le sue frasi di ricerca, che cambia il proprietario), attivita-pianificata.md (testo e configurazione delle attività pianificate)
+registro/                  ← un rapporto per esecuzione: AAAA-MM-GG-raccolta-fisr.json, AAAA-MM-GG-conversione-fisr.md, AAAA-MM-GG-pattinate.md, AAAA-MM-GG-segnalazioni.md e AAAA-MM-GG-comunicati.md (raccolta), AAAA-MM-GG-arricchimento.md, AAAA-MM-GG-rilettura.md, AAAA-MM-GG-scoperta.md, AAAA-MM-GG-societa.md
 uscita/                    ← generato localmente, ignorato da git
 ```
 

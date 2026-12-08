@@ -233,6 +233,7 @@ def prove_segnala() -> None:
 
     api = ApiFinta()
     risultato, _ = segnala(api, sg.Guasto("rilettura", ["passo 3: il push è stato rifiutato"]))
+    verifica("guasto della scoperta: tipo ammesso", sg.valida_tipo("scoperta") == "scoperta")
     verifica("guasto senza chiave né link: apre la issue senza cercare chiavi", risultato == "aperta" and not [c for c in api.chiamate if "state=all" in c[1]], api.chiamate)
 
     api = ApiFinta(etichette_iniziali=etichette(*sg.ETICHETTE), issue_iniziali=[issue(14, "raccolta")])

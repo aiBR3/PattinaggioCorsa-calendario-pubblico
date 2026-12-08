@@ -127,12 +127,12 @@
   nome: "SCC EVENTS (Berlino) — calendario degli eventi"
   url: https://www.scc-events.com/en/events/calendar
   paese: DE
-  metodo: script
+  metodo: agente
   frequenza: mensile
   copre: [gare]
   affidabilita: organizzatore
   stato: attiva
-  note: "Organizzatore della Berlin-Marathon, della Berlin Half Marathon e della City Night: la pagina elenca ogni evento con data, distanza e disciplina ('Inline skating') e offre un file .ics di tutti gli eventi (https://www.scc-events.com/events-scc-events.ics). Letto il file il 2026-11-17: 12 eventi con data, titolo e luogo, ma senza la disciplina (la parola 'inline' non compare): serve solo ad accorgersi di una data che cambia, non a sapere quali eventi hanno la gara sui pattini, che resta scritto nella pagina HTML. Nel 2027: Half Marathon Inlineskating 04/04 (21 km), City Night Inlineskating 31/07 (10 km); la maratona 26/09/2027 non elenca l'inline. Le pagine di iscrizione (generali-berliner-halbmarathon.de, berlin-citynight.de) contengono la frase di ammissione ('Jahrgänge … und älter'): la versione tedesca è quella da citare, l'inglese a volte è tradotto male. Le pagine dell'edizione passata vengono tolte subito dopo la gara: leggerle in tempo o dalla Wayback Machine."
+  note: "Organizzatore della Berlin-Marathon, della Berlin Half Marathon e della City Night: la pagina elenca ogni evento con data, distanza e disciplina ('Inline skating') e offre un file .ics di tutti gli eventi (https://www.scc-events.com/events-scc-events.ics). Letto il file il 2026-11-17: 12 eventi con data, titolo e luogo, ma senza la disciplina (la parola 'inline' non compare): serve solo ad accorgersi di una data che cambia, non a sapere quali eventi hanno la gara sui pattini, che resta scritto nella pagina HTML. Nel 2027: Half Marathon Inlineskating 04/04 (21 km), City Night Inlineskating 31/07 (10 km); la maratona 26/09/2027 non elenca l'inline. Le pagine di iscrizione (generali-berliner-halbmarathon.de, berlin-citynight.de) contengono la frase di ammissione ('Jahrgänge … und älter'): la versione tedesca è quella da citare, l'inglese a volte è tradotto male. Le pagine dell'edizione passata vengono tolte subito dopo la gara: leggerle in tempo o dalla Wayback Machine. Dal 2026-12-08 la legge la scoperta (agenti/scoperta.md), che cerca nella pagina HTML gli eventi con la disciplina 'Inline skating': lo script mensile previsto non è stato scritto, perché per tre o quattro eventi l'anno, con la disciplina scritta solo nella pagina, non conviene (scelta del proprietario, 2026-12-08)."
   ultimo_controllo: 2026-11-17
 
 - id: 24rollers-le-mans
