@@ -1,6 +1,6 @@
 # Calendario pubblico del pattinaggio corsa per Master e Amatori (generato automaticamente)
 
-Un calendario pubblico (compilato periodicamente da script e IA) con le gare e gli eventi di pattinaggio corsa aperti alle categorie **Master** e **Amatori/Fitness**, comprese le pattinate non competitive, in Italia e nei paesi vicini (Svizzera, Spagna, Portogallo, Francia, Austria, Germania, Slovenia).
+Un calendario pubblico (compilato periodicamente da script e IA) con le gare e gli eventi di pattinaggio corsa aperti alle categorie **Master** e **Amatori/Fitness**, comprese le pattinate non competitive, **in Italia e nei paesi vicini** (Svizzera, Spagna, Portogallo, Francia, Austria, Germania, Slovenia).
 
 Il calendario è un file `.ics` pubblicato con *GitHub Pages* e aggiornato ad ogni modifica.
 
@@ -23,8 +23,10 @@ Per segnalare gare mancanti o correzioni usa [questo modulo](https://tally.so/r/
 
 ## Licenza
 
-Calendario, dati, testi e codice di questo progetto sono distribuiti con licenza [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): si possono riusare citando la fonte con la riga qui sotto; per un uso commerciale serve prima il permesso di *aiBR3*.
+Calendario, dati, testi e codice di questo progetto sono distribuiti con licenza [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), si possono riusare citando la fonte con la riga qui sotto:
 
 ```
 Calendario pubblico del pattinaggio corsa per Master e Amatori, aiBR3, github.com/aiBR3/PattinaggioCorsa-calendario-pubblico, CC BY-NC 4.0
 ```
+
+Per un uso commerciale serve prima il permesso di *aiBR3*.
