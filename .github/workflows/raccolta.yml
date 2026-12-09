@@ -10,7 +10,7 @@
 #
 # Tracce (regola 5): i rapporti di ogni esecuzione si scrivono in uscita/, che git ignora, sono allegati al job come artefatto e, quando c'è una PR, copiati nel suo testo; il JSON della raccolta va in dati/fisr_raccolta.json ed entra nel repository con la PR. Il riassunto del job dice cosa è successo.
 #
-# Raccolta tenuta attiva: a ogni esecuzione il job "mantieni_attivo" riattiva questo workflow con l'API di GitHub, perché GitHub spegne i workflow a orario di un repository pubblico dopo 60 giorni senza attività; riattiva anche societa.yml, che parte solo due volte l'anno, controllo.yml e promemoria.yml. Come funziona e che cosa non si sa: script/LEGGIMI.md, paragrafo "Il workflow raccolta.yml".
+# Raccolta tenuta attiva: a ogni esecuzione il job "mantieni_attivo" riattiva questo workflow con l'API di GitHub, perché GitHub spegne i workflow a orario di un repository pubblico dopo 60 giorni senza attività; riattiva anche societa.yml, che parte solo due volte l'anno, controllo.yml, promemoria.yml e fusione.yml. Come funziona e che cosa non si sa: script/LEGGIMI.md, paragrafo "Il workflow raccolta.yml".
 #
 # Avvisi dei guasti: alla fine il job "avvisi" apre o commenta la issue "Guasto: raccolta", assegnata al proprietario, se un job è fallito o se è fallito uno dei passi che lasciano proseguire (pattinate, segnalazioni, comunicati). È l'unico job che può scrivere nelle issue e non scrive nel repository. Come funziona: script/LEGGIMI.md, "Avvisi dei guasti".
 #
@@ -397,7 +397,7 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Riattiva raccolta.yml, societa.yml, controllo.yml e promemoria.yml a ogni esecuzione, a orario o a mano, indipendente dagli altri job: su un workflow già attivo la chiamata non cambia nulla. societa.yml parte solo due volte l'anno, quindi da solo non resterebbe attivo; controllo.yml parte ogni giorno e promemoria.yml una volta al mese, ma non scrivono nel repository. Ha solo il permesso di gestire i workflow: non scarica il repository, non legge i dati del calendario e non scrive nel repository. Se fallisce per uno di loro, prova comunque gli altri e lo segnala il job "avvisi".
+  # Riattiva raccolta.yml, societa.yml, controllo.yml, promemoria.yml e fusione.yml a ogni esecuzione, a orario o a mano, indipendente dagli altri job: su un workflow già attivo la chiamata non cambia nulla. societa.yml parte solo due volte l'anno, quindi da solo non resterebbe attivo; controllo.yml e fusione.yml partono ogni giorno e promemoria.yml una volta al mese, ma non scrivono nel repository. Ha solo il permesso di gestire i workflow: non scarica il repository, non legge i dati del calendario e non scrive nel repository. Se fallisce per uno di loro, prova comunque gli altri e lo segnala il job "avvisi".
   mantieni_attivo:
     name: Tiene attivi i workflow a orario
     runs-on: ubuntu-latest
@@ -405,7 +405,7 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Riattiva raccolta.yml, societa.yml, controllo.yml e promemoria.yml e controlla che risultino attivi
+      - name: Riattiva raccolta.yml, societa.yml, controllo.yml, promemoria.yml e fusione.yml e controlla che risultino attivi
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -415,7 +415,7 @@ jobs:
             exit 1
           fi
           falliti=0
-          for workflow in raccolta.yml societa.yml controllo.yml promemoria.yml; do
+          for workflow in raccolta.yml societa.yml controllo.yml promemoria.yml fusione.yml; do
             percorso="repos/${GITHUB_REPOSITORY}/actions/workflows/${workflow}"
             if ! gh api -X PUT "${percorso}/enable" --silent; then
               echo "::error::GitHub ha rifiutato la riattivazione di ${workflow} (il motivo è nella riga sopra)."
@@ -485,7 +485,7 @@ jobs:
             cose+=(--cosa "comunicati FISR: elenco fallito, dati/fisr_comunicati.yaml non toccato")
           fi
           if [ "${ESITO_MANTIENI_ATTIVO}" != "success" ]; then
-            cose+=(--cosa "riattivazione dei workflow a orario (raccolta.yml, societa.yml, controllo.yml, promemoria.yml) contro lo spegnimento dopo 60 giorni senza attività: esito ${ESITO_MANTIENI_ATTIVO}")
+            cose+=(--cosa "riattivazione dei workflow a orario (raccolta.yml, societa.yml, controllo.yml, promemoria.yml, fusione.yml) contro lo spegnimento dopo 60 giorni senza attività: esito ${ESITO_MANTIENI_ATTIVO}")
           fi
           if [ "${PROVA}" = "true" ]; then
             cose+=(--cosa "prova degli avvisi lanciata a mano da Actions: non è un guasto vero")

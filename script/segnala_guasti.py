@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento, la rilettura, la scoperta, l'aggiornamento del registro delle società, la pubblicazione, il controllo giornaliero o il promemoria mensile non funzionano: una issue per tipo di guasto, assegnata a lui. Come funziona e perché: script/LEGGIMI.md, "Avvisi dei guasti".
+segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento, la rilettura, la scoperta, l'aggiornamento del registro delle società, la pubblicazione, il controllo giornaliero, il promemoria mensile o la valutazione della fusione non funzionano: una issue per tipo di guasto, assegnata a lui. Come funziona e perché: script/LEGGIMI.md, "Avvisi dei guasti".
 
 Due comandi:
-  segnala    apre la issue del tipo indicato, con le etichette `automatico` e `guasto: TIPO`, assegnata al proprietario; se una issue di quel tipo è già aperta, vi aggiunge un commento che lo nomina. Lo usano i job "avvisi" di raccolta.yml, societa.yml e pubblica.yml, controllo.yml quando il controllo stesso non finisce, promemoria.yml quando non riesce ad aprire la issue del mese e gli agenti quando un passo si blocca.
+  segnala    apre la issue del tipo indicato, con le etichette `automatico` e `guasto: TIPO`, assegnata al proprietario; se una issue di quel tipo è già aperta, vi aggiunge un commento che lo nomina. Lo usano i job "avvisi" di raccolta.yml, societa.yml e pubblica.yml, controllo.yml quando il controllo stesso non finisce, promemoria.yml quando non riesce ad aprire la issue del mese, fusione.yml quando la valutazione non finisce e gli agenti quando un passo si blocca.
   controlla  guarda da fuori se raccolta e arricchimento hanno fatto il loro lavoro e segnala da sé ciò che non va: il workflow raccolta.yml non è attivo; nessuna raccolta a orario negli ultimi 8 giorni; l'ultima raccolta a orario è finita male; una PR di raccolta aperta da prima dell'ultimo martedì non ha commenti dell'agente da quel martedì. Lo lanciano gli agenti all'avvio e, ogni giorno, controllo.yml.
 
 Una issue esterna non viene mai toccata: lo script considera sue solo le issue aperte dal bot di Actions, dal proprietario o da un collaboratore, e non legge il loro testo se non per cercare i propri segni `<!-- chiave: … -->`, che servono a non segnalare due volte lo stesso guasto (memoria di 30 giorni, aperte e chiuse). Ciò che arriva con --cosa viene ripulito: una riga sola, al massimo 300 caratteri, senza menzioni (la chiocciola diventa ＠) né marcatori HTML.
@@ -11,7 +11,7 @@ Una issue esterna non viene mai toccata: lo script considera sue solo le issue a
 Parla con GitHub solo con `gh api` (REST): nelle attività pianificate GraphQL non funziona. Nel workflow l'autenticazione viene da GH_TOKEN. Usa solo la libreria standard.
 
 Uso:
-  python3 script/segnala_guasti.py segnala --tipo raccolta|arricchimento|rilettura|scoperta|societa|pubblicazione|controllo|promemoria --cosa "…" [--cosa "…"] [--url URL] [--chiave CHIAVE] [--scrivi]
+  python3 script/segnala_guasti.py segnala --tipo raccolta|arricchimento|rilettura|scoperta|societa|pubblicazione|controllo|promemoria|fusione --cosa "…" [--cosa "…"] [--url URL] [--chiave CHIAVE] [--scrivi]
   python3 script/segnala_guasti.py controlla [--scrivi]
 Senza --scrivi legge da GitHub e stampa che cosa farebbe, senza scrivere nulla. Esce con 0 quando ha finito, anche se ha trovato guasti; con 1 quando non ha potuto fare il suo lavoro (ingressi non validi, gh assente, API che non risponde o risponde in una forma inattesa).
 """
@@ -42,6 +42,7 @@ DESCRIZIONE_DEI_TIPI = {
     "pubblicazione": "nella pubblicazione del calendario su GitHub Pages (`pubblica.yml`)",
     "controllo": "nel controllo giornaliero dei guasti (`controllo.yml`)",
     "promemoria": "nel promemoria mensile del proprietario (`promemoria.yml`)",
+    "fusione": "nella valutazione della fusione delle PR automatiche (`fusione.yml`)",
 }
 ETICHETTE = {
     ETICHETTA_AUTOMATICO: ("ededed", "Aperta da un workflow o da un agente, mai da una persona"),
@@ -53,6 +54,7 @@ ETICHETTE = {
     "guasto: pubblicazione": ("b60205", "Guasto della pubblicazione su GitHub Pages (pubblica.yml)"),
     "guasto: controllo": ("b60205", "Guasto del controllo giornaliero (controllo.yml)"),
     "guasto: promemoria": ("b60205", "Guasto del promemoria mensile (promemoria.yml)"),
+    "guasto: fusione": ("b60205", "Guasto della valutazione della fusione delle PR automatiche (fusione.yml)"),
 }
 
 BOT_DI_ACTIONS = "github-actions[bot]"
@@ -412,7 +414,7 @@ def controlla(api, repository: str, adesso: datetime, scrivi: bool, esito: Esito
 # ---------- riga di comando ----------
 
 def principale(argomenti: list[str] | None = None, api=None, adesso: datetime | None = None) -> int:
-    analizzatore = argparse.ArgumentParser(description="Avvisi dei guasti di raccolta, arricchimento, rilettura, scoperta, registro delle società, pubblicazione, controllo giornaliero e promemoria mensile: una issue per tipo, assegnata al proprietario")
+    analizzatore = argparse.ArgumentParser(description="Avvisi dei guasti di raccolta, arricchimento, rilettura, scoperta, registro delle società, pubblicazione, controllo giornaliero, promemoria mensile e valutazione della fusione: una issue per tipo, assegnata al proprietario")
     modi = analizzatore.add_subparsers(dest="modo", required=True)
     modo_segnala = modi.add_parser("segnala", help="apre o commenta la issue di un tipo di guasto")
     modo_segnala.add_argument("--tipo", required=True, help=", ".join(DESCRIZIONE_DEI_TIPI))
