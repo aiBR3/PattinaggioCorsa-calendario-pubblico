@@ -256,15 +256,15 @@
 
 - id: rollsport-austria
   nome: "Rollsport Austria — calendario degli eventi"
-  url: https://www.rollsportaustria.at/veranstaltungskalender/
+  url: https://www.rollsportaustria.at/wp-json/tribe/events/v1/events?per_page=50
   paese: AT
   metodo: agente
   frequenza: mensile
   copre: [gare]
   affidabilita: ufficiale
-  stato: da_verificare
-  note: "Aperta il 2026-11-17 ma non letta davvero: il sito della federazione austriaca ha una sezione 'Inline Speedskating' e un calendario degli eventi comune a tutte le discipline. Gare austriache viste per altre vie: Ring Frei am Salzburgring (german-inline-cup) e la tappa di Wörgl delle European Track Series (worldskate-europe-calendario)."
-  ultimo_controllo: 2026-11-17
+  stato: attiva
+  note: "Letta il 2026-12-09. Il calendario degli eventi della federazione austriaca (https://www.rollsportaustria.at/veranstaltungskalender/) è comune a tutte le discipline; l'url è la sua interfaccia dati, un JSON che dà già solo gli eventi futuri (14 il 2026-12-09), ognuno con titolo, date, luogo, sito e categorie. Della velocità contano gli eventi con la categoria 'Speedskating' o con il titolo che comincia con 'Speed': servono tutte e due le cose, perché non tutti hanno la categoria (il 2026-12-09 gli European Championships Youth, Junior and Senior ne erano senza). Il 2026-12-09 la federazione pubblicava per la velocità solo le gare europee di World Skate Europe, aggiunte lo stesso giorno: le cinque tappe delle European Track Series e gli European Championships Youth, Junior and Senior. Quelle righe arrivano già da worldskate-europe-calendario e si saltano; è una pista solo una gara in Austria che quella fonte non ha. Nel 2024-2026 la categoria 'Speedskating' non aveva nessun evento, e la pagina 'Inline Speedskating' del sito è solo descrittiva: la fonte resta attiva per accorgersi se la federazione comincia a pubblicare le gare nazionali. Le gare austriache con i Master (Linz, Ring Frei al Salzburgring, Marktlauf Kremsmünster, campionato tirolese a Wörgl) si leggono intanto in speedskating-events."
+  ultimo_controllo: 2026-12-09
 
 - id: scc-events-calendario
   nome: "SCC EVENTS (Berlino) — calendario degli eventi"

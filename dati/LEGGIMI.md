@@ -43,7 +43,7 @@ Stati:
 
 ## Schema di `dati/fonti.yaml`
 
-Una voce per fonte, in ordine di `id` (una fonte nuova si inserisce al suo posto, non in fondo): `id`, `nome`, `url`, `paese`, `metodo` (`script`, `agente`, `browser`, `manuale`), `frequenza`, `copre` (`gare`, `pattinate`, `verifica`), `affidabilita` (`ufficiale`, `organizzatore`, `aggregatore`, `social`), `stato` (`attiva`, `da_verificare`, `scartata`), `note`, `ultimo_controllo` (data o `""`).
+Una voce per fonte, in ordine di `id` (una fonte nuova si inserisce al suo posto, non in fondo): `id`, `nome`, `url`, `paese`, `metodo` (`script`, `agente`, `browser`, `manuale`), `frequenza`, `copre` (`gare`, `pattinate`, `verifica`), `affidabilita` (`ufficiale`, `organizzatore`, `aggregatore`, `social`), `stato` (`attiva`, `da_verificare`, `scartata`), `note`, `ultimo_controllo` (data o `""`). Una federazione che tiene un calendario aggiornato resta `attiva` anche quando oggi non ha gare del perimetro, così la scoperta se ne accorge appena ne pubblica una; si scarta solo quando il calendario non c'è o non è più aggiornato, con il motivo nelle `note`.
 
 ## Schema di `dati/societa.yaml`
 
