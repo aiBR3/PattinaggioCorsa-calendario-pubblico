@@ -383,17 +383,17 @@
   copre: [gare]
   affidabilita: ufficiale
   stato: attiva
-  note: "Lista degli eventi (tutte le discipline: filtrare 'Marathon Tour'). Le tappe del World Skate Marathon Tour hanno un bollettino PDF con programma e categorie: nel 2026 le tappe Challenger (Pamplona 07/06, Napoli 31/10) prevedono 'Pro, Master & Amateur'. Da qui si risale al sito dell'organizzatore locale (es. rollerskatingfestivalnapoli.it), che pubblica il bollettino e la gara amatori. Pamplona 2026 non è stata letta (gara passata, caso di prova 5). Il 2026-11-17 la lista mostrava per il Marathon Tour solo la tappa di Shanghai del 2026: il calendario 2027 non era ancora pubblicato."
-  ultimo_controllo: 2026-11-17
+  note: "Lista degli eventi futuri di tutte le discipline; quelli della velocità si leggono con il filtro Speed e l'anno: https://www.worldskate.org/events/upcoming-events.html?filtri=1&category=50&anno=AAAA (il filtro della categoria Speed comprende le sottocategorie, Marathon Tour compreso: provato il 2026-12-09 sull'archivio, /events/archive.html con gli stessi parametri, che per il 2026 elenca tutte le tappe). Le tappe del World Skate Marathon Tour hanno un bollettino PDF con programma e categorie: nel 2026 le tappe Challenger (Pamplona 07/06, Napoli 31/10) prevedono 'Pro, Master & Amateur'. Da qui si risale al sito dell'organizzatore locale (es. rollerskatingfestivalnapoli.it), che pubblica il bollettino e la gara amatori. Per le altre gare di velocità della lista le categorie si leggono dal loro bollettino. Pamplona 2026 non è stata letta (gara passata, caso di prova 5). Il 2026-12-09 il filtro Speed per il 2027 non dava nessun risultato: il calendario 2027 del Marathon Tour non era ancora pubblicato; quello del 2026 era stato annunciato con una notizia ('World Skate 2026 Calendar Release')."
+  ultimo_controllo: 2026-12-09
 
 - id: worldskate-europe-calendario
   nome: "World Skate Europe — calendario annuale (PDF)"
   url: https://europe.worldskate.org/wse-sports-calendar/
   paese: ""
   metodo: agente
-  frequenza: stagionale
+  frequenza: mensile
   copre: [gare]
   affidabilita: ufficiale
-  stato: da_verificare
-  note: "Letta il 2026-11-17: la pagina linka un PDF per anno con tutte le discipline (2026: wp-content/uploads/2026_Europe.pdf, aggiornato al 17/03/2026). Righe 'Speed' del 2026: sei tappe delle European Track Series (tra cui Senigallia 14-17/05), i Campionati Europei di Cardano al Campo (19-26/07) e la 'European Masters Marathon' a Thun (CH) il 05/09/2026. È la fonte del campionato europeo Master di maratona, che cambia sede ogni anno. Il calendario 2027 non era ancora pubblicato. Proposta: una lettura a stagione, più una a marzo per gli aggiornamenti."
-  ultimo_controllo: 2026-11-17
+  stato: attiva
+  note: "La pagina linka il PDF del calendario dell'anno ('DOWNLOAD PDF VERSION'): una tabella di una pagina con tutte le discipline, che cambia anche dopo l'uscita (2026: wp-content/uploads/2026_Europe.pdf, aggiornato al 17/03/2026; 2027: wp-content/uploads/2027_Europe.pdf, aggiornato al 04/12/2026). Si legge con `pdftotext -layout`; servono solo le righe con 'Speed' nella colonna Disciplines, e una riga con il giorno o il mese 'TBA' non ha ancora una data. Che cosa conta: la 'European Masters Marathon', il campionato europeo Master di maratona (regolamento WSE della velocità, wp-content/uploads/WSE_Speed_Rulebook_2026.pdf, art. 37), che cambia sede ogni anno (2026: Thun, CH, 05/09); le tappe delle European Track Series, che hanno come categorie ufficiali Cadet, Youth, Junior e Senior: il loro regolamento (wp-content/uploads/WSE_Speed_Track_Series_2026.pdf, sezione 12) lascia a ogni organizzatore la scelta di aggiungere altre categorie, come i Master, e gli chiede un sito con i dettagli della tappa (sezione 4), quindi ogni tappa nel perimetro è una pista da verificare sul sito dell'organizzatore. Gli European Championships Youth, Junior and Senior non hanno categorie Master e non sono piste. Righe Speed del 2027 lette il 2026-12-09: European Track Series #1 Gijón (ES) 19-21/03, #2 Lagos (PT) 01-04/04, #3 Senigallia (IT) 06-09/05, #4 Wörgl (AT) 11-13/06, #5 Zandvoorde (BE, fuori perimetro) 12-15/08; European Championships Youth, Junior and Senior a Saint-Pierre-lès-Elbeuf (FR) 19-25/07; European Masters Marathon TBA. Dal 2026-12-09 la legge la scoperta (agenti/scoperta.md, passo 2)."
+  ultimo_controllo: 2026-12-09
