@@ -34,9 +34,9 @@
   frequenza: mensile
   copre: [gare, pattinate]
   affidabilita: ufficiale
-  stato: da_verificare
-  note: "Aperta il 2026-11-17 ma non letta davvero: il sito della commissione speedskating della federazione tedesca ha nel menu 'Wettkampfkalender' (gare internazionali, nazionali, 'Regio- und Nachwuchscups') e, sotto 'Breitensport', una voce 'Nightskating' (pattinate notturne). Da leggere per intero prima di decidere il metodo."
-  ultimo_controllo: 2026-11-17
+  stato: scartata
+  note: "Letta il 2026-12-09: il sito non ha un calendario con le date. La sezione 'Wettkampfkalender' (https://driv-speedskating.com/driv-event/, con le parti 'Internationale Wettkämpfe', 'Nationale Wettkämpfe' e 'Regio- und Nachwuchscups') è un testo descrittivo, fermo al 2022, con i link ai siti dei circuiti: European Cup, World Inline Cup, BMW Berlin-Marathon, German Inline Cup, Bayern Inline Cup, Inline-Löwen-Cup, Skating Nord-Cup, Mitteldeutscher Skating Cup, Baden-Württemberg Inline Cup; il calendario interno del sito (events/?ical=1) ha gli ultimi eventi nel 2022-2023, e la parte 'Nightskating' di 'Breitensport' è solo testo, senza date né elenco. Le date delle gare tedesche si leggono in speedskating-events."
+  ultimo_controllo: 2026-12-09
 
 - id: federazioni-estere
   nome: "Federazioni di CH, ES, PT, FR, AT, DE, SI"
@@ -325,6 +325,18 @@
   stato: da_verificare
   note: "Letta il 2026-11-17: piattaforma di gestione delle gare e dei risultati usata da organizzatori tedeschi; la home elenca i prossimi eventi (per il 2027: arena geisingen international 15-18/04, summer cup 10/07, Löwen-Cup Finale 16-17/10) e le serie (Bayern Inline Cup, Inline-Löwen-Cup). Sono soprattutto gare su pista per i giovani; tra le passate c'è 'arena geisingen masters 2026' (23/10). Ogni evento ha una pagina con i documenti dell'organizzatore. Bassa priorità: utile per i Master tedeschi su pista, non per le maratone."
   ultimo_controllo: 2026-11-17
+
+- id: speedskating-events
+  nome: "Speedskating Events — calendario europeo delle gare di velocità (feed ICS)"
+  url: https://speedskating.events/calendar.ics
+  paese: ""
+  metodo: agente
+  frequenza: mensile
+  copre: [gare]
+  affidabilita: aggregatore
+  stato: attiva
+  note: "Calendario delle gare di velocità su pista, su strada e in maratona, soprattutto in Germania ma anche nel resto d'Europa, curato dall'autore di skateresults.app, la piattaforma di iscrizioni e risultati usata da molti organizzatori tedeschi. È un aggregatore: vale solo come pista, mai come fonte né come prova (regola 3); la voce nasce dalla pagina dell'organizzatore, che quasi ogni evento linka. Il feed ha tutti gli eventi dal 2024 (219 il 2026-12-09, 49 futuri); per ogni evento dà le date, il titolo, LOCATION 'città, codice del paese', URL (il sito dell'organizzatore o la pagina dell'evento su skateresults.app, dove stanno il bando e i documenti) e in DESCRIPTION le righe 'Series:', 'Championship:', 'Distance:', 'Participants:' (Kids, Juniors/Seniors, Masters) e 'Surface:' (Track, Road, Indoor). La stessa lista, anno per anno, sta in https://speedskating.events/AAAA. Sono piste le gare future del perimetro con la riga 'Participants: Masters'; un titolo con '(Unverified)' è segnato come non verificato dal sito stesso. Chi può iscriversi lo dice il bando dell'edizione: nei bandi 2025 della Deutsche Meisterschaft su pista e della Süddeutsche Meisterschaft serve lo Startpass della federazione tedesca (DRIV), mentre la Bayerische Meisterschaft 2026 di Bayreuth e le Nürnberger Offene Bahnmeisterschaften 2026 erano aperte a 'Jedermann'. Le condizioni d'uso di skateresults.app vietano carichi eccessivi, strumenti che disturbano la piattaforma e la messa a disposizione del pubblico dei suoi servizi: il feed si legge una volta per giro e le sue righe non si copiano in nessun file del repository (le piste stanno solo nel testo della PR). Letto il 2026-12-09: 20 gare future del perimetro con i Master, 8 già nel calendario. Dal 2026-12-09 la legge la scoperta (agenti/scoperta.md, passo 2)."
+  ultimo_controllo: 2026-12-09
 
 - id: swiss-skate-tour
   nome: "Swiss Skate Tour — circuito svizzero (chiuso)"
