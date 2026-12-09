@@ -57,6 +57,7 @@ PREFISSO_TITOLO = {
     "rinviato": "[RINVIATA] ",
     "annullato": "[ANNULLATA] ",
 }
+PAESE_SENZA_BANDIERA = "IT"
 # STATUS iCalendar. Per "annullato" non usiamo CANCELLED perché alcune app nascondono gli eventi cancellati: meglio il prefisso visibile nel titolo.
 STATUS_ICAL = {
     "confermato": "CONFIRMED",
@@ -412,8 +413,19 @@ def intervallo_date(evento: Evento) -> str:
     return f"da {formatta_data_it(evento.data_inizio)} a {formatta_data_it(evento.data_fine)}"
 
 
+def bandiera_paese(paese: str) -> str:
+    """La bandiera emoji di un codice di paese di due lettere maiuscole: Unicode la scrive come la coppia dei simboli «lettera regionale» di quelle due lettere (U+1F1E6 è la A, U+1F1FF la Z). Un codice che non è di due lettere maiuscole qui è un errore del programma, perché la validazione lo ha già rifiutato: lo script si ferma."""
+    if not isinstance(paese, str) or not re.fullmatch(r"[A-Z]{2}", paese):
+        raise ValueError(f"bandiera_paese: atteso un codice di due lettere maiuscole, ricevuto {paese!r}")
+    bandiera = "".join(chr(0x1F1E6 + ord(lettera) - ord("A")) for lettera in paese)
+    if len(bandiera) != 2 or not all(0x1F1E6 <= ord(simbolo) <= 0x1F1FF for simbolo in bandiera):
+        raise ValueError(f"bandiera_paese: dal codice {paese!r} è uscito {bandiera!r}, che non è una coppia di lettere regionali")
+    return bandiera
+
+
 def titolo_evento(evento: Evento) -> str:
-    return PREFISSO_TITOLO.get(evento.stato, "") + evento.nome
+    bandiera = "" if evento.paese == PAESE_SENZA_BANDIERA else bandiera_paese(evento.paese) + " "
+    return bandiera + PREFISSO_TITOLO.get(evento.stato, "") + evento.nome
 
 
 def collegamento_evento(evento: Evento) -> str:
@@ -639,7 +651,10 @@ def verifica_ics(percorso_ics: Path, eventi: list[Evento], esito: Esito) -> None
         if uid in attesi and inizio is not None and inizio.dt != attesi[uid].data_inizio:
             esito.errore(f"{percorso_ics}: DTSTART di {uid} è {inizio.dt}, atteso {attesi[uid].data_inizio}")
         if uid in attesi:
-            # Descrizione e link riletti dal file devono essere quelli calcolati dai dati: è ciò che vede chi consulta.
+            # Titolo, descrizione e link riletti dal file devono essere quelli calcolati dai dati: è ciò che vede chi consulta.
+            titolo_atteso = titolo_evento(attesi[uid])
+            if str(componente.get("summary", "")) != titolo_atteso:
+                esito.errore(f"{percorso_ics}: il titolo di {uid} riletto dal file è {str(componente.get('summary', ''))!r}, atteso {titolo_atteso!r}")
             descrizione_attesa = descrizione_evento(attesi[uid])
             if str(componente.get("description", "")) != descrizione_attesa:
                 esito.errore(f"{percorso_ics}: la descrizione di {uid} riletta dal file non è quella attesa")
