@@ -172,15 +172,15 @@
 
 - id: fpp-velocidade
   nome: "FPP (Portogallo) — patinagem de velocidade"
-  url: https://fpp.pt/patinagem-de-velocidade-encontros-nacionais/
+  url: https://fpp.pt/documentos-pv/
   paese: PT
   metodo: agente
   frequenza: mensile
   copre: [gare]
   affidabilita: ufficiale
-  stato: da_verificare
-  note: "Aperta il 2026-11-17 ma non letta davvero: la pagina esiste sul sito della federazione; la ricerca web mostra che la federazione pubblica calendari e regolamenti nei comunicati (PDF in fpp.pt/wp-content/uploads/). L'unica gara portoghese vista finora con una pagina propria è la tappa di Funchal della World Inline Cup (madroller.pt)."
-  ultimo_controllo: 2026-11-17
+  stato: attiva
+  note: "Letta il 2026-12-09. La sezione 'Documentos PV' (url) ha una pagina per stagione, 'Documentos PV • AAAA' (https://fpp.pt/documentos-pv/epAAAA/), con il 'Calendário Competitivo' della stagione: un PDF di una pagina con data, luogo, gara, categoria e livello (2026: https://fpp.pt/wp-content/uploads/Calendario_Atividades_PV_2026_v4.0.pdf, versione 4.0 di settembre 2026: il calendario cambia durante l'anno). Il calendario 2025 era uscito il 2 gennaio, con una notizia sul sito; il 2026-12-09 la pagina del 2027 non c'era ancora. Nella stessa sezione stanno il regolamento generale della velocità (RGPV) e, in 'Competições PV • AAAA', i comunicati delle gare. Sono piste le gare del perimetro con 'Todos' o i Master tra le categorie e le maratone; chi può iscriversi lo dice il bando dell'edizione (`CLAUDE.md`, 'Scopo'). Nel 2026 le gare nazionali erano tutte per categorie da Cadetti a Senior; l'unica con 'Todos' era Madroller a Madeira (13-15/03), le cui gare 2027 sono anche in speedskating-events e la cui maratona è una tappa della World Inline Cup; le tappe portoghesi delle European Track Series arrivano da worldskate-europe-calendario. Le pagine 'Patinagem de Velocidade – Encontros Nacionais' (ferma al 2016-2019, quando c'era un 'Encontro Nacional de Masters') e 'Campeonatos Nacionais' (ferma al 2022) non servono, e i comunicati generali della federazione del 2026 non parlano di velocità."
+  ultimo_controllo: 2026-12-09
 
 - id: german-inline-cup
   nome: "German Inline Cup — gare"
