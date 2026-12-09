@@ -2,10 +2,10 @@
 """
 converti_pattinate.py — dal calendario pubblico di Pattiniamo l'Italia alle voci `tipo: pattinata` di dati/eventi.yaml.
 
-La fonte è un Google Calendar pubblico (file ICS): per ogni pattinata dà solo le date e un titolo nella forma "PPUG - luogo o nome - gruppo che organizza"; niente luogo, niente orari. Le regole che questo script applica sono le decisioni del proprietario del 2026-11-22 (appunti/decisioni.md).
+La fonte è un Google Calendar pubblico (file ICS): per ogni pattinata dà solo le date e un titolo nella forma "PPUG - luogo o nome - gruppo che organizza"; niente luogo, niente orari.
 
 Uso:
-    python3 script/converti_pattinate.py [--eventi dati/eventi.yaml] [--oggi AAAA-MM-GG] [--ics FILE.ics] [--rapporto registro/AAAA-MM-GG-pattinate.md] [--scrivi]
+    python3 script/converti_pattinate.py [--eventi dati/eventi.yaml] [--oggi AAAA-MM-GG] [--ics FILE.ics] [--rapporto uscita/AAAA-MM-GG-pattinate.md] [--scrivi]
 
 Senza --scrivi non tocca eventi.yaml: stampa solo il rapporto. Senza --ics scarica il calendario dalla rete. Legge solo gli eventi con data d'inizio da --oggi in poi (regola del progetto: gli eventi passati non si toccano).
 

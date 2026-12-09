@@ -11,11 +11,11 @@ Una scansione completa (es. 6300-7100) resta possibile a mano con "Run workflow"
 
 L'ultimo regolamento che esiste si ricava da due posti, e vince il più alto:
   - dati/eventi.yaml: gli URL corsa_trofeo_modulo.php?id_manif=N in url_ufficiale e in fonti;
-  - registro/*-raccolta-fisr.json: gli id dei regolamenti scaricati e quelli linkati nelle righe.
-NON conta l'estremo superiore dell'intervallo scandito: quei numeri sono stati provati, non trovati (fino al 2026-11-16 contava, e dopo ogni raccolta committata l'intervallo successivo saltava in avanti di 300 numeri, lasciando un buco: vedi appunti/diario.md).
+  - dati/fisr_raccolta.json, il JSON dell'ultima raccolta committata: gli id dei regolamenti scaricati e quelli linkati nelle righe.
+NON conta l'estremo superiore dell'intervallo scandito: quei numeri sono stati provati, non trovati; se contasse, dopo ogni raccolta l'intervallo successivo salterebbe in avanti di 300 numeri, lasciando un buco.
 
 Uso:
-  python3 script/intervallo_scansione.py [--eventi dati/eventi.yaml] [--registro registro] [--margine 300] [--ripresa 50]
+  python3 script/intervallo_scansione.py [--eventi dati/eventi.yaml] [--raccolta dati/fisr_raccolta.json] [--margine 300] [--ripresa 50]
       stampa su stdout due interi separati da uno spazio: "DA A", con DA = ultimo esistente - ripresa + 1 (gli ultimi vengono riletti: molti nascono come bozze vuote e si riempiono dopo) e A = ultimo esistente + margine;
   python3 script/intervallo_scansione.py --da-rileggere [--eventi dati/eventi.yaml] [--dal AAAA-MM-GG]
       stampa su una riga, separati da spazi, gli id dei regolamenti citati dalle voci con data_inizio >= DAL (predefinito: oggi; raccolta.yml passa la stessa data minima della raccolta; riga vuota se non ce ne sono). raccogli_fisr.py li riceve con --rileggi-regolamenti e salta da sé quelli già dentro l'intervallo.
@@ -89,34 +89,34 @@ def regolamenti_delle_voci_future(percorso: Path, dal: date) -> list[int]:
     return sorted(trovati)
 
 
-def id_dal_registro(cartella: Path) -> set[int]:
-    """Gli id dei regolamenti che le raccolte precedenti hanno trovato: quelli scaricati e quelli linkati nelle righe. L'estremo superiore dell'intervallo scandito NON conta: è un numero provato, non un regolamento che esiste."""
+def id_dalla_raccolta(percorso: Path) -> set[int]:
+    """Gli id dei regolamenti che l'ultima raccolta ha trovato: quelli scaricati e quelli linkati nelle righe. L'estremo superiore dell'intervallo scandito NON conta: è un numero provato, non un regolamento che esiste. Se il file manca o non si legge restano gli id di eventi.yaml, con un avviso."""
     trovati: set[int] = set()
-    if not cartella.is_dir():
+    if not percorso.is_file():
+        print(f"avviso: {percorso} non trovato, uso solo gli id di eventi.yaml", file=sys.stderr)
         return trovati
-    for percorso in sorted(cartella.glob("*-raccolta-fisr.json")):
-        try:
-            dati = json.loads(percorso.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as errore:
-            print(f"avviso: {percorso} non leggibile ({errore}), ignorato", file=sys.stderr)
-            continue
-        if not isinstance(dati, dict):
-            print(f"avviso: {percorso} non è un oggetto JSON, ignorato", file=sys.stderr)
-            continue
-        for regolamento in dati.get("regolamenti_scansione") or []:
-            if isinstance(regolamento, dict) and str(regolamento.get("id_manif", "")).isdigit():
-                trovati.add(int(regolamento["id_manif"]))
-        for riga in dati.get("righe") or []:
-            if isinstance(riga, dict):
-                for numero in ESPRESSIONE_ID_MANIF.findall(json.dumps(riga)):
-                    trovati.add(int(numero))
+    try:
+        dati = json.loads(percorso.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as errore:
+        print(f"avviso: {percorso} non leggibile ({errore}), ignorato", file=sys.stderr)
+        return trovati
+    if not isinstance(dati, dict):
+        print(f"avviso: {percorso} non è un oggetto JSON, ignorato", file=sys.stderr)
+        return trovati
+    for regolamento in dati.get("regolamenti_scansione") or []:
+        if isinstance(regolamento, dict) and str(regolamento.get("id_manif", "")).isdigit():
+            trovati.add(int(regolamento["id_manif"]))
+    for riga in dati.get("righe") or []:
+        if isinstance(riga, dict):
+            for numero in ESPRESSIONE_ID_MANIF.findall(json.dumps(riga)):
+                trovati.add(int(numero))
     return trovati
 
 
 def main() -> None:
     analizzatore = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     analizzatore.add_argument("--eventi", type=Path, default=Path("dati/eventi.yaml"))
-    analizzatore.add_argument("--registro", type=Path, default=Path("registro"), help="cartella dei rapporti di raccolta")
+    analizzatore.add_argument("--raccolta", type=Path, default=Path("dati/fisr_raccolta.json"), help="JSON dell'ultima raccolta (scritto da raccogli_fisr.py)")
     analizzatore.add_argument("--margine", type=int, default=300, help="quanti id oltre l'ultimo visto scandire")
     analizzatore.add_argument("--ripresa", type=int, default=50, help="quanti degli ultimi id già visti rileggere (bozze riempite dopo)")
     analizzatore.add_argument("--da-rileggere", action="store_true",
@@ -136,9 +136,9 @@ def main() -> None:
     if opzioni.ripresa < 0 or opzioni.ripresa > 5000:
         sys.exit(f"--ripresa fuori misura: {opzioni.ripresa} (atteso tra 0 e 5000)")
 
-    visti = {n for n in id_dagli_eventi(opzioni.eventi) | id_dal_registro(opzioni.registro) if ID_MINIMO_PLAUSIBILE <= n <= ID_MASSIMO_PLAUSIBILE}
+    visti = {n for n in id_dagli_eventi(opzioni.eventi) | id_dalla_raccolta(opzioni.raccolta) if ID_MINIMO_PLAUSIBILE <= n <= ID_MASSIMO_PLAUSIBILE}
     if not visti:
-        sys.exit("nessun id_manif trovato in eventi.yaml né nel registro: indicare l'intervallo a mano")
+        sys.exit("nessun id_manif trovato in eventi.yaml né nella raccolta: indicare l'intervallo a mano")
 
     ultimo = max(visti)
     da, a = ultimo - opzioni.ripresa + 1, ultimo + opzioni.margine

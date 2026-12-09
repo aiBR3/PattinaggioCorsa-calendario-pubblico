@@ -1,12 +1,12 @@
 # Compiti del proprietario
 
-Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui stanno qui e solo qui; gli altri file rimandano. Le regole che dicono ad agenti e script che cosa lasciargli restano invece nei loro prompt e nei `LEGGIMI.md`, perché è lì che le leggono: qui c'è come gli arriva ogni cosa e dove sta la regola. La configurazione delle attività pianificate sta in `agenti/attivita-pianificata.md` (decisione del proprietario, 2026-12-08).
+Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui stanno qui e solo qui; gli altri file rimandano. Le regole che dicono ad agenti e script che cosa lasciargli restano invece nei loro prompt e nei `LEGGIMI.md`, perché è lì che le leggono: qui c'è come gli arriva ogni cosa e dove sta la regola. La configurazione delle attività pianificate sta in `agenti/attivita-pianificata.md`.
 
 ## Che cosa gli arriva da solo
 
 - **Issue dei guasti** (filtro `label:automatico`; come nascono: `script/LEGGIMI.md`, "Avvisi dei guasti"): le guarda, rimedia e le chiude; il guasto successivo ne apre una nuova. Un workflow a orario spento (`raccolta.yml` o `societa.yml`) che la riattivazione automatica non ha rimesso in funzione si riattiva a mano dalla sua pagina in Actions.
 - **Issue del promemoria** (filtro `label:promemoria`; come nasce: `script/LEGGIMI.md`, "Promemoria mensile"): il 1° del mese, con la lista della sezione "A calendario"; la chiude quando ha fatto.
-- **Pull request.** Le fonde solo lui: nel ruleset "Protezione su main" è l'unico che può scavalcare "Restrict updates", quindi spunta "Merge without waiting for requirements to be met (bypass rules)" e preme "Bypass rules and merge"; un'approvazione decade ai commit successivi (2026-11-22). GitHub chiede la sua revisione quando una PR tocca file fuori dalle eccezioni di `CODEOWNERS`: è il segno che c'è altro oltre ai dati. Le cose da decidere stanno in cima al testo della PR o al commento dell'agente; le decide lui:
+- **Pull request.** Le fonde solo lui: nel ruleset "Protezione su main" è l'unico che può scavalcare "Restrict updates", quindi spunta "Merge without waiting for requirements to be met (bypass rules)" e preme "Bypass rules and merge"; un'approvazione decade ai commit successivi. GitHub chiede la sua revisione quando una PR tocca file fuori dalle eccezioni di `CODEOWNERS`: è il segno che c'è altro oltre ai dati. Le cose da decidere stanno in cima al testo della PR o al commento dell'agente; le decide lui:
 
 | Che cosa decide | Dove sta la regola che ferma l'agente |
 |---|---|
@@ -31,8 +31,8 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 
 - **Attività pianificate**: si creano e si cambiano dalla loro pagina (orario, modello, impegno, testo). Quando un testo di `agenti/attivita-pianificata.md` cambia con una PR, dopo il merge va ricopiato nell'attività.
 - **Frasi della scoperta**: `agenti/scoperta-ricerche.md`, con una PR.
-- **Limiti dei prompt**: si ritarano quando i rapporti mostrano voci lasciate fuori una volta dopo l'altra (tabelle "Limiti" e sezioni "Misure" dei prompt).
-- **Segreti e impostazioni di GitHub** (la chiave di Tally nell'environment `segnalazioni`, il ruleset, i permessi di Actions): li vede e li cambia solo lui; le scelte e il perché in `appunti/decisioni.md`.
+- **Limiti dei prompt**: si ritarano, nelle tabelle "Limiti" dei prompt, quando le PR elencano una volta dopo l'altra voci lasciate fuori (sezioni "Non fatto" e "Non rilette").
+- **Segreti e impostazioni di GitHub** (la chiave di Tally nell'environment `segnalazioni`, il ruleset, i permessi di Actions): li vede e li cambia solo lui.
 - **Testi della pagina e del README**: suoi, con piccole PR.
 
 ## Procedimenti
@@ -41,4 +41,4 @@ Le modifiche si fanno sul ramo della PR, anche dalla pagina di GitHub, o si chie
 
 - **Confermare una voce nata da una segnalazione**, facoltativo: se il proprietario non lo fa, il ricontrollo del martedì la riprende almeno 14 giorni dopo e, se la pagina dà la prova, la porta a `confermato` da sé (`agenti/arricchimento.md`, passo 2, caso (a), e passo 3, punto 7). Per farlo prima: aprire la pagina in `fonti`; se la frase proposta in `note_interne` c'è ed è dell'edizione giusta, metterla in `prova` con il punto della pagina dove sta, compilare `categorie` e portare la voce a `confermato` con `verificato_il` di quel giorno. Se la pagina esclude Master e Amatori, `escluso`; se non convince, la voce resta `da_verificare`.
 - **Unire due voci doppione**: resta la voce che gli script riconoscono, cioè quella con il regolamento di gara (`id_manif`) nelle `fonti`, o per una pattinata quella con l'identificativo di Pattiniamo l'Italia nelle `fonti`: togliendola, la raccolta la ricreerebbe. Ci si portano le `fonti` e i dati che le mancano, con la frase `Unita il AAAA-MM-GG con ID` in `note_interne`, e l'altra si toglie dal file.
-- **Attivare una fonte**: prima di passare `stato` ad `attiva`, controllare che sia la pagina di chi organizza, di una federazione o di un circuito, non di un aggregatore, di un giornale o di un social; che dall'ambiente delle attività si apra (lo dice il rapporto in `registro/` di chi l'ha aggiunta); che, per una pagina con molte gare, i termini d'uso e il `robots.txt` del sito non vietino la lettura automatica (com'è per Skate Terminal); che le `note` dicano che cosa offre e come si legge, perché l'agente la legge come dicono loro; che abbia `metodo: agente` e `gare` in `copre`, altrimenti la scoperta non la apre. Poi `ultimo_controllo` di quel giorno. Se non va, `stato: scartata`, con il motivo nelle `note`.
+- **Attivare una fonte**: prima di passare `stato` ad `attiva`, controllare che sia la pagina di chi organizza, di una federazione o di un circuito, non di un aggregatore, di un giornale o di un social; che dall'ambiente delle attività si apra (lo dice il testo della PR che l'ha aggiunta); che, per una pagina con molte gare, i termini d'uso e il `robots.txt` del sito non vietino la lettura automatica (com'è per Skate Terminal); che le `note` dicano che cosa offre e come si legge, perché l'agente la legge come dicono loro; che abbia `metodo: agente` e `gare` in `copre`, altrimenti la scoperta non la apre. Poi `ultimo_controllo` di quel giorno. Se non va, `stato: scartata`, con il motivo nelle `note`.

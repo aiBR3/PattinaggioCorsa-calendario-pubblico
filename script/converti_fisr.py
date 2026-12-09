@@ -2,10 +2,10 @@
 """
 converti_fisr.py — da raccolta grezza (raccogli_fisr.py) a voci di dati/eventi.yaml.
 
-Livello 2 (normalizzazione + deduplica) e livello 3 "meccanico" (classificazione con prova): quando il regolamento di gara ha il programma gare (art. 10), le categorie ammesse sono scritte nero su bianco e lo script le cita testualmente. Dove non c'è regolamento, lo script NON decide: stato "da_verificare", categorie vuote.
+Normalizzazione, deduplica e classificazione con prova: quando il regolamento di gara ha il programma gare (art. 10), le categorie ammesse sono scritte nero su bianco e lo script le cita testualmente. Dove non c'è regolamento, lo script NON decide: stato "da_verificare", categorie vuote.
 
 Uso:
-    python3 script/converti_fisr.py --raccolta registro/raccolta.json --eventi dati/eventi.yaml [--scrivi] [--rapporto registro/rapporto.md]
+    python3 script/converti_fisr.py --raccolta dati/fisr_raccolta.json --eventi dati/eventi.yaml [--scrivi] [--rapporto uscita/rapporto.md]
 
 Senza --scrivi non tocca eventi.yaml: stampa solo il rapporto. Con --scrivi riscrive eventi.yaml con le voci esistenti (riordinate per data) più le nuove. Una gara già presente si riconosce prima di tutto dal numero del regolamento di gara (id_manif), che la federazione non cambia mai, poi dall'id, poi da stessa data d'inizio con nome simile o stessa città. Le voci esistenti vincono: se un evento raccolto corrisponde a una voce già presente, lo script lo segnala e non la tocca, con due eccezioni (regola 7 di CLAUDE.md):
 
@@ -16,7 +16,7 @@ In entrambi i casi nome, luogo, organizzatore, note e tutto ciò che una persona
 
 Un regolamento che non ha ancora una riga nella lista (da cui viene la località) non diventa una voce: resta nel rapporto finché la lista non lo riporta.
 
-PROGRAMMA CAMBIATO (decisione del proprietario, 2026-12-01): un regolamento può cambiare nel programma (righe Master/Amatori, distanze) senza cambiare date, scadenza o categorie. Per vederlo lo script tiene in dati/fisr_programmi_gare.yaml le righe Master/Amatori di ogni regolamento delle gare future, come le ha lette l'ultima volta, e a ogni lettura le confronta con quelle di oggi: se sono diverse lo scrive nella voce, nella stessa frase "Aggiornata il … da converti_fisr.py, il regolamento di gara id_manif N è cambiato: …" che l'arricchimento già riconosce, con le righe tolte e aggiunte. Non cambia prova, distanze né verificato_il: decide chi rivede. La prima volta che legge un regolamento lo registra soltanto.
+PROGRAMMA CAMBIATO: un regolamento può cambiare nel programma (righe Master/Amatori, distanze) senza cambiare date, scadenza o categorie. Per vederlo lo script tiene in dati/fisr_programmi_gare.yaml le righe Master/Amatori di ogni regolamento delle gare future, come le ha lette l'ultima volta, e a ogni lettura le confronta con quelle di oggi: se sono diverse lo scrive nella voce, nella stessa frase "Aggiornata il … da converti_fisr.py, il regolamento di gara id_manif N è cambiato: …" che l'arricchimento già riconosce, con le righe tolte e aggiunte. Non cambia prova, distanze né verificato_il: decide chi rivede. La prima volta che legge un regolamento lo registra soltanto.
 
 Uso per controllare quel file (lo esegue verifica.yml):
     python3 script/converti_fisr.py --solo-verifica-programmi [--programmi dati/fisr_programmi_gare.yaml]
@@ -788,7 +788,7 @@ def aggiorna_dal_regolamento(esistente: dict, proposta: dict, letto_il: str, id_
 
 
 def aggiorna_nome(esistente: dict, proposta: dict, letto_il: str, unica_riga: bool, solo_registrare: bool = False) -> tuple[list[str], bool]:
-    """Il nome segue la fonte quando la fonte cambia il titolo (decisione 2026-11-16). nome_fonte ricorda il titolo com'era nella lista federale all'ultima lettura:
+    """Il nome segue la fonte quando la fonte cambia il titolo. nome_fonte ricorda il titolo com'era nella lista federale all'ultima lettura:
       - se è vuoto, lo si registra e il nome non cambia (prima lettura: non c'è nulla con cui confrontare);
       - se le parole del titolo sono le stesse (maiuscole, accenti e punteggiatura non contano), niente: i ritocchi fatti a mano al nome restano;
       - se le parole sono cambiate, il nome diventa il titolo nuovo ripulito dallo script, nome_fonte si aggiorna e il nome vecchio resta scritto in note_interne. L'id non cambia.

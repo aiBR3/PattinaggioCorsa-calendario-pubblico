@@ -1,9 +1,9 @@
 * @aiBR3
 
-# Eccezione (decisione 2026-11-17, appunti/decisioni.md): i file che la raccolta e l'arricchimento scrivono ogni settimana non hanno un responsabile, così la loro pull request non resta bloccata.
+# Eccezione: i file che la raccolta e l'arricchimento scrivono ogni settimana non hanno un responsabile, così la loro pull request non resta bloccata.
 /dati/eventi.yaml
 /dati/societa.yaml
 /dati/segnalazioni.yaml
 /dati/fisr_comunicati.yaml
 /dati/fisr_programmi_gare.yaml
-/registro/
+/dati/fisr_raccolta.json

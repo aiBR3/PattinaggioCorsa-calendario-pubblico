@@ -2,7 +2,7 @@
 """
 prove_converti_fisr.py — prove automatiche di converti_fisr.py su casi costruiti.
 
-Non legge la rete e non tocca dati/eventi.yaml: costruisce righe di lista e regolamenti di gara finti e controlla come converti_fisr.py riconosce una voce esistente e cosa fa quando un regolamento cambia (regola 7 di CLAUDE.md). Il caso reale da cui nascono queste regole (L'Aquila 2027, regolamento 7073) è il caso 6 di appunti/casi-di-prova.md.
+Non legge la rete e non tocca dati/eventi.yaml: costruisce righe di lista e regolamenti di gara finti e controlla come converti_fisr.py riconosce una voce esistente e cosa fa quando un regolamento cambia (regola 7 di CLAUDE.md).
 
 Uso:
     python3 script/prove_converti_fisr.py
@@ -233,7 +233,7 @@ def principale() -> int:
     verifica("15. promozione: la frase dello script c'è e la traccia resta in coda",
              bool(promozione) and "Promossa il 2026-11-16 da converti_fisr.py" in voce["note_interne"] and voce["note_interne"].endswith(traccia), voce["note_interne"])
 
-    # 16. Le pattinate non sono gare FISR (decisione 2026-11-22): stessa data e stessa città non bastano a scambiarle
+    # 16. Le pattinate non sono gare FISR: stessa data e stessa città non bastano a scambiarle
     pattinata = voce_scritta(c.costruisci_evento(riga_finta("2027-03-10"), None, "2026-11-01"))
     pattinata.update({"id": "2027-03-10-pattinata-prova", "nome": "Pattinata – Prova", "tipo": "pattinata", "stato": "annunciato"})
     prima = copy.deepcopy(pattinata)
@@ -245,7 +245,7 @@ def principale() -> int:
     segnalazioni = c.segnala_possibili_doppioni([nuova], [pattinata], set(), "2027-01-01")
     verifica("16. una pattinata non viene segnalata come gara sparita dalla lista", segnalazioni == [] and pattinata == prima, segnalazioni)
 
-    # 17-23. Programma cambiato senza che cambino date, scadenza o categorie (decisione 2026-12-01): giri completi dello script in una cartella temporanea
+    # 17-23. Programma cambiato senza che cambino date, scadenza o categorie: giri completi dello script in una cartella temporanea
     def regolamento_con_righe(numero: str, righe: list[tuple[str, str, str, str]]) -> dict:
         regolamento = regolamento_finto(numero, ["MASTER OVER 30"])
         regolamento["righe_programma"] = [{"categoria": a, "sesso": b, "distanza": d, "tipo": t} for a, b, d, t in righe]

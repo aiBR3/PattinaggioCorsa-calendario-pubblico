@@ -1,4 +1,4 @@
-# Promemoria mensile del proprietario: il 1° del mese apre una issue con i suoi compiti a calendario, presi dalla sezione "A calendario" di appunti/compiti-del-proprietario.md (decisione del proprietario, 2026-12-08).
+# Promemoria mensile del proprietario: il 1° del mese apre una issue con i suoi compiti a calendario, presi dalla sezione "A calendario" di appunti/compiti-del-proprietario.md.
 #
 # Quando: il 1° di ogni mese alle 06:23 UTC, oppure a mano da "Actions → Run workflow" (rilanciato nello stesso mese non apre una seconda issue).
 # Cosa: esegue `python3 script/promemoria.py --scrivi`. Come funziona: script/LEGGIMI.md, "Promemoria mensile". Non scrive nel repository. Lo tiene attivo il job `mantieni_attivo` di raccolta.yml.

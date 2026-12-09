@@ -7,7 +7,7 @@ Non legge la rete e non tocca dati/fisr_comunicati.yaml: costruisce un indice e 
   - i titoli passano ripuliti; un titolo che cambia nella fonte riapre il comunicato già lavorato;
   - l'indirizzo della pagina di un anno si legge dall'indice; si leggono i due anni più recenti, mai uno precedente al primo anno del file;
   - una pagina incompleta, una struttura cambiata, un link fuori posto o una quantità sospetta fermano tutto senza scrivere;
-  - dopo sei anni escono dal file i comunicati già lavorati, mai quelli ancora da lavorare né quelli di un anno che si sta ancora leggendo (decisione del 2026-12-01).
+  - dopo sei anni escono dal file i comunicati già lavorati, mai quelli ancora da lavorare né quelli di un anno che si sta ancora leggendo.
 I titoli usati qui sono inventati.
 
 Uso:
@@ -278,7 +278,7 @@ def principale() -> int:
         verifica("9. un file con il primo anno e nessun comunicato è valido", c.principale(["verifica", "--comunicati", str(vuoto)]) == 0)
         verifica("9. --oggi che non è una data viene rifiutato", c.principale(["aggiorna", "--comunicati", str(vuoto), "--cartella-pagine", str(pagine), "--oggi", "lunedì"]) == 1)
 
-        # --- 10. Comunicati vecchi: dopo sei anni escono quelli già lavorati (decisione del 2026-12-01) ---------------------------
+        # --- 10. Comunicati vecchi: dopo sei anni escono quelli già lavorati ---------------------------
         PERCORSI.update({anno: f"/corsa/comunicati-ufficiali/category/{700 + anno}-{anno}.html" for anno in range(2028, 2036)})
         file.write_text(valido, encoding="utf-8")
         lavora(13050, "abbinato", "Abbinato a 2027-05-23-provopoli-campionato-di-prova.")

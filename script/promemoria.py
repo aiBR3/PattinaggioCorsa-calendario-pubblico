@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-promemoria.py — apre la issue del promemoria mensile del proprietario, con i compiti a calendario presi dalla sezione "A calendario" di appunti/compiti-del-proprietario.md, così la lista sta in un posto solo (decisione del proprietario, 2026-12-08). Come funziona e perché: script/LEGGIMI.md, "Promemoria mensile".
+promemoria.py — apre la issue del promemoria mensile del proprietario, con i compiti a calendario presi dalla sezione "A calendario" di appunti/compiti-del-proprietario.md, così la lista sta in un posto solo. Come funziona e perché: script/LEGGIMI.md, "Promemoria mensile".
 
 Che cosa fa: legge la sezione, controlla che contenga almeno una voce di elenco, e apre una issue intitolata "Promemoria di MESE ANNO", con l'etichetta `promemoria`, assegnata al proprietario. Se la issue di quel mese c'è già (aperta o chiusa, scritta dal bot di Actions, dal proprietario o da un collaboratore), non scrive nulla: rilanciare il workflow non crea doppioni. L'etichetta la crea se manca. Non chiude e non tocca le issue dei mesi precedenti: le chiude il proprietario.
 

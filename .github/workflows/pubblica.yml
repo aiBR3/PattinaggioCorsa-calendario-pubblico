@@ -71,7 +71,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # Avvisi dei guasti: parte sempre, anche quando gli altri job sono falliti o saltati, e scrive solo se qualcosa non è finito bene (decisione del proprietario, 2026-12-08: con la fusione automatica la pubblicazione non la farà più partire lui, e senza questo job i suoi errori non li vedrebbe). La chiave "esecuzione-N" evita di segnalare due volte lo stesso guasto, anche rilanciando i job di questa esecuzione.
+  # Avvisi dei guasti: parte sempre, anche quando gli altri job sono falliti o saltati, e scrive solo se qualcosa non è finito bene: il proprietario vede gli errori della pubblicazione anche quando non è lui a farla partire. La chiave "esecuzione-N" evita di segnalare due volte lo stesso guasto, anche rilanciando i job di questa esecuzione.
   avvisi:
     name: Segnala i guasti nella issue
     needs: [genera, pubblica]

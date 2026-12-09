@@ -2,7 +2,7 @@
 """
 raccogli_comunicati.py — dalla pagina dei comunicati ufficiali FISR (corsa) all'elenco di dati/fisr_comunicati.yaml.
 
-Per un campionato futuro la lista federale dice solo "FISR": società organizzatrice, impianto, scadenze e gare per categoria stanno nei comunicati ufficiali, che la federazione pubblica in PDF su fisr.it, con una pagina per anno. Questo script li elenca e basta: numero di scaricamento, anno, data di pubblicazione, titolo e indirizzo. Non apre i PDF, non abbina un comunicato a una gara, non scarta e non decide (regola 2 di CLAUDE.md): leggerli e abbinarli tocca a chi lavora il comunicato. Decisioni del proprietario del 2026-11-22 e del 2026-11-26 (appunti/decisioni.md).
+Per un campionato futuro la lista federale dice solo "FISR": società organizzatrice, impianto, scadenze e gare per categoria stanno nei comunicati ufficiali, che la federazione pubblica in PDF su fisr.it, con una pagina per anno. Questo script li elenca e basta: numero di scaricamento, anno, data di pubblicazione, titolo e indirizzo. Non apre i PDF, non abbina un comunicato a una gara, non scarta e non decide (regola 2 di CLAUDE.md): leggerli e abbinarli tocca a chi lavora il comunicato.
 
 Due modi d'uso:
 
@@ -21,7 +21,7 @@ Che cosa controlla prima di scrivere, fermandosi senza toccare il file se qualco
 Che cosa non fa mai:
   - non scarica e non apre i PDF: i comunicati contengono nomi e telefoni di persone (regola 9);
   - non tocca "stato" ed "esito" di un comunicato già lavorato, tranne quando il titolo nella fonte cambia: allora lo riapre (stato "nuovo") e lo scrive nell'esito e nel rapporto;
-  - non cancella una voce, tranne un comunicato già lavorato ("storico", "abbinato", "non_pertinente") il cui anno è di sei o più anni prima di quello di oggi, e mai di un anno che sta ancora leggendo (decisione del proprietario, 2026-12-01): un comunicato del 2026 resta fino al 2031. "nuovo" e "da_decidere" restano finché qualcuno non li lavora; un comunicato sparito dalla fonte resta nel file ed è solo segnalato nel rapporto.
+  - non cancella una voce, tranne un comunicato già lavorato ("storico", "abbinato", "non_pertinente") il cui anno è di sei o più anni prima di quello di oggi, e mai di un anno che sta ancora leggendo: un comunicato del 2026 resta fino al 2031. "nuovo" e "da_decidere" restano finché qualcuno non li lavora; un comunicato sparito dalla fonte resta nel file ed è solo segnalato nel rapporto.
 
 Esce con 0 se tutto è andato bene, con 1 altrimenti; in caso di errore non scrive dati/fisr_comunicati.yaml.
 """
@@ -59,7 +59,7 @@ MAX_TITOLO, MAX_ESITO = 300, 500
 ANNI_DA_LEGGERE = 2                 # l'anno più recente dell'indice e il precedente: un comunicato può arrivare nella pagina vecchia anche dopo la nascita di quella nuova
 MAX_NUOVI_PER_LETTURA = 20          # nel 2026 i comunicati sono stati al massimo 7 in un mese: oltre 20 in una lettura è più probabile un errore (file svuotato, numeri cambiati nel sito)
 MINIMO_PER_IL_CONTROLLO_SPARITI = 4  # sotto questa quantità di comunicati noti in un anno, "più della metà spariti" non dice nulla
-ANNI_DA_TENERE = 6                  # decisione del proprietario, 2026-12-01: un comunicato serve per circa due anni; dopo sei esce dal file (resta nella storia di git)
+ANNI_DA_TENERE = 6                  # un comunicato serve per circa due anni; dopo sei esce dal file (resta nella storia di git)
 STATI_DA_TOGLIERE = ("storico", "abbinato", "non_pertinente")   # già lavorati: "nuovo" e "da_decidere" non escono mai da soli
 MAX_BYTE_PAGINA = 2_000_000
 PRIMO_ANNO_POSSIBILE = 2013         # il più vecchio che l'indice abbia mai elencato
@@ -486,7 +486,7 @@ def modo_aggiorna(opzioni) -> int:
     if pulizia["tolti"]:
         anni = sorted({c["anno"] for c in pulizia["tolti"]})
         rapporto.extend(["", f"## Tolti perché pubblicati {ANNI_DA_TENERE} o più anni fa: {len(pulizia['tolti'])}", "",
-                         f"Comunicati già lavorati del {', '.join(map(str, anni))} (decisione del proprietario, 2026-12-01): le righe restano nella storia di git."])
+                         f"Comunicati già lavorati del {', '.join(map(str, anni))}: le righe restano nella storia di git."])
         rapporto.extend(f"- `{c['id_scaricamento']}` ({c['anno']}, {c['stato']}): {c['titolo']}" for c in pulizia["tolti"])
     if pulizia["da_lavorare"]:
         rapporto.extend(["", f"## Più vecchi di {ANNI_DA_TENERE} anni ma ancora da lavorare: {len(pulizia['da_lavorare'])}", "", "Restano nel file finché qualcuno non li lavora."])

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento, la rilettura, la scoperta, l'aggiornamento del registro delle società, la pubblicazione, il controllo giornaliero o il promemoria mensile non funzionano: una issue per tipo di guasto, assegnata a lui (decisione del proprietario, 2026-12-03). Come funziona e perché: script/LEGGIMI.md, "Avvisi dei guasti".
+segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento, la rilettura, la scoperta, l'aggiornamento del registro delle società, la pubblicazione, il controllo giornaliero o il promemoria mensile non funzionano: una issue per tipo di guasto, assegnata a lui. Come funziona e perché: script/LEGGIMI.md, "Avvisi dei guasti".
 
 Due comandi:
   segnala    apre la issue del tipo indicato, con le etichette `automatico` e `guasto: TIPO`, assegnata al proprietario; se una issue di quel tipo è già aperta, vi aggiunge un commento che lo nomina. Lo usano i job "avvisi" di raccolta.yml, societa.yml e pubblica.yml, controllo.yml quando il controllo stesso non finisce, promemoria.yml quando non riesce ad aprire la issue del mese e gli agenti quando un passo si blocca.
@@ -8,7 +8,7 @@ Due comandi:
 
 Una issue esterna non viene mai toccata: lo script considera sue solo le issue aperte dal bot di Actions, dal proprietario o da un collaboratore, e non legge il loro testo se non per cercare i propri segni `<!-- chiave: … -->`, che servono a non segnalare due volte lo stesso guasto (memoria di 30 giorni, aperte e chiuse). Ciò che arriva con --cosa viene ripulito: una riga sola, al massimo 300 caratteri, senza menzioni (la chiocciola diventa ＠) né marcatori HTML.
 
-Parla con GitHub solo con `gh api` (REST): nelle attività pianificate GraphQL non funziona (appunti/diario.md, 2026-11-05). Nel workflow l'autenticazione viene da GH_TOKEN. Usa solo la libreria standard.
+Parla con GitHub solo con `gh api` (REST): nelle attività pianificate GraphQL non funziona. Nel workflow l'autenticazione viene da GH_TOKEN. Usa solo la libreria standard.
 
 Uso:
   python3 script/segnala_guasti.py segnala --tipo raccolta|arricchimento|rilettura|scoperta|societa|pubblicazione|controllo|promemoria --cosa "…" [--cosa "…"] [--url URL] [--chiave CHIAVE] [--scrivi]
