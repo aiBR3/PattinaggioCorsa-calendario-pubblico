@@ -1,0 +1,73 @@
+# Valutazione della fusione: per ogni PR automatica aperta dice in un commento se si fonderebbe da sola e perché. Non fonde, non approva e non tocca i rami.
+#
+# Quando: ogni giorno alle 19:07 ora italiana (Europe/Rome), dopo gli agenti del mattino e il controllo giornaliero; oppure a mano da "Actions → Run workflow", anche per una sola PR.
+# Cosa: esegue `python3 script/valuta_fusione.py valuta --scrivi`. Gira da main e non esegue mai codice delle PR: unisce ogni PR a main con git, ne legge i dati e rifà i controlli di script/verifica.py con gli script di main. Criteri e perché: script/LEGGIMI.md, "Valutazione della fusione".
+# Lo tiene attivo il job `mantieni_attivo` di raccolta.yml.
+
+name: Fusione automatica delle PR automatiche
+
+on:
+  schedule:
+    - cron: "7 19 * * *"
+      timezone: "Europe/Rome"
+  workflow_dispatch:
+    inputs:
+      numero_pr:
+        description: "Numero di una PR da valutare (vuoto: tutte le PR automatiche aperte)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: valutazione-fusione
+  cancel-in-progress: false
+
+jobs:
+  valuta:
+    name: Valuta le PR automatiche aperte
+    # Solo da main: lanciato a mano da un altro ramo userebbe script e criteri di quel ramo.
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # La storia completa serve a git per unire ogni PR a main (merge-tree); i commit delle PR li scarica lo script.
+      - name: Scarica il repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Prepara Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Installa le dipendenze
+        run: pip install -r script/requisiti.txt
+
+      - name: Valuta e commenta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO_PR: ${{ inputs.numero_pr }}
+        run: |
+          set -euo pipefail
+          python3 script/valuta_fusione.py valuta --scrivi --pr "${NUMERO_PR:-}" | tee valutazione.txt
+          {
+            echo "### Valutazione della fusione"
+            echo
+            grep -E '^(PR #|Nessuna PR|Valutazione finita)' valutazione.txt | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Se la valutazione non è finita (git o l'API di GitHub hanno risposto in modo inatteso), lo dice nella issue del suo tipo. La chiave "esecuzione-N" evita di segnalarlo due volte rilanciando il job.
+      - name: Segnala che la valutazione non è finita
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDIRIZZO_ESECUZIONE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 script/segnala_guasti.py segnala --tipo fusione --cosa "la valutazione della fusione delle PR automatiche non è finita: il motivo è nel passo precedente dell'esecuzione" --url "${INDIRIZZO_ESECUZIONE}" --chiave "esecuzione-${GITHUB_RUN_ID}" --scrivi
