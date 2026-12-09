@@ -27,3 +27,7 @@ WebFetch rifiuta le pagine di Facebook e Instagram (`robots_disallowed`) e lo sc
 ## Aggregatori: le schede di ahotu.com non si aprono
 
 Le schede di ahotu.com non si aprono né dalla shell (403) né con WebFetch (nessun testo); myswitzerland.com dalla shell risponde 406. Si salta il risultato oppure, se il titolo nomina gara e città, si fa la ricerca mirata del passo 4 di `agenti/scoperta.md` per arrivare al sito dell'organizzatore; per gli altri portali turistici si prova WebFetch (l'indirizzo è uscito da una ricerca), non la shell.
+
+## Federazione spagnola: fep.es risponde 406 a «Mozilla/5.0»
+
+Il sito della federazione spagnola (fep.es) risponde `406 Not Acceptable` a `curl -A "Mozilla/5.0"`, l'identificativo che usano i prompt. Risponde invece, pagine e PDF delle circolari compresi, a un identificativo che dice chi legge: `curl -sL -A "PattinaggioCorsa-calendario-pubblico/1.0 (+https://github.com/aiBR3/PattinaggioCorsa-calendario-pubblico)" INDIRIZZO` (provato il 2026-12-09). Non ci si presenta come un browser: un sito che rifiuta anche l'identificativo onesto si legge con WebFetch, che il 2026-12-09 leggeva anche la tabella del calendario, oppure resta non raggiungibile.

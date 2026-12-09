@@ -220,15 +220,15 @@
 
 - id: rfep-velocidad
   nome: "RFEP (Spagna) — calendario e circolari di patinaje velocidad"
-  url: https://fep.es/calendario/patinaje-velocidad
+  url: https://fep.es/circulares/patinaje-velocidad
   paese: ES
   metodo: agente
   frequenza: mensile
   copre: [gare]
   affidabilita: ufficiale
-  stato: da_verificare
-  note: "Aperta il 2026-11-17 ma non letta davvero: la pagina del calendario carica gli eventi con JavaScript e dalla shell arriva solo il menu. Esistono anche l'elenco delle circolari (https://fep.es/circulares/patinaje-velocidad, PDF in fep.es/administracio/upload/gestio_arxius/) e il sito del comitato (https://www.velocidad.fep.es/). I risultati della ricerca web mostrano che le 'Bases de competición' di ogni stagione contengono il calendario nazionale e che in passato il calendario ha incluso un Campeonato de España Máster, maratone e mezze maratone: da verificare sul documento della stagione 2027."
-  ultimo_controllo: 2026-11-17
+  stato: attiva
+  note: "Letta il 2026-12-09. Dalla shell il sito risponde solo a un identificativo che dice chi legge, non a 'Mozilla/5.0' (appunti/diario.md). Due pagine. L'elenco delle circolari della velocità (url, una scheda per anno): ogni gennaio esce il 'Calendario nacional e internacional' della stagione, approvato dalla commissione delegata, un PDF con giorno, mese, gara, luogo, organizzatore e categorie (2026: comunicato 02/2026, https://fep.es/administracio/upload/gestio_arxius/2026-02-CALENDARIO-NACIONAL-E-INTERNACIONAL-26.pdf, approvato il 15/01/2026); nella stessa pagina escono i bandi dei campionati e delle gare federali. Il calendario del sito (https://fep.es/calendario/patinaje-velocidad): una tabella per mese della sola stagione in corso, con data, gara e luogo, che si aggiorna durante l'anno e a volte non coincide con la circolare (nel 2026 il campionato di Spagna su strada di Málaga: 'JUNIOR - SENIOR' nella circolare, 'JUNIOR, SÉNIOR Y MASTER' sul sito). Sono piste le gare del perimetro con 'MASTER' o 'TODAS' tra le categorie della circolare o nel titolo del sito; chi può iscriversi e con quali categorie lo dice il bando dell'edizione (`CLAUDE.md`, 'Scopo'). Nel 2026: una sola gara 'ABSOLUTA-MASTER', la Maratón Internacional P2P di Pamplona (06-07/06, tappa del World Skate Marathon Tour), e una decina di trofei con 'TODAS'. Il sito del comitato (https://www.velocidad.fep.es/) è fermo ai risultati del 2021. Il 2026-12-09 la circolare del 2027 non era ancora uscita e il calendario del sito mostrava ancora il 2026. Dal 2026-12-09 la legge la scoperta (agenti/scoperta.md, passo 2)."
+  ultimo_controllo: 2026-12-09
 
 - id: rollergames-calendario-corsa
   nome: "attivita.rollergames.it — calendario corsa"
