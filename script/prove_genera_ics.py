@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-prove_genera_ics.py — prove automatiche dei link che genera_ics.py scrive per ogni evento, su voci costruite.
+prove_genera_ics.py — prove automatiche dei titoli e dei link che genera_ics.py scrive per ogni evento, su voci costruite.
 
 Non legge la rete e non tocca il repository: costruisce voci finte, le fa passare dalla validazione di genera_ics.py e controlla i link; l'ultima prova scrive un eventi.yaml in una cartella temporanea, esegue lo script per intero e rilegge il file .ics prodotto. Protegge la decisione del 2026-11-17:
   - nella descrizione, in fondo, [URL] è la pagina dell'organizzatore e [Regolamento FISR] è il regolamento di gara (preso da url_ufficiale o dalle fonti), ciascuno solo se c'è, in quest'ordine;
   - una voce che ha solo il regolamento mostra solo [Regolamento FISR];
   - la proprietà URL dell'evento resta un solo link, quello principale.
 E le decisioni del 2026-11-22 sulle pattinate: un paese fuori perimetro è ammesso solo per una voce esclusa; una pattinata di cui si conosce solo la data è valida come 'annunciato', senza categorie né prova.
+E la decisione del 2026-12-09 sulla bandiera del paese nel titolo degli eventi fuori dall'Italia.
 
 Uso:
     python3 script/prove_genera_ics.py
@@ -221,6 +222,8 @@ def prova_file_ics_per_intero() -> None:
                     fonti=fonti(LISTA, ALTRO_REGOLAMENTO)),
         voce_grezza(id="2027-05-28-prova-esclusa", nome="Gara esclusa", stato="escluso", categorie=[], url_ufficiale=REGOLAMENTO,
                     fonti=fonti(LISTA, REGOLAMENTO)),
+        voce_grezza(id="2027-05-28-prova-in-austria", nome="Gara in Austria", paese="AT", stato="da_verificare", categorie=[], prova="",
+                    verificato_il="", url_ufficiale=ORGANIZZATORE, fonti=fonti(ORGANIZZATORE)),
     ]
     with tempfile.TemporaryDirectory() as cartella:
         ingresso = Path(cartella) / "eventi.yaml"
@@ -233,7 +236,10 @@ def prova_file_ics_per_intero() -> None:
         calendario = Calendar.from_ical((uscita / "calendario.ics").read_bytes())
         eventi = {str(componente.get("summary")): componente for componente in calendario.walk("VEVENT")}
         pagina = (uscita / "index.html").read_text(encoding="utf-8")
-    uguale(sorted(eventi), ["Gara con due link", "Gara con il solo regolamento"], "eventi pubblicati nel file .ics")
+    titolo_austria = "🇦🇹 [da verificare] Gara in Austria"
+    uguale(sorted(eventi), sorted(["Gara con due link", "Gara con il solo regolamento", titolo_austria]), "titoli degli eventi pubblicati, riletti dal file .ics")
+    if f'<a href="{ORGANIZZATORE}">{titolo_austria}</a>' not in pagina:
+        raise AssertionError("nella pagina il nome dell'evento in Austria deve avere la bandiera, come nel calendario")
 
     due_link = eventi["Gara con due link"]
     uguale(str(due_link.get("description")).split("\n")[-2:], [f"[URL] {ORGANIZZATORE}", f"[Regolamento FISR] {REGOLAMENTO}"],
@@ -287,6 +293,27 @@ def prova_pattinata_annunciata() -> None:
     uguale(genera_ics.collegamenti_descrizione(evento), [("URL", pagina)], "link della descrizione")
 
 
+def prova_bandiera_nel_titolo() -> None:
+    # Le bandiere attese sono scritte a mano, così la prova non ripete il calcolo dello script.
+    attese = {"CH": "🇨🇭", "ES": "🇪🇸", "PT": "🇵🇹", "FR": "🇫🇷", "AT": "🇦🇹", "DE": "🇩🇪", "SI": "🇸🇮"}
+    uguale(set(attese), genera_ics.PAESI_AMMESSI - {genera_ics.PAESE_SENZA_BANDIERA}, "paesi del perimetro con la bandiera")
+    for paese, bandiera in attese.items():
+        uguale(genera_ics.bandiera_paese(paese), bandiera, f"bandiera di {paese}")
+        evento, _ = evento_valido(paese=paese)
+        uguale(genera_ics.titolo_evento(evento), f"{bandiera} Gara di prova", f"titolo di una gara confermata in {paese}")
+    evento, _ = evento_valido(id="2027-05-28-pattinata-weissensee", nome="Pattinata – Weissensee", paese="AT", tipo="pattinata",
+                              stato="da_verificare", categorie=[], distanze=[], prova="", verificato_il="", fonti=fonti(ORGANIZZATORE))
+    uguale(genera_ics.titolo_evento(evento), "🇦🇹 [da verificare] Pattinata – Weissensee", "la bandiera viene prima del prefisso dello stato")
+    evento, _ = evento_valido(stato="annullato")
+    uguale(genera_ics.titolo_evento(evento), "[ANNULLATA] Gara di prova", "un evento in Italia non ha la bandiera")
+    for codice in ("it", "ITA", "I", "", None):
+        try:
+            genera_ics.bandiera_paese(codice)
+        except ValueError:
+            continue
+        raise AssertionError(f"bandiera_paese({codice!r}) doveva fermarsi")
+
+
 PROVE = [
     prova_riconosce_il_regolamento,
     prova_solo_regolamento,
@@ -302,6 +329,7 @@ PROVE = [
     prova_file_ics_per_intero,
     prova_paese_fuori_perimetro_solo_per_le_voci_escluse,
     prova_pattinata_annunciata,
+    prova_bandiera_nel_titolo,
 ]
 
 
