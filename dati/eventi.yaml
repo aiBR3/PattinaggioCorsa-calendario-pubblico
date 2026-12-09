@@ -2749,6 +2749,29 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-10-15-geisingen-arena-geisingen-masters
+  nome: "arena geisingen masters"
+  nome_fonte: ""
+  data_inizio: 2027-10-15
+  data_fine: 2027-10-15
+  luogo: "Geisingen, arena geisingen"
+  paese: DE
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "arena geisingen"
+  url_ufficiale: "https://arena-geisingen.de/"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://arena-geisingen.de/news-social-media/detail/save-the-dates-unsere-events-2027
+      letto_il: 2026-12-09
+  verificato_il: ""
+  prova: ""
+  note: "Gare su pista per i Master all'arena geisingen, il giorno prima della arena geisingen next gen. Le condizioni dell'edizione 2027 non sono ancora pubblicate; l'organizzatore valuta di allungare la gara a due giorni."
+  note_interne: "Aggiunta a mano il 2026-12-09: gara che il proprietario ha messo nel perimetro (i Master corrono anche le distanze brevi); pista da speedskating-events. Data dalla pagina 'Save the Dates: Unsere Events 2027' dell'organizzatore, del 26/11/2026: '15. Oktober: masters – eine mögliche Erweiterung auf zwei Tage ist noch in Planung'; la stessa pagina dà le next gen il 16-17/10. La pagina della gara (https://arena-geisingen.de/masters-race) e il documento informativo su skateresults.app sono ancora dell'edizione 2026 (23/10/2026): categorie, distanze e iscrizioni si leggono nel documento 2027, quando esce. Se la gara passa a due giorni, cambia data_fine."
+
 - id: 2027-10-16-pattinata-colli-euganei-pd-roller-spritz
   nome: "Pattinata – Colli Euganei, Roller Spritz"
   nome_fonte: "Colli Euganei PD - Roller Spritz"
