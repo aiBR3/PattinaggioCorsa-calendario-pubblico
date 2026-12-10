@@ -31,3 +31,7 @@ Le schede di ahotu.com non si aprono né dalla shell (403) né con WebFetch (nes
 ## Federazione spagnola: fep.es risponde 406 a «Mozilla/5.0»
 
 Il sito della federazione spagnola (fep.es) risponde `406 Not Acceptable` a `curl -A "Mozilla/5.0"`, l'identificativo che usano i prompt. Risponde invece, pagine e PDF delle circolari compresi, a un identificativo che dice chi legge: `curl -sL -A "PattinaggioCorsa-calendario-pubblico/1.0 (+https://github.com/aiBR3/PattinaggioCorsa-calendario-pubblico)" INDIRIZZO` (provato il 2026-12-09). Non ci si presenta come un browser: un sito che rifiuta anche l'identificativo onesto si legge con WebFetch, che il 2026-12-09 leggeva anche la tabella del calendario, oppure resta non raggiungibile.
+
+## Actions: per commentare una PR non basta `issues: write`
+
+Con il token di Actions (`github.token`) e i permessi `issues: write` e `pull-requests: read`, il commento su una PR (`POST …/issues/N/comments`) risponde 403 «Resource not accessible by integration», anche se la documentazione dell'API dice che basta la scrittura su Issues oppure su Pull requests (`fusione.yml`, 2026-12-10). Un workflow che scrive o aggiorna commenti sulle PR chiede `pull-requests: write`; `issues: write` serve per le issue, come gli avvisi dei guasti.
