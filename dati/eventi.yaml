@@ -1507,6 +1507,56 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Il Weissensee è un lago alpino e l'uscita è a febbraio: potrebbe essere pattinaggio su ghiaccio, ma il titolo non lo dice e nella fonte, riletta il 2026-12-01, l'evento non ha descrizione; per questo è `da_verificare` e non `escluso`, che vorrebbe una prova (decisione del proprietario, 2026-12-01). Nell'ultima parte del titolo ci sono il nome di una persona e una sigla, non copiati."
 
+- id: 2027-03-11-faial-biosfera-roller-skate
+  nome: "XV Biosfera Roller Skate"
+  nome_fonte: ""
+  data_inizio: 2027-03-11
+  data_fine: 2027-03-12
+  luogo: "Faial, Santana (Madeira)"
+  paese: PT
+  tipo: gara
+  categorie: ["master"]
+  distanze: ["3 km a punti (Masters +30)"]
+  organizzatore: ""
+  url_ufficiale: "https://www.madroller.pt/biosfera-roller-skate/"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: da_verificare
+  fonti:
+    - url: https://www.madroller.pt/biosfera-roller-skate/
+      letto_il: 2026-12-10
+    - url: https://www.madroller.pt/torneio/programa/
+      letto_il: 2026-12-10
+  verificato_il: ""
+  prova: "Programa 2027 del torneo (madroller.pt, 'Programa do torneo', sexta-feira 12 de março, XV Biosfera Roller Skate, Faial): '09:30 Apuramentos de Formação e Masters … Masters (+30) — 3 km pontos'; la pagina della gara: 'Provas de formação e Masters durante a manhã'. Il sito non dice ancora chi può iscriversi."
+  note: "Prima tappa del Madeira Roller Skate 2027 (11-14 marzo), gara su strada di due giorni a Faial: giovedì 11 alle 18:00 cerimonia di apertura e prime prove; venerdì 12 al mattino la gara a punti di 3 km per i Masters (+30), nel pomeriggio le finali. Iscrizioni dalla pagina ufficiale del MadRoller; le quote pubblicate sono ancora quelle del 2026."
+  note_interne: "Scoperta 2026-12-10: pista da speedskating-events; ricerche: nessuna; pagine: https://madroller.pt/biosfera-roller-skate, https://www.madroller.pt/torneio/, https://www.madroller.pt/torneio/programa/, https://www.madroller.pt/inscricoes/. La pagina Inscrições è ancora del 2026 (Mad Roller 2026, quote e documento squadre 2026): non copiata. Gara agonistica all'estero senza la frase su chi può iscriversi: resta da_verificare finché il sito non lo dice. Organizzatore non scritto sul sito (solo il marchio MadRoller)."
+
+- id: 2027-03-14-funchal-maratona-internacional-da-madeira-em-patins
+  nome: "XII Maratona Internacional da Madeira em Patins"
+  nome_fonte: ""
+  data_inizio: 2027-03-14
+  data_fine: 2027-03-14
+  luogo: "Funchal (Madeira), circuito cittadino"
+  paese: PT
+  tipo: gara
+  categorie: ["master"]
+  distanze: ["maratona 42,195 km (Juniores, Seniores, Masters)"]
+  organizzatore: ""
+  url_ufficiale: "https://www.madroller.pt/maratona-internacional-da-madeira-em-patins/"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: da_verificare
+  fonti:
+    - url: https://www.madroller.pt/maratona-internacional-da-madeira-em-patins/
+      letto_il: 2026-12-10
+    - url: https://www.madroller.pt/torneio/programa/
+      letto_il: 2026-12-10
+  verificato_il: ""
+  prova: "Pagina della gara (madroller.pt, 'XII Maratona Internacional da Madeira em Patins', 14 março 2027 · Funchal): 'Vários escalões — Do U8 a Juniores, Seniores e Masters' e 'Maratona · 42,195 km — Para Juniores, Seniores e Masters.' Il sito non dice ancora chi può iscriversi."
+  note: "Gara di chiusura del Madeira Roller Skate 2027, su un circuito cittadino a Funchal, domenica 14 marzo: alle 10:30 la partenza della maratona di 42,195 km (Juniores, Seniores e Masters), alle 12:30 le premiazioni. Iscrizioni dalla pagina ufficiale del MadRoller; le quote pubblicate sono ancora quelle del 2026."
+  note_interne: "Scoperta 2026-12-10: pista da speedskating-events; ricerche: nessuna; pagine: https://madroller.pt/maratona-internacional-da-madeira-em-patins, https://www.madroller.pt/torneio/, https://www.madroller.pt/torneio/programa/, https://www.madroller.pt/inscricoes/. La pagina Inscrições è ancora del 2026: non copiata. Nel 2026 la maratona era tappa della World Inline Cup (fonte world-inline-cup); per il 2027 il sito non lo dice. Gara agonistica all'estero senza la frase su chi può iscriversi: resta da_verificare finché il sito non lo dice. Organizzatore non scritto sul sito (solo il marchio MadRoller)."
+
 - id: 2027-03-21-pattinata-assago-pavia-mi
   nome: "Pattinata – Assago Pavia"
   nome_fonte: "Assago Pavia MI"

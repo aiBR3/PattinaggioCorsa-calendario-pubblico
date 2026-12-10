@@ -206,6 +206,18 @@
   note: "Trovata dalla scoperta il 2026-12-08. Calendario dell'organizzatore dello Spreewaldmarathon (Burg) e del Lausitz-Marathon (Klettwitz), che hanno le gare sui pattini già nel calendario (2027-04-24-burg-spreewaldmarathon-skate-marathon, 2027-05-08-klettwitz-lausitz-marathon-skate-marathon). La pagina 'Unsere Höhepunkte 2027' elenca date e luoghi delle sei manifestazioni dell'anno (Frostwiesen-Lauf 23-24/01, Schneeglöckchenlauf 19-21/03, Spreewaldmarathon 22-25/04, Lausitz-Marathon 08/05, Weinlauf 12/06, Lausitzer Seenland 100 03-04/07) e linka le pagine di iscrizione (anmeldung/anm.php?N=…), ma non dice quali hanno la gara sui pattini: quello sta sui siti dei singoli eventi. Dalla shell si legge (200). Serve ad accorgersi di una data che cambia; Seenland 100 2027 non ha gare sui pattini (voce escluso)."
   ultimo_controllo: 2026-12-08
 
+- id: madroller-madeira
+  nome: "Madeira Roller Skate (MadRoller) — programma del torneo"
+  url: https://www.madroller.pt/torneio/programa/
+  paese: PT
+  metodo: agente
+  frequenza: stagionale
+  copre: [gare]
+  affidabilita: organizzatore
+  stato: da_verificare
+  note: "Trovata dalla scoperta il 2026-12-10 (pista da speedskating-events). Sito ufficiale del torneo di velocità di Madeira, a marzo, con tre gare in quattro giorni: Biosfera Roller Skate a Faial (Santana), Calheta Roller Skate a Prazeres e Maratona Internacional da Madeira em Patins a Funchal. La pagina del programma dà giorno per giorno orari, gare e categorie; ogni gara ha la sua pagina (/biosfera-roller-skate/, /calheta-roller-skate/, /maratona-internacional-da-madeira-em-patins/); /inscricoes/ dà quote e pacchetti. Si legge dalla shell (200). Letta il 2026-12-10: edizione 2027 dall'11 al 14 marzo; Masters (+30) nella gara a punti di 3 km del Biosfera (12/03) e nella maratona di Funchal (14/03), nessuna gara Masters alla Calheta (solo un 'Roller Fest' per principianti); la pagina delle iscrizioni era ancora del 2026 e nessuna pagina diceva chi può iscriversi."
+  ultimo_controllo: 2026-12-10
+
 - id: pattiniamolitalia-eventi
   nome: "Pattiniamo l'Italia — eventi"
   url: https://calendar.google.com/calendar/ical/7bpemuo7vdilljftkjo7iru42c%40group.calendar.google.com/public/basic.ics
