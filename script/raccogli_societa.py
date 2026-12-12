@@ -36,6 +36,13 @@ try:
 except ImportError as errore:  # pragma: no cover
     sys.exit(f"Manca una dipendenza ({errore}). Installa: pip install -r script/requisiti.txt")
 
+CARTELLA_SCRIPT = Path(__file__).resolve().parent
+if not (CARTELLA_SCRIPT / "lettura_web.py").is_file():
+    sys.exit(f"Non trovo lettura_web.py in {CARTELLA_SCRIPT}: questo script ne usa l'apertura delle pagine con i ripieghi (script/LEGGIMI.md, \"Lettura delle pagine web\")")
+sys.path.insert(0, str(CARTELLA_SCRIPT))
+
+import lettura_web  # noqa: E402 — va importato dopo aver aggiunto la cartella degli script al percorso
+
 BASE_FISR_INFO = "https://www.fisr.info/attivita/"
 BASE_ROLLERGAMES = "https://attivita.rollergames.it/corsa/"
 INTESTAZIONE_HTTP = {"User-Agent": "Mozilla/5.0 (calendario pattinaggio corsa; script raccogli_societa.py)"}
@@ -69,7 +76,7 @@ def scarica(url: str, dati: dict | None = None, pausa: float = 0.3) -> str:
     ultimo_errore: Exception | None = None
     for tentativo in range(3):  # i server federali chiudono la connessione ogni tanto: si riprova
         try:
-            with urllib.request.urlopen(richiesta, timeout=40) as risposta:
+            with lettura_web.apri(richiesta, timeout=40) as risposta:
                 grezzo = risposta.read()
             break
         except (urllib.error.URLError, TimeoutError, OSError) as errore:

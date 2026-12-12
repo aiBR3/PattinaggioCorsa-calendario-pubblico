@@ -23,6 +23,7 @@ TEMPO_MASSIMO = 600  # secondi per controllo: il più lungo oggi ne richiede poc
 
 # (descrizione, argomenti dopo l'interprete Python), nell'ordine in cui si eseguono.
 CONTROLLI = [
+    ("Prova i ripieghi di lettura_web.py su risposte costruite", ["script/prove_lettura_web.py"]),
     ("Prova le regole di converti_fisr.py su casi costruiti", ["script/prove_converti_fisr.py"]),
     ("Controlla la memoria dei programmi dei regolamenti", ["script/converti_fisr.py", "--solo-verifica-programmi"]),
     ("Prova le regole di converti_pattinate.py su calendari costruiti", ["script/prove_converti_pattinate.py"]),
