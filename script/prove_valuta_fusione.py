@@ -8,6 +8,7 @@ Non usa la rete e non tocca GitHub: le funzioni dello script ricevono un'API fin
   - nessuna voce toccata `da_verificare` o tolta, nessun segno da decidere nelle voci toccate (le voci non toccate non contano);
   - la sezione dei dubbi di ogni testo dell'agente dice soltanto «Nessuno.», e l'ultimo testo è dopo l'ultimo push;
   - un commento, una revisione o un push del proprietario, o un commento dell'account di Claude che non è un rapporto, bastano a dire no; i commenti di chi viene da fuori non contano;
+  - basta a dire no anche il testo della PR o un rapporto dell'agente modificato dopo essere stato scritto (domanda GraphQL); se la domanda non riesce o la risposta non torna, il criterio non è provato e la risposta è no;
   - i controlli si rifanno con gli script di main, sui soli file di dati dell'unione;
   - un commento per PR, aggiornato solo quando cambia; senza --scrivi nulla viene scritto; nel commento non passano menzioni né marcatori HTML.
 
@@ -54,13 +55,23 @@ def verifica(nome: str, condizione: bool) -> None:
 
 
 def pr(ramo: str, autore: dict = BOT, associazione: str = "NONE", corpo: str = "", aperta: str = "2026-12-06T14:35:49Z", sha: str = "a" * 40, **altro) -> dict:
-    dati = {"number": 7, "state": "open", "draft": False, "body": corpo, "created_at": aperta, "user": dict(autore), "author_association": associazione, "head": {"ref": ramo, "sha": sha, "repo": {"full_name": REPO}}, "base": {"ref": "main"}}
+    dati = {"number": 7, "node_id": "PR_kwDOprova7", "state": "open", "draft": False, "body": corpo, "created_at": aperta, "user": dict(autore), "author_association": associazione, "head": {"ref": ramo, "sha": sha, "repo": {"full_name": REPO}}, "base": {"ref": "main"}}
     dati.update(altro)
     return dati
 
 
 def commento(corpo: str, autore: dict = AGENTE, associazione: str = "COLLABORATOR", quando: str = "2026-12-08T05:09:45Z", numero: int = 1) -> dict:
-    return {"id": numero, "body": corpo, "user": dict(autore), "author_association": associazione, "created_at": quando}
+    return {"id": numero, "node_id": f"IC_kwDOprova{numero}", "body": corpo, "user": dict(autore), "author_association": associazione, "created_at": quando}
+
+
+def risposta_graphql(nodi: list[str], modificati: dict[str, tuple[str, str | None]] | None = None) -> dict:
+    """La risposta di GitHub alla domanda sulle modifiche: per ogni nodo lastEditedAt ed editor (vuoti se il testo non è mai stato modificato)."""
+    modificati = modificati or {}
+    elementi = []
+    for nodo in nodi:
+        quando, chi = modificati.get(nodo, (None, None))
+        elementi.append({"id": nodo, "lastEditedAt": quando, "editor": {"login": chi} if chi else None})
+    return {"data": {"nodes": elementi}}
 
 
 def push(quando: str, chi: dict = AGENTE, dopo: str = "a" * 40, tipo: str = "push") -> dict:
@@ -144,7 +155,7 @@ def prove_interventi() -> None:
 
     def interventi(commenti=(), revisioni=(), commenti_revisione=(), elenco_push=()):
         _, da_commenti = vf.classifica_commenti(list(commenti), raccolta, "aiBR3")
-        return vf.criterio_interventi(da_commenti, list(revisioni), list(commenti_revisione), vf.push_del_ramo(list(elenco_push)), "aiBR3").riuscito
+        return vf.criterio_interventi(da_commenti, list(revisioni), list(commenti_revisione), vf.push_del_ramo(list(elenco_push)), "aiBR3", [], "", 1).riuscito
 
     verifica("interventi, solo il rapporto dell'agente e il commento del bot: sì", interventi([commento(RAPPORTO_PULITO), commento("## Fusione automatica: no\n" + vf.SEGNO_COMMENTO, BOT, "NONE")]) is True)
     verifica("interventi, un commento del proprietario: no", interventi([commento(RAPPORTO_PULITO), commento("aspetta", PROPRIETARIO, "OWNER")]) is False)
@@ -153,6 +164,70 @@ def prove_interventi() -> None:
     verifica("interventi, una revisione del proprietario: no", interventi(revisioni=[{"user": PROPRIETARIO, "author_association": "OWNER", "state": "APPROVED"}]) is False)
     verifica("interventi, un commento su una riga del proprietario: no", interventi(commenti_revisione=[{"user": PROPRIETARIO, "author_association": "OWNER"}]) is False)
     verifica("interventi, un push del proprietario: no", interventi(elenco_push=[push("2026-12-08T09:00:00Z", PROPRIETARIO)]) is False)
+
+
+class ApiGraphql:
+    """Risponde soltanto alla domanda GraphQL sulle modifiche dei testi e tiene le domande ricevute."""
+
+    def __init__(self, risposta=None, errore: str = ""):
+        self.risposta = risposta
+        self.errore = errore
+        self.domande: list[dict] = []
+
+    def chiama(self, metodo: str, percorso: str, dati: dict | None = None) -> object:
+        if (metodo, percorso) != ("POST", "graphql"):
+            raise AssertionError(f"chiamata inattesa: {metodo} {percorso}")
+        self.domande.append(dati)
+        if self.errore:
+            raise sg.ErroreGuasti(self.errore)
+        return self.risposta(list(dati["variables"]["ids"])) if callable(self.risposta) else self.risposta
+
+
+def prove_testi_modificati() -> None:
+    scoperta = pr("scoperta/2026-12-10", AGENTE, "COLLABORATOR", corpo="## Da decidere\n\nNessuno.")
+    raccolta = pr("raccolta/2026-12-13")
+    rapporti = [commento(RAPPORTO_PULITO, numero=1), commento(RAPPORTO_PULITO, quando="2026-12-15T05:09:45Z", numero=2)]
+    testi = vf.testi_da_controllare(scoperta, rapporti)
+    nodi = [testo.nodo for testo in testi]
+    verifica("testi, si controllano il testo della PR e ogni rapporto dell'agente", nodi == ["PR_kwDOprova7", "IC_kwDOprova1", "IC_kwDOprova2"] and [testo.autore for testo in testi] == ["account-di-claude"] * 3)
+
+    def esito(pr_usata, risposta=None, errore="", altri_interventi=()):
+        api = ApiGraphql(risposta, errore)
+        da_controllare = vf.testi_da_controllare(pr_usata, rapporti)
+        modifiche, non_provati = vf.modifiche_dei_testi(api, da_controllare)
+        interventi_testi = vf.interventi_nei_testi(da_controllare, modifiche, "aiBR3") if modifiche is not None else []
+        return vf.criterio_interventi(list(altri_interventi), [], [], [], "aiBR3", interventi_testi, non_provati, len(da_controllare)), api
+
+    criterio, api = esito(scoperta, lambda ids: risposta_graphql(ids))
+    verifica("testi, mai modificati: sì, e la domanda chiede i tre nodi", criterio.riuscito is True and "3 testi mai modificati" in criterio.motivo and api.domande[0]["query"] == vf.DOMANDA_MODIFICHE and api.domande[0]["variables"]["ids"] == ["PR_kwDOprova7", "IC_kwDOprova1", "IC_kwDOprova2"])
+    criterio, _ = esito(scoperta, lambda ids: risposta_graphql(ids, {"PR_kwDOprova7": ("2026-12-10T22:57:38Z", "aiBR3")}))
+    verifica("testi, il testo della PR modificato dal proprietario: no, con data e chi", criterio.riuscito is False and "il testo della PR modificato il 2026-12-10 dal proprietario" in criterio.motivo)
+    criterio, _ = esito(scoperta, lambda ids: risposta_graphql(ids, {"IC_kwDOprova2": ("2026-12-15T09:00:00Z", "account-di-claude")}))
+    verifica("testi, un rapporto modificato dall'account di Claude: no, ed è una chat", criterio.riuscito is False and "il rapporto del 2026-12-15 modificato il 2026-12-15 dall'account di Claude, cioè da una chat" in criterio.motivo)
+    criterio, _ = esito(raccolta, lambda ids: risposta_graphql(ids, {"PR_kwDOprova7": ("2026-12-13T10:00:00Z", "account-di-claude")}))
+    verifica("testi, il testo del bot modificato da un altro account: no", criterio.riuscito is False and "il testo della PR modificato il 2026-12-13 da un altro account" in criterio.motivo)
+    criterio, _ = esito(scoperta, lambda ids: risposta_graphql(ids, {"PR_kwDOprova7": ("2026-12-10T22:57:38Z", None)}))
+    verifica("testi, modificato da un account cancellato (editor vuoto): no", criterio.riuscito is False and "da un altro account" in criterio.motivo)
+    criterio, _ = esito(scoperta, errore="gh api POST graphql non è riuscito: HTTP 403")
+    verifica("testi, la domanda GraphQL non riesce (403 in una chat): non provato, quindi no", criterio.riuscito is None and "403" in criterio.motivo)
+    criterio, _ = esito(scoperta, errore="HTTP 403", altri_interventi=["un commento del proprietario (2026-12-14)"])
+    verifica("testi, domanda non riuscita ma un altro intervento: no, e dice che i testi non sono controllati", criterio.riuscito is False and "non controllate" in criterio.motivo)
+
+    def non_provato(risposta, pr_usata=scoperta) -> bool:
+        criterio, _ = esito(pr_usata, risposta)
+        return criterio.riuscito is None
+
+    verifica("testi, risposta con errori GraphQL: non provato", non_provato({"errors": [{"message": "Resource not accessible by integration"}]}))
+    verifica("testi, risposta che non è un oggetto: non provato", non_provato(["a"]))
+    verifica("testi, un nodo che GitHub non trova (elemento vuoto): non provato", non_provato(lambda ids: {"data": {"nodes": [None] + risposta_graphql(ids[1:])["data"]["nodes"]}}))
+    verifica("testi, un elemento in meno: non provato", non_provato(lambda ids: risposta_graphql(ids[:-1])))
+    verifica("testi, un nodo che non è stato chiesto: non provato", non_provato(lambda ids: risposta_graphql(ids[:-1] + ["IC_altro"])))
+    verifica("testi, senza lastEditedAt: non provato", non_provato(lambda ids: {"data": {"nodes": [{"id": nodo} for nodo in ids]}}))
+    verifica("testi, data di modifica non valida: non provato", non_provato(lambda ids: risposta_graphql(ids, {ids[0]: ("ieri", "aiBR3")})))
+    senza_nodo = dict(scoperta)
+    senza_nodo.pop("node_id")
+    criterio, api = esito(senza_nodo, lambda ids: risposta_graphql(ids))
+    verifica("testi, PR senza node_id: non provato, e nessuna domanda a GitHub", criterio.riuscito is None and api.domande == [])
 
 
 EVENTI_MAIN = """\
@@ -254,9 +329,15 @@ class ApiFinta:
         self.commenti = commenti
         self.elenco_push = elenco_push
         self.scritture: list[tuple[str, str]] = []
+        self.modificati: dict[str, tuple[str, str | None]] = {}  # node_id → (lastEditedAt, editor) dei testi modificati
+        self.errore_graphql = ""
 
     def chiama(self, metodo: str, percorso: str, dati: dict | None = None) -> object:
         numero = self.richiesta["number"]
+        if metodo == "POST" and percorso == "graphql":
+            if self.errore_graphql:
+                raise sg.ErroreGuasti(self.errore_graphql)
+            return risposta_graphql(list(dati["variables"]["ids"]), self.modificati)
         if metodo == "GET" and percorso == f"{R}/git/ref/heads/main":
             return {"object": {"sha": self.sha_main}}
         if metodo == "GET" and percorso.startswith(f"{R}/pulls?state=open"):
@@ -322,6 +403,19 @@ def prove_con_git() -> None:
         vf.valuta(api, oggetto_git, REPO, None, True, sg.Esito(stampa=False))
         verifica("git, seconda esecuzione senza cambiamenti: nessuna scrittura", [metodo for metodo, _ in api.scritture] == ["POST"])
 
+        def stessa_raccolta() -> ApiFinta:
+            return ApiFinta(sha_main, pr("raccolta/2026-12-13", sha=sha_pr, aperta="2026-12-13T05:20:00Z"), [commento(RAPPORTO_PULITO, quando="2026-12-15T05:10:00Z", numero=1)], [push("2026-12-13T05:19:00Z", BOT, sha_pr, "branch_creation")])
+
+        api_modificata = stessa_raccolta()
+        api_modificata.modificati["IC_kwDOprova1"] = ("2026-12-15T09:30:00Z", AGENTE["login"])
+        risultati = vf.valuta(api_modificata, oggetto_git, REPO, None, True, sg.Esito(stampa=False))
+        verifica("git, la stessa raccolta con il rapporto modificato da una chat: no, e il commento lo dice", risultati == {7: False} and "il rapporto del 2026-12-15 modificato il 2026-12-15 dall'account di Claude" in api_modificata.commenti[-1]["body"])
+        api_senza_graphql = stessa_raccolta()
+        api_senza_graphql.errore_graphql = "gh api POST graphql non è riuscito: HTTP 403"
+        esito = sg.Esito(stampa=False)
+        risultati = vf.valuta(api_senza_graphql, oggetto_git, REPO, None, False, esito)
+        verifica("git, la stessa raccolta senza risposta GraphQL: no per gli interventi non provati, e lo script finisce", risultati == {7: False} and any("(Nessun intervento del proprietario o di una chat)" in riga for riga in esito.righe) and any(riga.startswith("Valutazione finita") for riga in esito.righe))
+
         git(cartella, "checkout", "--quiet", "raccolta/2026-12-13")
         scrivi(cartella, "dati/eventi.yaml", EVENTI_MAIN + '- id: 2027-04-10-pescara-trofeo\n  nome: "Trofeo ROMPI"\n  stato: confermato\n  note_interne: ""\n')
         git(cartella, "commit", "--quiet", "-am", "rompe")
@@ -363,6 +457,7 @@ def main() -> int:
     prove_ramo_e_autore()
     prove_dubbi_e_tempi()
     prove_interventi()
+    prove_testi_modificati()
     prove_dati()
     prove_commento()
     prove_con_git()

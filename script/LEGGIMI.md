@@ -93,7 +93,7 @@ python3 script/verifica.py
 # Valutazione della fusione: che cosa scriverebbe fusione.yml sulle PR automatiche aperte, o su una sola (senza --scrivi legge da GitHub, prova e non scrive nulla; serve un clone con la storia di main)
 python3 script/valuta_fusione.py valuta [--pr N]
 
-# Dopo ogni modifica a valuta_fusione.py: prove su casi costruiti (rami e autori, dubbi, push, interventi, voci toccate, controlli, commento)
+# Dopo ogni modifica a valuta_fusione.py: prove su casi costruiti (rami e autori, dubbi, push, interventi, testi modificati, voci toccate, controlli, commento)
 python3 script/prove_valuta_fusione.py
 ```
 
@@ -179,11 +179,11 @@ Ogni giorno alle 19:07 ora italiana `fusione.yml` lancia `valuta_fusione.py valu
   - nelle voci aggiunte o cambiate di ogni file di dati non c'è nessun segno di qualcosa da decidere: le frasi «da decidere», «possibile doppione» e «da controllare», o lo stato `da_decidere` di un candidato delle segnalazioni o di un comunicato. Le voci che la PR non tocca non contano: una voce rimasta da decidere dopo un merge del proprietario non ferma le PR successive;
   - ogni testo dell'agente sulla PR ha la sezione dei dubbi una volta sola, con dentro soltanto `Nessuno.`: `## Dubbi per il proprietario` per l'arricchimento (il commento sulla PR di raccolta, o il testo della sua PR), `## Da decidere` per rilettura e scoperta (il testo della PR e i commenti dei giri dopo). Una PR di raccolta senza il commento dell'arricchimento non si fonde; le PR della società non hanno agenti;
   - l'ultimo testo dell'agente è dopo l'ultimo push sul ramo, e l'ultimo push porta all'ultimo commit della PR. L'ora dei push la dà GitHub (`…/activity?ref=…`), non l'orologio dell'agente;
-  - nessun intervento: un commento, una revisione o un push del proprietario, o un commento dell'account di Claude che non è un rapporto dell'agente, bastano a dire no. Per fermare una PR basta commentarla. I commenti di chi non ha accesso al repository non contano;
+  - nessun intervento: un commento, una revisione o un push del proprietario, o un commento dell'account di Claude che non è un rapporto dell'agente, bastano a dire no. Per fermare una PR basta commentarla. I commenti di chi non ha accesso al repository non contano. Basta a dire no anche il testo della PR o un rapporto dell'agente modificato dopo essere stato scritto, da chiunque: agenti e workflow i loro testi li scrivono una volta e non li modificano mai, quindi una modifica è del proprietario o di una chat. REST non dice se un testo è stato modificato: lo script lo chiede con una domanda GraphQL (`lastEditedAt` dell'interfaccia `Comment`, per `node_id`); se la domanda non riesce o la risposta non torna, il criterio non è provato e la risposta è no;
   - passano i controlli di `script/verifica.py`, rifatti con gli script di `main` in una copia di `main` con sopra i soli file cambiati dalla PR, presi dall'unione: si prova ciò che finirebbe su `main`, senza eseguire codice della PR e senza aspettare l'approvazione che `verifica.yml` chiede sulle PR del bot ("Il workflow raccolta.yml", qui sopra). Si rifanno solo per le PR che passano i primi tre criteri;
 - **il commento**: uno per PR, scritto dal bot di Actions, con il segno `<!-- valuta_fusione -->`; si riscrive solo quando cambia il testo (esito, motivi o commit guardati), e la modifica di un commento non manda notifiche. Lo script non legge i commenti di altri bot e non tocca le PR chiuse;
 - **guasti**: se la valutazione non finisce, `fusione.yml` lo dice nella issue `Guasto: fusione` ("Avvisi dei guasti");
-- **prova a mano**: dalla radice di un clone con la storia di `main`, `python3 script/valuta_fusione.py valuta [--pr N]` legge da GitHub, prova e stampa i commenti senza scriverli; da Actions, "Fusione automatica delle PR automatiche" → Run workflow, anche con il numero di una PR.
+- **prova a mano**: dalla radice di un clone con la storia di `main`, `python3 script/valuta_fusione.py valuta [--pr N]` legge da GitHub, prova e stampa i commenti senza scriverli; da Actions, "Fusione automatica delle PR automatiche" → Run workflow, anche con il numero di una PR. In una sessione Claude GraphQL risponde 403 (`appunti/diario.md`): lì il criterio degli interventi resta non provato e la risposta è sempre no, e la prova vera si fa da Actions.
 
 `python3 script/prove_valuta_fusione.py` prova queste regole su casi costruiti e su un repository git temporaneo.
 
