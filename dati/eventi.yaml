@@ -2617,6 +2617,37 @@
   note: "Manifestazione di categoria A su pista. Campo di gara: Pista piana interna riverniciata con materiale resinoso 20x40 mt. Pista esterna riverniciata con materiale resinoso con curve sopraelevate a pendenza crescente lunga 165 mt. Pista omologata secondo le direttive Skate Ita… Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento di gara (bozza) non prevede Master/Amatori."
   note_interne: ""
 
+- id: 2027-08-22-lubiana-rolerski-polmaraton-in-maraton
+  nome: "Rolerski polmaraton in maraton Ljubljana"
+  nome_fonte: ""
+  data_inizio: 2027-08-22
+  data_fine: 2027-08-22
+  luogo: "Lubiana, circuito accanto al parco sportivo di Stožice"
+  paese: SI
+  tipo: gara
+  categorie: ["master", "amatori"]
+  distanze: ["maratona (17 giri, 41,65 km)", "mezza maratona (9 giri, 22,05 km)", "1 giro con la famiglia (2,45 km)"]
+  organizzatore: "Rolerski klub Ljubljana"
+  url_ufficiale: "https://halfmarathon.rklj.si/"
+  url_iscrizione: "https://halfmarathon.rklj.si/registration/"
+  scadenza_iscrizione: ""
+  stato: confermato
+  fonti:
+    - url: https://halfmarathon.rklj.si/
+      letto_il: 2026-12-12
+    - url: https://halfmarathon.rklj.si/registration/information/
+      letto_il: 2026-12-12
+    - url: https://halfmarathon.rklj.si/registration/termsandconditions/
+      letto_il: 2026-12-12
+    - url: https://halfmarathon.rklj.si/registration/
+      letto_il: 2026-12-12
+    - url: https://www.rklj.si/novice/2026/11/rolerski-polmaraton-in-maraton-22-avgusta-2027/
+      letto_il: 2026-12-12
+  verificato_il: 2026-12-12
+  prova: "Sito dell'organizzatore, in sloveno. Condizioni di partecipazione agli eventi del Rolerski klub Ljubljana (https://halfmarathon.rklj.si/registration/termsandconditions/, sezione 'Pogoji sodelovanja - Varnost'): 'Tekmovalec, ki je dovolj star za sodelovanje na dogodku in nima prepovedi sodelovanj, lahko starta.' Nessuna licenza richiesta: può partire chiunque abbia l'età, quindi anche chi viene dall'Italia (CLAUDE.md, 'Scopo'). Pagina delle informazioni dell'edizione 2027 (https://halfmarathon.rklj.si/registration/information/, sezione 'Starostne skupine in kategorije'): 'Vse kategorije tekmujejo za skupno/generalno razvrstitev: Kadeti (16 in mlajši) Mladinci (17 in 18 let) Člani (18 let+) Veterani U40 (30 do 39 let) Veterani U50 (40 do 49 let) Veterani U60 (50 do 59 let) Veterani 60+ (60+)'; la stessa pagina dice 'Glede na veliko število rekreativnih tekmovalcev, si bo vsak lahko našel svojo skupino za rolanje.' Classi Veterani dai 30 anni (Master) e gara aperta a tutti per età (amatori). La data, domenica 22 agosto 2027, è nel programma della stessa pagina e nell'annuncio del club del 2026-11-10."
+  note: "Maratona e mezza maratona sui pattini in linea dentro la manifestazione 'Vsi na rolerje', su un circuito chiuso al traffico di 2,45 km accanto al parco sportivo di Stožice, con una lunga salita e una lunga discesa senza curve strette. Domenica 22/08/2027 partenza della maratona alle 9:00 (uomini) e alle 9:01 (donne), della mezza alle 11:05 e alle 11:06; alle 12:30 un giro del circuito con la famiglia (un adulto con almeno un bambino). Vince chi taglia per primo il traguardo dopo l'ultimo giro (tempo lordo); le classi d'età (starostne skupine) Kadeti, Mladinci, Člani e Veterani U40, U50, U60 e 60+ corrono tutte nella classifica generale, e alle 13:00 si premiano i primi della classifica assoluta, uomini e donne. Casco obbligatorio; pattini secondo le regole World Skate, con ruote al massimo da 125 mm (e allora 3 ruote per piede). Pettorali solo sabato 21/08 dalle 13:00 alle 18:00 al punto informazioni dello stadio di Stožice (ingresso 1): la domenica non si ritirano. Iscrizioni solo con il modulo sul sito; la quota si paga con bonifico SEPA e, una volta confermata l'iscrizione, non si rimborsa."
+  note_interne: "Aggiunta a mano il 2026-12-12 su richiesta del proprietario, in una chat: pista nota dalla scoperta del 2026-12-10 (Lubiana, rklj.si), con il sito dell'organizzatore già nella sua edizione 2027. Pagine lette il 2026-12-12 dalla shell con l'identificativo onesto: home del sito dell'evento (conto alla rovescia al 22/08/2027), informazioni (programma, circuito e classi d'età 2027), condizioni di partecipazione (datate 2020-05-30, valgono per tutti gli eventi del club), pagina di iscrizione (il modulo si carica a parte: quote e scadenza non si leggono), annuncio sul sito del club; controllo di integrità sulla pagina delle notizie del club: a posto. Le condizioni dicono che organizzano insieme il club e l'agenzia di stampa MOREL, e la pagina della manifestazione su visitljubljana.com (vista in una ricerca web) aggiunge tra i coorganizzatori il Comune di Lubiana; organizzatore sul posto il club. Da ricontrollare: l'annuncio del club del 2026-11-10 invita alle iscrizioni anticipate a prezzo ridotto 'do konca decembra 2025' (l'anno è scritto così, in un annuncio dell'edizione 2027): quote e scadenza da leggere quando il modulo le mostra; il conto alla rovescia della home dice 'ob 10:05', il programma 11:05 per la partenza della mezza. L'edizione 2026 era il 23/08/2026 (7ª maratona)."
+
 - id: 2027-08-22-pattinata-giro-lago-santa-croce-bl
   nome: "Giro del lago di Santa Croce, evento bici e pattini"
   nome_fonte: "Giro del lago di Santa Croce BL, evento Bici e pattini"
