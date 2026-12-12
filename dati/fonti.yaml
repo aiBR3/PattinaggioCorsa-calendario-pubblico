@@ -47,7 +47,7 @@
   copre: [gare, pattinate]
   affidabilita: ufficiale
   stato: da_verificare
-  note: "Censite il 2026-11-17: Francia (ffrs-calendario), Spagna (rfep-velocidad), Portogallo (fpp-velocidade), Austria (rollsport-austria) e Germania (driv-speedskating) hanno ora una voce propria; la Svizzera (swiss-speedskating) dal 2026-12-12. Resta da trovare la federazione slovena (una ricerca web senza esito il 2026-11-17). A livello europeo: worldskate-europe-calendario."
+  note: "Censite il 2026-11-17: Francia (ffrs-calendario), Spagna (rfep-velocidad), Portogallo (fpp-velocidade), Austria (rollsport-austria) e Germania (driv-speedskating) hanno ora una voce propria; la Svizzera (swiss-speedskating) e la Slovenia (zkss-kotalkanje, scartata perché senza calendario della velocità) dal 2026-12-12: il censimento è finito. A livello europeo: worldskate-europe-calendario."
   ultimo_controllo: 2026-12-12
 
 - id: ffrs-calendario
@@ -433,3 +433,15 @@
   stato: attiva
   note: "La pagina linka il PDF del calendario dell'anno ('DOWNLOAD PDF VERSION'): una tabella di una pagina con tutte le discipline, che cambia anche dopo l'uscita (2026: wp-content/uploads/2026_Europe.pdf, aggiornato al 17/03/2026; 2027: wp-content/uploads/2027_Europe.pdf, aggiornato al 04/12/2026). Si legge con `pdftotext -layout`; servono solo le righe con 'Speed' nella colonna Disciplines, e una riga con il giorno o il mese 'TBA' non ha ancora una data. Che cosa conta: la 'European Masters Marathon', il campionato europeo Master di maratona (regolamento WSE della velocità, wp-content/uploads/WSE_Speed_Rulebook_2026.pdf, art. 37), che cambia sede ogni anno (2026: Thun, CH, 05/09); le tappe delle European Track Series, che hanno come categorie ufficiali Cadet, Youth, Junior e Senior: il loro regolamento (wp-content/uploads/WSE_Speed_Track_Series_2026.pdf, sezione 12) lascia a ogni organizzatore la scelta di aggiungere altre categorie, come i Master, e gli chiede un sito con i dettagli della tappa (sezione 4), quindi ogni tappa nel perimetro è una pista da verificare sul sito dell'organizzatore. Gli European Championships Youth, Junior and Senior non hanno categorie Master e non sono piste. Righe Speed del 2027 lette il 2026-12-09: European Track Series #1 Gijón (ES) 19-21/03, #2 Lagos (PT) 01-04/04, #3 Senigallia (IT) 06-09/05, #4 Wörgl (AT) 11-13/06, #5 Zandvoorde (BE, fuori perimetro) 12-15/08; European Championships Youth, Junior and Senior a Saint-Pierre-lès-Elbeuf (FR) 19-25/07; European Masters Marathon TBA. Dal 2026-12-09 la legge la scoperta (agenti/scoperta.md, passo 2)."
   ultimo_controllo: 2026-12-09
+
+- id: zkss-kotalkanje
+  nome: "ZKŠS (Slovenia) — federazione degli sport a rotelle"
+  url: http://www.kotalkanje.com/aktualno/hitrostno-rolanje
+  paese: SI
+  metodo: agente
+  frequenza: a_richiesta
+  copre: [gare]
+  affidabilita: ufficiale
+  stato: scartata
+  note: "Letta il 2026-12-12. La Zveza kotalkarskih športov Slovenije (ZKŠS) è la federazione slovena iscritta a World Skate (elenco 'National Federations' di worldskate.org) e kotalkanje.com è il suo sito ufficiale; il nome non contiene 'rolanje' (pattinaggio in linea) ma 'kotalkanje' (pattinaggio a rotelle), per questo la ricerca del 2026-11-17 non l'aveva trovata. La sezione della velocità, 'Hitrostno rolanje' (url), è ferma: l'ultima notizia è l'Europeo 2021 di Canelas, l'ultimo bando di campionato nazionale ('Državno prvenstvo') è del 2018, e l'archivio dei risultati ('arhiv - rezultati') arriva al 2014. Nessuno dei 14 club elencati in 'klubi' fa velocità. Scartata come fonte perché un calendario della velocità non c'è (dati/LEGGIMI.md); da riaprire se la sezione riprende. L'unica gara slovena trovata è la maratona di Lubiana del Rolerski klub Ljubljana (rklj.si), che non è tra i club della federazione."
+  ultimo_controllo: 2026-12-12
