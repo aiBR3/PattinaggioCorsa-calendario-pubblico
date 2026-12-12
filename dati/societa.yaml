@@ -1760,14 +1760,14 @@
   regione: "Lazio"
   sito: "https://www.rietiinline.it/"
   social: ""
-  stato_sito: "sito_verificato"
-  fonte_sito: "ricerca web del 2026-11-06 (Non verificabile dalla shell: dominio dal risultato di ricerca 'Rieti in Line' (www.rietiinline.it); curl riceve una pagina di 399 byte con 'Country not allowed); aperto il 2026-11-06: (senza titolo)"
+  stato_sito: "sito_non_raggiungibile"
+  fonte_sito: "ricerca web del 2026-11-06 (Non verificabile dalla shell: dominio dal risultato di ricerca 'Rieti in Line' (www.rietiinline.it); curl riceve una pagina di 399 byte con 'Country not allowed); aperto il 2026-11-06: (senza titolo); riaperto il 2026-12-12: il nome non si risolve, con www e senza"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato regionale pista Lazio 2025/26", "Campionato regionale strada Lazio 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
   ultimo_controllo: 2026-12-08
-  note: ""
+  note: "Il 2026-12-12 il dominio rietiinline.it non si risolve (nessun indirizzo, con www e senza): forse è scaduto, ma il registro dei domini .it (RDAP di nic.it) non era leggibile dalla sessione. Già il 2026-11-06 il sito rispondeva a chi si collegava dall'estero solo con una pagina 'Country not allowed'."
 
 - codice_fisr: "3707"
   nome_fisr: "MLSKATE"
