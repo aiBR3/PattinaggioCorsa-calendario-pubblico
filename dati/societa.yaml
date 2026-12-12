@@ -2688,6 +2688,23 @@
   note: ""
 
 - codice_fisr: ""
+  nome_fisr: "ASD ROLLER EVOLUTION"
+  sigle_fisr: []
+  nome: "ASD Roller Evolution"
+  citta: "Manzano (UD)"
+  regione: "Friuli-Venezia Giulia"
+  sito: "http://rollerevolution.it/"
+  social: ""
+  stato_sito: "sito_verificato"
+  fonte_sito: "indicato dal proprietario il 2026-12-12; aperto con http:// il 2026-12-12 ('ASD Roller Evolution', corsi di pattinaggio in linea per adulti, sede legale a Manzano (UD)); con https:// il certificato era scaduto"
+  siti_candidati: []
+  ultima_stagione: ""
+  classifiche: []
+  gare_organizzate: []
+  ultimo_controllo: 2026-12-12
+  note: "Non compare nelle classifiche di società 2025/26 né nella raccolta da fisr.info, e il sito non nomina un'affiliazione federale: nome_fisr è solo la chiave della voce. Porta i pattinatori, in categoria Fitness, alla Mezza Maratona Città di Palmanova (fonte rollerevolution in dati/fonti.yaml)."
+
+- codice_fisr: ""
   nome_fisr: "ASD SEBS FIERA DELLO SPORT - NAPOLI"
   sigle_fisr: ["ASD SEBS FIERA DELLO SPORT - NAPOLI"]
   nome: "ASD SEBS Fiera dello Sport"

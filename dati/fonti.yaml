@@ -254,6 +254,18 @@
   note: "Indicata dal proprietario il 2026-12-12. Sito dell'evento del Rolerski klub Ljubljana: maratona e mezza maratona sui pattini, una volta all'anno a fine agosto, dentro la manifestazione 'Vsi na rolerje'. Dalla shell si legge (200) con l'identificativo onesto; la lingua predefinita è lo sloveno. Pagine utili: la home (conto alla rovescia alla data dell'edizione e notizie), /registration/information/ (programma, circuito, classi d'età), /registration/termsandconditions/ (condizioni di partecipazione per tutti gli eventi del club), /registration/ (il modulo si carica a parte: quote e scadenza non si leggono dalla shell). Sul sito del club (https://www.rklj.si/) le notizie annunciano l'edizione successiva (il 2026-11-10 quella del 22/08/2027); la sua pagina 'calendar' elenca le gare a cui va la squadra, non è una fonte. Letta il 2026-12-12: edizione 2027 il 22/08, già nel calendario."
   ultimo_controllo: 2026-12-12
 
+- id: rollerevolution
+  nome: "ASD Roller Evolution — eventi del club (pattinata della Mezza Maratona Città di Palmanova)"
+  url: http://rollerevolution.it/category/eventi/
+  paese: IT
+  metodo: agente
+  frequenza: mensile
+  copre: [gare, pattinate]
+  affidabilita: organizzatore
+  stato: attiva
+  note: "Indicata dal proprietario il 2026-12-12. Blog WordPress del club (corsi e allenamenti tra Udine e Manzano), che non è nel registro delle società. La categoria 'Eventi' (url, articoli dal più recente, le pagine successive in /page/2/) annuncia ogni anno la partecipazione sui pattini, in categoria Fitness, alla Mezza Maratona Città di Palmanova (fine novembre, organizzata da Eventi Sportivi Palmanova) e altri eventi del club, tra cui la 'Pattinata dei Babbi Natale'. Il 2026-12-12 il certificato HTTPS del sito era scaduto: con https:// non lo leggono né la shell né WebFetch; con http:// la shell lo legge (200, senza reindirizzare) con l'identificativo onesto, e i link interni delle pagine, scritti in https://, si aprono con http://. Ultima edizione letta: 29/11/2026, http://rollerevolution.it/mezza-maratona-citta-di-palmanova-29-novembre-2026/ (categoria Fitness, partenza alle 9:50 da Piazza Grande, età minima 15 anni; quote e modulo di iscrizione sulla pagina). Data della mezza e numero dei pattinatori anche sul sito dell'evento, https://www.mezzamaratonapalmanova.it/, che si legge in https:// ma dei pattini non dà altro."
+  ultimo_controllo: 2026-12-12
+
 - id: rollergames-calendario-corsa
   nome: "attivita.rollergames.it — calendario corsa"
   url: https://attivita.rollergames.it/corsa/calendario.php
