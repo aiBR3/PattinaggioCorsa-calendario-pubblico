@@ -47,8 +47,8 @@
   copre: [gare, pattinate]
   affidabilita: ufficiale
   stato: da_verificare
-  note: "Censite il 2026-11-17: Francia (ffrs-calendario), Spagna (rfep-velocidad), Portogallo (fpp-velocidade), Austria (rollsport-austria) e Germania (driv-speedskating) hanno ora una voce propria. Restano da trovare la federazione svizzera (swiss-skate.ch porta a un sito estraneo: indirizzo non valido) e quella slovena (una ricerca web senza esito). A livello europeo: worldskate-europe-calendario."
-  ultimo_controllo: 2026-11-17
+  note: "Censite il 2026-11-17: Francia (ffrs-calendario), Spagna (rfep-velocidad), Portogallo (fpp-velocidade), Austria (rollsport-austria) e Germania (driv-speedskating) hanno ora una voce propria; la Svizzera (swiss-speedskating) dal 2026-12-12. Resta da trovare la federazione slovena (una ricerca web senza esito il 2026-11-17). A livello europeo: worldskate-europe-calendario."
+  ultimo_controllo: 2026-12-12
 
 - id: ffrs-calendario
   nome: "FFRS (Francia) — calendario delle competizioni"
@@ -361,6 +361,18 @@
   stato: scartata
   note: "Letta il 2026-11-17: nel 2026 il circuito aveva cinque tappe 'für Fun-, Fitness- und Speedskater:innen' (Liechtenstein 09/05, Schaffhausen 25/05, Wolfwil 21/06, Einsiedeln 27/06, Thun 05/09 con il campionato europeo Master di maratona). La notizia 'Wir sagen Danke und Tschüss' sul sito annuncia la chiusura: '2027 wird es keine Tour mehr geben'. La stessa notizia dice che una tappa continua da sola: 'Mittelland Rollt findet am 20. Juni 2027 statt' (Wolfwil); il sito del suo organizzatore non è stato cercato. Scartata come fonte; le singole gare svizzere vanno cercate una per una (World Inline Cup, German Inline Cup)."
   ultimo_controllo: 2026-11-17
+
+- id: swiss-speedskating
+  nome: "Swiss Speedskating (Svizzera) — calendario dell'anno"
+  url: https://www.swiss-speed-skating.ch/
+  paese: CH
+  metodo: agente
+  frequenza: mensile
+  copre: [gare]
+  affidabilita: ufficiale
+  stato: attiva
+  note: "Letta il 2026-12-12. Swiss Speedskating è la federazione svizzera della velocità, socia di Swiss Skate, che riunisce gli sport a rotelle svizzeri (https://www.swissskate.ch/; swiss-skate.ch, con il trattino, è un sito estraneo). Sulla home (url) il link 'Kalender AAAA downloaden' porta al calendario dell'anno, un PDF pensato per la nazionale ('Termine 2026': https://www.swiss-speed-skating.ch/wp-content/uploads/2026/03/Termine-2026-Kader.pdf, caricato il 2026-03-02); il 2026-12-12 quello del 2027 non c'era ancora. Il PDF ha quattro colonne: 'Verbandsanlässe', 'Wettkämpfe International Kader', 'Andere Wettkämpfe' e 'Training Kader'. Sono piste le gare del perimetro che le altre fonti non danno già (world-inline-cup, german-inline-cup, worldskate-europe-calendario, speedskating-events): soprattutto i campionati svizzeri ('SM', su pista e su strada o in maratona: nel 2026 quello su pista dentro l'arena geisingen international e quello di maratona a Wolfwil il 21/06) e le gare in Svizzera; si saltano il Nachwuchscup (fino a 14 anni) e gli allenamenti della nazionale. Il regolamento delle gare (Wettkampfordnung, https://www.swiss-speed-skating.ch/wp-content/uploads/2022/05/Wettkampfordnung.pdf, del 2022) prevede le classi da 'Masters AK 30' a 'Masters AK 70' (art. 3.2) e ai campionati ammette anche 'Sportler anderer Nationen …, die im Besitz einer gültigen nationalen Lizenz sind' (art. 5.1.1); chi può iscriversi lo dice comunque il bando dell'edizione (`CLAUDE.md`, 'Scopo'). La pagina 'Rennserie' del sito rimanda a World Inline Cup, German Inline Cup, Swiss Skate Tour (chiuso: swiss-skate-tour), Nachwuchscup, Monday Night Skate (ogni lunedì in città: fuori perimetro) e slowUp (giornate senza auto aperte a tutti, non pattinate). Il calendario degli eventi di Swiss Skate con il filtro Speedskating (https://www.swissskate.ch/events/speedskating-2/) il 2026-12-12 era vuoto. Il sito risponde all'identificativo onesto (appunti/diario.md, federazione spagnola)."
+  ultimo_controllo: 2026-12-12
 
 - id: uisp-pattinaggio-corsa
   nome: "UISP Pattinaggio — settore corsa"
