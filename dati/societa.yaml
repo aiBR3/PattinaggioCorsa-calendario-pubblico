@@ -637,15 +637,15 @@
   citta: "San Giovanni La Punta (CT)"
   regione: "Sicilia"
   sito: "http://www.asddiavolirossi.it/"
-  social: ""
-  stato_sito: "sito_non_raggiungibile"
-  fonte_sito: "ricerca web del 2026-11-06 (Risultato \"Pattinaggio Corsa Catania - ASD DIAVOLI ROSSI S.Giovanni La Punta\"; home aperta con curl (solo in http: in https la connessione fallisce), testo \"ASD); aperto il 2026-11-06: HTTP 999"
+  social: "https://www.facebook.com/asddiavolirossi/"
+  stato_sito: "sito_verificato"
+  fonte_sito: "ricerca web del 2026-11-06 (Risultato \"Pattinaggio Corsa Catania - ASD DIAVOLI ROSSI S.Giovanni La Punta\"; home aperta con curl (solo in http: in https la connessione fallisce), testo \"ASD); aperto il 2026-11-06: HTTP 999; riaperto il 2026-12-12 con la scala di CLAUDE.md (Lettura delle pagine web): 999 a 'Mozilla/5.0', 200 con l'altra identità ('Pattinaggio Corsa Catania - ASD DIAVOLI ROSSI S.Giovanni La Punta'); social dal link della home"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Sicilia 2025/26", "Campionato regionale strada Sicilia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: ["CAMPIONATO PROVINCIALE PISTA CATANIA (SAN GIOVANNI LA PUNTA - 15/03/26)"]
   ultimo_controllo: 2026-12-08
-  note: ""
+  note: "Il 2026-12-12 il sito non mostra notizie dopo il 2017: la pagina di un evento di solito non c'è, e per date e iscrizioni il sito non basta."
 
 - codice_fisr: "956"
   nome_fisr: "ROLLER AGRIGENTO"
@@ -752,13 +752,13 @@
 - codice_fisr: "1136"
   nome_fisr: "A.S.D. SKATING CLUB UBOLDO"
   sigle_fisr: ["A.S.D. SKATING CLUB UBOLDO", "SKATING C.UBOLDO"]
-  nome: ""
+  nome: "Skating Club Uboldo A.S.D."
   citta: "Uboldo (VA)"
   regione: "Lombardia"
   sito: "https://www.skating-club-uboldo.it/"
   social: ""
-  stato_sito: "sito_non_raggiungibile"
-  fonte_sito: "ricerca web del 2026-11-06 (Risultato 'skating club uboldo' (www.skating-club-uboldo.it, con pagine Corsi ed Eventi). Con user agent 'Mozilla/5.0' il server risponde HTTP 999; con un user ); aperto il 2026-11-06: HTTP 999"
+  stato_sito: "sito_verificato"
+  fonte_sito: "ricerca web del 2026-11-06 (Risultato 'skating club uboldo' (www.skating-club-uboldo.it, con pagine Corsi ed Eventi). Con user agent 'Mozilla/5.0' il server risponde HTTP 999; con un user ); aperto il 2026-11-06: HTTP 999; riaperto il 2026-12-12 con la scala di CLAUDE.md (Lettura delle pagine web): 999 a 'Mozilla/5.0', 200 con l'altra identità al secondo tentativo (testo 'SKATING CLUB UBOLDO A.S.D.', pattinodromo di Uboldo)"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26"]
