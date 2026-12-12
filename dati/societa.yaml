@@ -679,7 +679,7 @@
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
   ultimo_controllo: 2026-12-08
-  note: ""
+  note: "Il 2026-12-12 il dominio risponde (200) ma è parcheggiato: la home rimanda a /lander, una pagina di parcheggio di GoDaddy senza contenuti della società. Non è più il sito della società: lo stato resta finché il proprietario decide."
 
 - codice_fisr: "1002"
   nome_fisr: "VITTORIA TORINO"
@@ -689,8 +689,8 @@
   regione: "Piemonte"
   sito: "https://www.vittoria-pattinatori.org/"
   social: ""
-  stato_sito: "sito_non_raggiungibile"
-  fonte_sito: "ricerca web del 2026-11-06 (Risultato 'Vittoria Pattinatori Torino' su vittoria-pattinatori.org; la home aperta da shell ha titolo 'Vittoria Pattinatori Torino | Pattina con noi' e contien); aperto il 2026-11-06: HTTP 000"
+  stato_sito: "sito_verificato"
+  fonte_sito: "ricerca web del 2026-11-06 (Risultato 'Vittoria Pattinatori Torino' su vittoria-pattinatori.org; la home aperta da shell ha titolo 'Vittoria Pattinatori Torino | Pattina con noi' e contien); aperto il 2026-11-06: HTTP 000; riaperto il 2026-12-12 con la scala di CLAUDE.md (Lettura delle pagine web): a volte interrompe la connessione, al nuovo tentativo 200 ('Vittoria Pattinatori Torino | Pattina con noi')"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Piemonte 2025/26", "Campionato regionale strada Piemonte 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
@@ -1828,8 +1828,8 @@
   regione: "Lombardia"
   sito: "https://www.brianzainline.com/"
   social: "https://www.facebook.com/p/ASD-Brianza-Inline-100083361909711/"
-  stato_sito: "sito_non_raggiungibile"
-  fonte_sito: "ricerca web del 2026-11-06 (Risultati 'home » ASD BRIANZA Inline' e 'Chi siamo » ASD BRIANZA Inline' su brianzainline.com. Con user agent 'Mozilla/5.0' il server risponde HTTP 406; con un ); aperto il 2026-11-06: HTTP 406"
+  stato_sito: "sito_verificato"
+  fonte_sito: "ricerca web del 2026-11-06 (Risultati 'home » ASD BRIANZA Inline' e 'Chi siamo » ASD BRIANZA Inline' su brianzainline.com. Con user agent 'Mozilla/5.0' il server risponde HTTP 406; con un ); aperto il 2026-11-06: HTTP 406; riaperto il 2026-12-12 con la scala di CLAUDE.md (Lettura delle pagine web): 406 a 'Mozilla/5.0', 200 con l'altra identità ('ASD BRIANZA Inline', notizie delle pattinatrici della società)"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Pista 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
@@ -2129,13 +2129,13 @@
 - codice_fisr: "4092"
   nome_fisr: "CUS MOLISE"
   sigle_fisr: ["CUS MOLISE"]
-  nome: ""
-  citta: ""
+  nome: "CUS Molise – Centro Universitario Sportivo"
+  citta: "Campobasso"
   regione: "Molise"
   sito: "https://cusmolise.unimol.it/"
   social: ""
-  stato_sito: "sito_non_raggiungibile"
-  fonte_sito: "ricerca web del 2026-11-06 (Non verificabile dalla shell: dominio dai risultati di ricerca \"Cus Molise pattinaggio, grandi riscontri ai campionati regionali\", \"Pattinaggio, Cus Molise prot); aperto il 2026-11-06: HTTP 000"
+  stato_sito: "sito_verificato"
+  fonte_sito: "ricerca web del 2026-11-06 (Non verificabile dalla shell: dominio dai risultati di ricerca \"Cus Molise pattinaggio, grandi riscontri ai campionati regionali\", \"Pattinaggio, Cus Molise prot); aperto il 2026-11-06: HTTP 000; riaperto il 2026-12-12 con la scala di CLAUDE.md (Lettura delle pagine web): a volte interrompe la connessione, al nuovo tentativo 200 ('CUS Molise – Centro Universitario Sportivo – Sport, benessere e formazione a Campobasso', Pattinaggio tra gli sport del menu)"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato regionale strada Molise 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
