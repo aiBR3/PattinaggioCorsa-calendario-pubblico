@@ -670,16 +670,16 @@
   nome: "Skating Club Giussano A.S.D."
   citta: "Giussano (MB)"
   regione: "Lombardia"
-  sito: "https://www.skatingclubgiussano.com/"
+  sito: ""
   social: ""
-  stato_sito: "sito_non_raggiungibile"
+  stato_sito: "senza_sito"
   fonte_sito: "ricerca web del 2026-11-06 (Non verificabile dalla shell: dominio dal risultato di ricerca 'Skating Club Giussano' (www.skatingclubgiussano.com, con pagina 'SKATING CLUB GIUSSANO > Corsi d); aperto il 2026-11-06: HTTP 000"
   siti_candidati: []
   ultima_stagione: "2025/26"
   classifiche: ["Campionato Italiano Indoor 2025/26", "Campionato Italiano Strada 2025/26", "Campionato regionale pista Lombardia 2025/26", "Campionato regionale strada Lombardia 2025/26", "Trofeo Bonacossa 2025/26", "Trofeo Tiezzi 2025/26"]
   gare_organizzate: []
   ultimo_controllo: 2026-12-08
-  note: "Il 2026-12-12 il dominio risponde (200) ma è parcheggiato: la home rimanda a /lander, una pagina di parcheggio di GoDaddy senza contenuti della società. Non è più il sito della società: lo stato resta finché il proprietario decide."
+  note: "Sito tolto il 2026-12-12 per decisione del proprietario: era https://www.skatingclubgiussano.com/, che quel giorno rispondeva 200 ma era parcheggiato (la home rimanda a /lander, una pagina di parcheggio di GoDaddy senza contenuti della società). Il dominio, registrato dal 2007, risultava scaduto presso il registrar il 2026-11-13 e non rinnovato (RDAP), quindi in vendita tra i domini scaduti: se ricompare in una ricerca non è il sito della società, finché il testo non conferma nome e pattinaggio."
 
 - codice_fisr: "1002"
   nome_fisr: "VITTORIA TORINO"
