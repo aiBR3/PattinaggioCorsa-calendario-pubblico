@@ -242,6 +242,18 @@
   note: "Letta il 2026-12-09. Dalla shell il sito risponde solo a un identificativo che dice chi legge, non a 'Mozilla/5.0' (appunti/diario.md). Due pagine. L'elenco delle circolari della velocità (url, una scheda per anno): ogni gennaio esce il 'Calendario nacional e internacional' della stagione, approvato dalla commissione delegata, un PDF con giorno, mese, gara, luogo, organizzatore e categorie (2026: comunicato 02/2026, https://fep.es/administracio/upload/gestio_arxius/2026-02-CALENDARIO-NACIONAL-E-INTERNACIONAL-26.pdf, approvato il 15/01/2026); nella stessa pagina escono i bandi dei campionati e delle gare federali. Il calendario del sito (https://fep.es/calendario/patinaje-velocidad): una tabella per mese della sola stagione in corso, con data, gara e luogo, che si aggiorna durante l'anno e a volte non coincide con la circolare (nel 2026 il campionato di Spagna su strada di Málaga: 'JUNIOR - SENIOR' nella circolare, 'JUNIOR, SÉNIOR Y MASTER' sul sito). Sono piste le gare del perimetro con 'MASTER' o 'TODAS' tra le categorie della circolare o nel titolo del sito; chi può iscriversi e con quali categorie lo dice il bando dell'edizione (`CLAUDE.md`, 'Scopo'). Nel 2026: una sola gara 'ABSOLUTA-MASTER', la Maratón Internacional P2P di Pamplona (06-07/06, tappa del World Skate Marathon Tour), e una decina di trofei con 'TODAS'. Il sito del comitato (https://www.velocidad.fep.es/) è fermo ai risultati del 2021. Il 2026-12-09 la circolare del 2027 non era ancora uscita e il calendario del sito mostrava ancora il 2026. Dal 2026-12-09 la legge la scoperta (agenti/scoperta.md, passo 2)."
   ultimo_controllo: 2026-12-09
 
+- id: rklj-ljubljana
+  nome: "Rolerski klub Ljubljana — maratona e mezza maratona di Lubiana"
+  url: https://halfmarathon.rklj.si/
+  paese: SI
+  metodo: agente
+  frequenza: stagionale
+  copre: [gare]
+  affidabilita: organizzatore
+  stato: attiva
+  note: "Indicata dal proprietario il 2026-12-12. Sito dell'evento del Rolerski klub Ljubljana: maratona e mezza maratona sui pattini, una volta all'anno a fine agosto, dentro la manifestazione 'Vsi na rolerje'. Dalla shell si legge (200) con l'identificativo onesto; la lingua predefinita è lo sloveno. Pagine utili: la home (conto alla rovescia alla data dell'edizione e notizie), /registration/information/ (programma, circuito, classi d'età), /registration/termsandconditions/ (condizioni di partecipazione per tutti gli eventi del club), /registration/ (il modulo si carica a parte: quote e scadenza non si leggono dalla shell). Sul sito del club (https://www.rklj.si/) le notizie annunciano l'edizione successiva (il 2026-11-10 quella del 22/08/2027); la sua pagina 'calendar' elenca le gare a cui va la squadra, non è una fonte. Letta il 2026-12-12: edizione 2027 il 22/08, già nel calendario."
+  ultimo_controllo: 2026-12-12
+
 - id: rollergames-calendario-corsa
   nome: "attivita.rollergames.it — calendario corsa"
   url: https://attivita.rollergames.it/corsa/calendario.php
