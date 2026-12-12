@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lettura_web.py — apre una richiesta HTTP con i due ripieghi che valgono per tutti gli script che leggono pagine pubbliche: dopo un errore di certificato in https, lo stesso indirizzo in http; dopo un rifiuto 403 o 406, la stessa richiesta con l'altra identità onesta. Le regole e il perché stanno in script/LEGGIMI.md, "Lettura delle pagine web".
+"""lettura_web.py — apre una richiesta HTTP con i due ripieghi che valgono per tutti gli script che leggono pagine pubbliche: dopo un errore di certificato in https, lo stesso indirizzo in http; dopo un rifiuto 403, 406 o 999 (il codice con cui alcuni hosting, come Aruba, respingono i programmi), la stessa richiesta con l'altra identità onesta. Le regole e il perché stanno in script/LEGGIMI.md, "Lettura delle pagine web".
 
 Uso, al posto di urllib.request.urlopen(richiesta, timeout=60):
 
@@ -20,7 +20,7 @@ from typing import Callable
 INDIRIZZO_PROGETTO = "https://github.com/aiBR3/PattinaggioCorsa-calendario-pubblico"
 IDENTITA_PROGETTO = f"PattinaggioCorsa-calendario-pubblico/1.0 (+{INDIRIZZO_PROGETTO})"
 IDENTITA_ALTERNATIVA = f"Mozilla/5.0 (compatible; PattinaggioCorsa-calendario-pubblico/1.0; +{INDIRIZZO_PROGETTO})"
-CODICI_ALTRA_IDENTITA = frozenset({403, 406})
+CODICI_ALTRA_IDENTITA = frozenset({403, 406, 999})
 INTESTAZIONI_CON_CREDENZIALI = frozenset({"authorization", "cookie", "proxy-authorization"})
 
 
