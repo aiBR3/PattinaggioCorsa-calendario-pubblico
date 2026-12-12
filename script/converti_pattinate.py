@@ -51,9 +51,12 @@ except ImportError:  # pragma: no cover
 CARTELLA_SCRIPT = Path(__file__).resolve().parent
 if not (CARTELLA_SCRIPT / "converti_fisr.py").is_file():
     sys.exit(f"Non trovo converti_fisr.py in {CARTELLA_SCRIPT}: questo script ne riusa la lettura e la scrittura di eventi.yaml")
+if not (CARTELLA_SCRIPT / "lettura_web.py").is_file():
+    sys.exit(f"Non trovo lettura_web.py in {CARTELLA_SCRIPT}: questo script ne usa l'apertura delle pagine con i ripieghi (script/LEGGIMI.md, \"Lettura delle pagine web\")")
 sys.path.insert(0, str(CARTELLA_SCRIPT))
 
 import converti_fisr  # noqa: E402 — va importato dopo aver aggiunto la cartella degli script al percorso
+import lettura_web  # noqa: E402
 
 FUNZIONI_RIUSATE = ("carica_eventi", "emetti_evento", "slug", "senza_accenti", "aggiungi_a_note_interne", "coda_arricchimento")
 _mancanti = [nome for nome in FUNZIONI_RIUSATE if not callable(getattr(converti_fisr, nome, None))]
@@ -102,7 +105,7 @@ def scarica_calendario(indirizzo: str = URL_CALENDARIO, tentativi: int = 3, atte
     for tentativo in range(1, tentativi + 1):
         try:
             richiesta = urllib.request.Request(indirizzo, headers={"User-Agent": "PattinaggioCorsa-calendario-pubblico (script/converti_pattinate.py)"})
-            with urllib.request.urlopen(richiesta, timeout=60) as risposta:
+            with lettura_web.apri(richiesta, timeout=60) as risposta:
                 codice = risposta.status
                 tipo = risposta.headers.get("Content-Type", "")
                 contenuto = risposta.read()

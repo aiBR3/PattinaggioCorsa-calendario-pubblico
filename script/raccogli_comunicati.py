@@ -36,7 +36,6 @@ import sys
 import time
 import unicodedata
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -45,6 +44,13 @@ try:
     import yaml
 except ImportError:  # pragma: no cover
     sys.exit("Manca PyYAML. Installa: pip install -r script/requisiti.txt")
+
+CARTELLA_SCRIPT = Path(__file__).resolve().parent
+if not (CARTELLA_SCRIPT / "lettura_web.py").is_file():
+    sys.exit(f"Non trovo lettura_web.py in {CARTELLA_SCRIPT}: questo script ne usa l'apertura delle pagine con i ripieghi (script/LEGGIMI.md, \"Lettura delle pagine web\")")
+sys.path.insert(0, str(CARTELLA_SCRIPT))
+
+import lettura_web  # noqa: E402 — va importato dopo aver aggiunto la cartella degli script al percorso
 
 DOMINIO = "www.fisr.it"
 URL_INDICE = f"https://{DOMINIO}/corsa/comunicati-ufficiali.html"
@@ -210,9 +216,8 @@ def scarica_pagina(indirizzo: str, tentativi: int = 3, attesa_secondi: float = 5
     for tentativo in range(1, tentativi + 1):
         try:
             richiesta = urllib.request.Request(indirizzo, headers={"User-Agent": f"PattinaggioCorsa-calendario-pubblico (script/{FIRMA})", "Accept": "text/html"})
-            with urllib.request.urlopen(richiesta, timeout=60) as risposta:
-                arrivo = urllib.parse.urlsplit(risposta.geturl())
-                if arrivo.scheme != "https" or (arrivo.hostname or "").lower() != DOMINIO:
+            with lettura_web.apri(richiesta, timeout=60) as risposta:
+                if not lettura_web.arrivo_ammesso(risposta, DOMINIO):
                     raise ErroreComunicati(f"{indirizzo}: la richiesta è stata deviata fuori da {DOMINIO}")
                 if risposta.status != 200:
                     raise ValueError(f"risposta HTTP {risposta.status}")

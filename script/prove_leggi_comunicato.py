@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import ssl
 import sys
 import tempfile
 import urllib.error
@@ -169,6 +170,18 @@ def principale() -> int:
     verifica("3. un 404 non si riprova", "risposta HTTP 404" in errore_di(l.scarica_pdf, INDIRIZZO, apri=apri_con([non_trovato]), attesa_secondi=0) and len(chiamate) == 1, len(chiamate))
     verifica("3. un guasto passeggero si riprova, poi la lettura riesce", l.scarica_pdf(INDIRIZZO, apri=apri_con([TimeoutError("lento"), RispostaFinta(pdf)]), attesa_secondi=0) == pdf and len(chiamate) == 2, len(chiamate))
     verifica("3. se il sito non risponde mai, dopo tre tentativi c'è un errore chiaro", "non letto (TimeoutError" in errore_di(l.scarica_pdf, INDIRIZZO, apri=apri_con([TimeoutError("lento")]), attesa_secondi=0) and len(chiamate) == 3, len(chiamate))
+    certificato = urllib.error.URLError(ssl.SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate has expired"))
+    in_http = INDIRIZZO.replace("https://", "http://")
+    with contextlib.redirect_stderr(io.StringIO()):
+        letto = l.scarica_pdf(INDIRIZZO, apri=apri_con([certificato, RispostaFinta(pdf, indirizzo=in_http)]), attesa_secondi=0)
+    verifica("3. dopo un errore di certificato il PDF si rilegge in http da www.fisr.it, e la risposta è accettata (lettura_web.py)", letto == pdf and chiamate == [INDIRIZZO, in_http], chiamate)
+    vietato = urllib.error.HTTPError(INDIRIZZO, 403, "Forbidden", None, None)
+    with contextlib.redirect_stderr(io.StringIO()):
+        letto = l.scarica_pdf(INDIRIZZO, apri=apri_con([vietato, RispostaFinta(pdf)]), attesa_secondi=0)
+    verifica("3. un 403 si riprova una volta con l'altra identità, poi la lettura riesce (lettura_web.py)", letto == pdf and len(chiamate) == 2, len(chiamate))
+    with contextlib.redirect_stderr(io.StringIO()):
+        messaggio = errore_di(l.scarica_pdf, INDIRIZZO, apri=apri_con([vietato, vietato]), attesa_secondi=0)
+    verifica("3. se anche l'altra identità riceve 403, lo script non riprova più", "risposta HTTP 403" in messaggio and len(chiamate) == 2, (messaggio, len(chiamate)))
 
     # --- 4. Il programma intero ---------------------------------------------------------------------------------------
     with tempfile.TemporaryDirectory() as temporanea:

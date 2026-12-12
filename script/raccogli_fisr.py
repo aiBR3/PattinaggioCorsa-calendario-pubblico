@@ -34,6 +34,13 @@ from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+CARTELLA_SCRIPT = Path(__file__).resolve().parent
+if not (CARTELLA_SCRIPT / "lettura_web.py").is_file():
+    sys.exit(f"Non trovo lettura_web.py in {CARTELLA_SCRIPT}: questo script ne usa l'apertura delle pagine con i ripieghi (script/LEGGIMI.md, \"Lettura delle pagine web\")")
+sys.path.insert(0, str(CARTELLA_SCRIPT))
+
+import lettura_web  # noqa: E402 — va importato dopo aver aggiunto la cartella degli script al percorso
+
 URL_BASE = "https://www.fisr.info/attivita/"
 URL_LISTA = URL_BASE + "corsa_calendario.php"
 URL_MODULO = URL_BASE + "corsa_trofeo_modulo.php?id_manif="
@@ -107,7 +114,7 @@ def scarica(url: str, pausa: float) -> bytes:
             time.sleep(ATTESE_TRA_TENTATIVI[tentativo - 1])
         try:
             richiesta = urllib.request.Request(url, headers={"User-Agent": AGENTE_UTENTE})
-            with urllib.request.urlopen(richiesta, timeout=60) as risposta:
+            with lettura_web.apri(richiesta, timeout=60) as risposta:
                 if risposta.status != 200:
                     raise RuntimeError(f"HTTP {risposta.status} per {url}")
                 contenuto = risposta.read()

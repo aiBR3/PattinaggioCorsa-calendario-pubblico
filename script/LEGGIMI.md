@@ -22,6 +22,8 @@ script/intervallo_scansione.py ← quali regolamenti leggere questa settimana: l
 script/prove_intervallo_scansione.py ← prove automatiche di intervallo_scansione.py su dati costruiti (le esegue anche verifica.yml)
 script/raccogli_societa.py ← registro delle società dalle classifiche, dai risultati e dai regolamenti di fisr.info
 script/prove_raccogli_societa.py ← prove automatiche di raccogli_societa.py su pagine e registri costruiti (le esegue anche verifica.yml)
+script/lettura_web.py      ← apertura delle pagine pubbliche con i ripieghi comuni (sezione "Lettura delle pagine web"): la usano raccogli_fisr, raccogli_societa, raccogli_comunicati, leggi_comunicato e converti_pattinate
+script/prove_lettura_web.py ← prove automatiche di lettura_web.py su risposte costruite (le esegue anche verifica.yml)
 script/segnala_guasti.py   ← avvisi dei guasti: apre o commenta la issue di un tipo di guasto (segnala) e controlla da fuori raccolta e arricchimento (controlla); solo gh api e libreria standard
 script/prove_segnala_guasti.py ← prove automatiche di segnala_guasti.py su risposte di GitHub costruite (le esegue anche verifica.yml)
 script/valuta_fusione.py  ← valutazione della fusione: dice in un commento se ogni PR automatica aperta si fonderebbe da sola e perché; non fonde e non esegue codice delle PR
@@ -87,6 +89,9 @@ python3 script/segnala_guasti.py segnala --tipo rilettura --cosa "che cosa non h
 # Dopo ogni modifica a segnala_guasti.py: prove su risposte costruite (una issue per tipo, issue esterne, doppioni, controlli)
 python3 script/prove_segnala_guasti.py
 
+# Dopo ogni modifica a lettura_web.py: prove su risposte costruite (http dopo un errore di certificato, l'altra identità dopo 403 o 406, nessun ripiego con credenziali o dopo un 429, arrivo ammesso)
+python3 script/prove_lettura_web.py
+
 # Tutti i controlli di una PR, come li esegue verifica.yml (con --elenco li elenca soltanto)
 python3 script/verifica.py
 
@@ -150,6 +155,17 @@ Cosa fa `leggi_comunicato.py` e cosa no:
 - **pypdf**: lo script dichiara assenti le librerie di crittografia prima di importarlo (con il Python 3.11 dell'ambiente pianificato la libreria `cryptography` del sistema interrompe l'importazione). Chi importa pypdf in un altro script deve fare lo stesso.
 
 `python3 script/prove_leggi_comunicato.py` prova queste regole su PDF costruiti.
+
+## Lettura delle pagine web
+
+Gli script che leggono pagine pubbliche (`raccogli_fisr.py`, `raccogli_societa.py`, `raccogli_comunicati.py`, `leggi_comunicato.py`, `converti_pattinate.py`) aprono ogni richiesta con `lettura_web.apri()` invece che con `urllib.request.urlopen()`. Ogni script tiene i suoi tentativi per un sito che non risponde e i suoi controlli su ciò che riceve; il modulo aggiunge a ogni tentativo due ripieghi, una volta ciascuno, e li scrive su stderr (nel log del job) con il motivo. È la stessa scala che `CLAUDE.md` (Convenzioni, "Lettura delle pagine web") dà a chat e attività pianificate:
+
+- **certificato**: dopo un errore di certificato in https (scaduto, non valido, oppure l'avviso TLS di un proxy che lo verifica al posto nostro) lo stesso indirizzo in http, con le stesse intestazioni e lo stesso corpo; la risposta ha `ripiego_http` vero. Non vale per un indirizzo con una porta diversa da 443;
+- **identità**: dopo un rifiuto 403 o 406 la stessa richiesta con l'altra identità onesta, `IDENTITA_ALTERNATIVA` ("Mozilla/5.0 (compatible; PattinaggioCorsa-calendario-pubblico/1.0; +indirizzo del repository)") oppure, per chi parte da quella, `IDENTITA_PROGETTO`; tutte e due dicono chi legge e nessuna imita un browser;
+- **mai**: un ripiego per una richiesta con credenziali (intestazioni Authorization, Cookie o Proxy-Authorization, utente e password nell'indirizzo), che in http viaggerebbero in chiaro: per questo `raccogli_segnalazioni.py`, che manda la chiave dell'API di Tally, non usa il modulo; un cambio d'identità dopo un 429 (troppe richieste), un 404, un 410 o un errore del server;
+- **sito federale**: `raccogli_comunicati.py` e `leggi_comunicato.py` accettano solo risposte da www.fisr.it con `lettura_web.arrivo_ammesso()`: in https, oppure in http solo quando è il ripiego chiesto dallo script; un sito che devia su http una richiesta https resta "deviata fuori da www.fisr.it".
+
+Una pagina letta in http può essere alterata lungo il percorso: i controlli degli script sul contenuto (tipo, dimensione, primi byte, dominio) valgono come sempre. `python3 script/prove_lettura_web.py` prova queste regole su risposte costruite.
 
 ## Avvisi dei guasti
 
