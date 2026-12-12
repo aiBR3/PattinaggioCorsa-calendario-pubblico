@@ -1390,6 +1390,31 @@
   note: "Manifestazione di categoria B su pista piana in cemento (90/100 m). Aperta ai tesserati in regola per l'anno in corso (art. 2). Iscrizioni solo tramite il sito federale entro le 24 del 02/12, conferme entro le 17 del 05/12."
   note_interne: "Categorie Amatori non menzionate. Un sito turistico del comune colloca in via Benedetto Croce 34 l'impianto sportivo Ricci Petitoni (pista coperta e anello di pattinaggio): da confermare su una fonte ufficiale. Arricchimento 2026-12-08: solo social (Fase 4) (registro: dal 2026-12-02 la società è 'solo_social'); regolamento 7046 riletto, date, scadenza e righe Master invariate, nessun sito citato; ricerche: nessuna (precedenti del 2026-11-24: 'pattinaggio corsa Imola «Gran Premio Indoor» dicembre 2026' | 'Imola pista pattinaggio via Benedetto Croce società pattinaggio corsa'; del 2026-11-06: 'Gruppo Imolese Pattinaggio Imola' | 'Gran Premio Indoor Città di Imola 2026 pattinaggio' | 'Gruppo Imolese Pattinaggio Memorial Massimo Panini indoor pattinaggio corsa'); pagine: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7046."
 
+- id: 2026-12-19-udine-pattinata-dei-babbi-natale
+  nome: "Pattinata dei Babbi Natale"
+  nome_fonte: ""
+  data_inizio: 2026-12-19
+  data_fine: 2026-12-19
+  luogo: "Udine, via della Faula 1 (parcheggio del Parco Commerciale Centro Studi)"
+  paese: IT
+  tipo: pattinata
+  categorie: ["amatori"]
+  distanze: []
+  organizzatore: "ASD Roller Evolution"
+  url_ufficiale: "http://rollerevolution.it/la-pattinata-dei-babbi-natale-edizione-2026/"
+  url_iscrizione: "https://www.eventbrite.it/e/biglietti-pattinata-natalizia-pattinata-dei-babbi-natale-citta-di-udine-2006178633297"
+  scadenza_iscrizione: ""
+  stato: confermato
+  fonti:
+    - url: http://rollerevolution.it/la-pattinata-dei-babbi-natale-edizione-2026/
+      letto_il: 2026-12-12
+    - url: https://www.eventbrite.it/e/biglietti-pattinata-natalizia-pattinata-dei-babbi-natale-citta-di-udine-2006178633297
+      letto_il: 2026-12-12
+  verificato_il: 2026-12-12
+  prova: "Pagina dell'organizzatore 'La Pattinata dei Babbi Natale – edizione 2026' (http://rollerevolution.it/la-pattinata-dei-babbi-natale-edizione-2026/): «L’ASD Roller Evolution organizza la classica pattinata dei Babbi Natale, un evento aperto a tutti, anche non soci». Pattinata non competitiva aperta a tutti: amatori."
+  note: "Ritrovo alle 16:15, partenza alle 16:45, percorso circolare per le strade di Udine. Iscrizione gratuita ma obbligatoria su Eventbrite. Aperta a tutti, anche ai non soci; biciclette benvenute. Protezioni consigliate, casco compreso; ognuno pattina sotto la propria responsabilità. In caso di maltempo la pattinata è annullata."
+  note_interne: "Dalla fonte rollerevolution (dati/fonti.yaml), su indicazione del proprietario: articolo del 2026-12-09 letto il 2026-12-12 da una chat. Il sito ha il certificato https scaduto e si legge in http (CLAUDE.md, Lettura delle pagine web): per questo url_ufficiale e la prima fonte sono in http, perché in https chi apre il link vedrebbe l'avviso del certificato. Eventbrite, letto lo stesso giorno, conferma sabato 19 dicembre 2026 dalle 16:15 alle 19:00, evento in programma; url_iscrizione è il link della pagina dell'organizzatore senza i parametri di tracciamento. Organizzatore senza codice FISR, nel registro delle società."
+
 - id: 2027-01-06-pattinata-befane
   nome: "Pattinata – Befane (Treviso)"
   nome_fonte: "Befane"
