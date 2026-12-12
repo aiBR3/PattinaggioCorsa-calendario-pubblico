@@ -4,7 +4,7 @@ valuta_fusione.py — per ogni pull request automatica aperta dice se si fondere
 
 Non esegue mai codice della PR: unisce la PR a main con `git merge-tree` (senza toccare la cartella di lavoro), legge i file di dati dell'unione e rifà i controlli di `script/verifica.py` in una copia di main con sopra i soli file cambiati dalla PR, che devono essere file di dati delle eccezioni di CODEOWNERS.
 
-Parla con GitHub solo con `gh api` (REST), come segnala_guasti.py, da cui prende le chiamate e i controlli sulla forma delle risposte. Va lanciato dalla radice di un clone con la storia di main (nel workflow: actions/checkout con fetch-depth 0); i commit delle PR li scarica da sé.
+Parla con GitHub solo con `gh api`, come segnala_guasti.py, da cui prende le chiamate e i controlli sulla forma delle risposte: REST per tutto, più una domanda GraphQL per PR per sapere se il testo della PR o un rapporto dell'agente sono stati modificati dopo essere stati scritti, perché REST non lo dice. Va lanciato dalla radice di un clone con la storia di main (nel workflow: actions/checkout con fetch-depth 0); i commit delle PR li scarica da sé.
 
 Uso:
   python3 script/valuta_fusione.py valuta [--pr N] [--repo R] [--scrivi]
@@ -73,6 +73,9 @@ ESPRESSIONE_ID_MANIF = re.compile(r"corsa_trofeo_modulo\.php\?id_manif=(\d+)")
 FRASI_DA_DECIDERE = ("da decidere", "possibile doppione", "da controllare")
 STATI_DA_DECIDERE = {"dati/segnalazioni.yaml": "da_decidere", "dati/fisr_comunicati.yaml": "da_decidere"}
 TIPI_DI_PUSH = {"push", "force_push", "branch_creation"}
+# Domanda GraphQL sulle modifiche dei testi: PullRequest e IssueComment hanno entrambi l'interfaccia Comment, con `lastEditedAt` (vuoto se il testo non è mai stato modificato) ed `editor`. I testi si cercano per `node_id`, che REST dà per la PR e per ogni commento.
+DOMANDA_MODIFICHE = "query($ids: [ID!]!) { nodes(ids: $ids) { id ... on Comment { lastEditedAt editor { login } } } }"
+ESPRESSIONE_NODO = re.compile(r"^[A-Za-z0-9_=+/-]{4,200}$")
 
 MASSIMO_ELEMENTI = 100  # commenti, revisioni o push per PR: oltre, la risposta è no (lo script non sfoglia le pagine)
 MASSIMO_NOMI = 8  # quanti id o file nominare in un motivo
@@ -90,6 +93,14 @@ class Criterio:
     nome: str
     riuscito: bool | None  # None = non provato
     motivo: str
+
+
+@dataclass(frozen=True)
+class Testo:
+    """Un testo sulla PR di cui si chiede a GitHub se è stato modificato: il testo della PR o un rapporto dell'agente."""
+    dove: str  # come lo nomina il commento ("il testo della PR", "il rapporto del AAAA-MM-GG")
+    nodo: str  # il suo node_id
+    autore: str  # login di chi l'ha scritto
 
 
 @dataclass
@@ -402,9 +413,78 @@ def criterio_tempi(testi: list[tuple[str, str, datetime]], push: list[tuple[date
     return Criterio(nome, True, f"ultimo push {ultimo_quando.strftime('%Y-%m-%d %H:%M')} UTC, testo dopo")
 
 
-def criterio_interventi(interventi_commenti: list[str], revisioni: list[dict], commenti_revisione: list[dict], push: list[tuple[datetime, str, str]], proprietario: str) -> Criterio:
+def testi_da_controllare(pr: dict, rapporti: list[dict]) -> list[Testo]:
+    """Il testo della PR e i rapporti dell'agente: agenti e workflow li scrivono una volta e non li modificano mai."""
+    testi = [Testo("il testo della PR", str(pr.get("node_id") or ""), login(pr))]
+    for commento in rapporti:
+        testi.append(Testo(f"il rapporto del {str(commento.get('created_at') or '')[:10]}", str(commento.get("node_id") or ""), login(commento)))
+    return testi
+
+
+def modifiche_dei_testi(api, testi: list[Testo]) -> tuple[dict[str, tuple[datetime, str] | None] | None, str]:
+    """Per ogni testo (per node_id) l'ultima modifica, (quando, chi), oppure None se non è mai stato modificato. Se GitHub non risponde come deve: (None, motivo), e il criterio degli interventi resta non provato."""
+    nodi = [testo.nodo for testo in testi]
+    if not nodi:
+        return None, "nessun testo da controllare"
+    for testo in testi:
+        if not ESPRESSIONE_NODO.match(testo.nodo):
+            return None, f"GitHub non dà l'identificativo (node_id) di {testo.dove}"
+    if len(set(nodi)) != len(nodi):
+        return None, "due testi con lo stesso identificativo (node_id)"
+    try:
+        risposta = api.chiama("POST", "graphql", {"query": DOMANDA_MODIFICHE, "variables": {"ids": nodi}})
+    except ErroreGuasti as errore:
+        return None, f"la domanda GraphQL non è riuscita: {errore}"
+    if not isinstance(risposta, dict):
+        return None, "la risposta GraphQL non è un oggetto"
+    if risposta.get("errors"):
+        return None, f"la risposta GraphQL ha degli errori: {risposta.get('errors')}"
+    dati = risposta.get("data") if isinstance(risposta.get("data"), dict) else {}
+    elementi = dati.get("nodes")
+    if not isinstance(elementi, list) or len(elementi) != len(nodi):
+        return None, "la risposta GraphQL non ha un elemento per ogni testo"
+    modifiche: dict[str, tuple[datetime, str] | None] = {}
+    for elemento in elementi:
+        if not isinstance(elemento, dict) or elemento.get("id") not in nodi:
+            return None, "la risposta GraphQL ha un elemento vuoto o che non è stato chiesto"
+        if "lastEditedAt" not in elemento:
+            return None, "la risposta GraphQL non dice se un testo è stato modificato (manca lastEditedAt)"
+        if elemento["lastEditedAt"] is None:
+            modifiche[elemento["id"]] = None
+            continue
+        try:
+            quando = sg.istante(elemento["lastEditedAt"], "modifica di un testo")
+        except ErroreGuasti as errore:
+            return None, f"la risposta GraphQL ha una data di modifica non valida: {errore}"
+        editor = elemento.get("editor") if isinstance(elemento.get("editor"), dict) else {}
+        modifiche[elemento["id"]] = (quando, str(editor.get("login") or ""))
+    if set(modifiche) != set(nodi):
+        return None, "la risposta GraphQL non ha un elemento per ogni testo"
+    return modifiche, ""
+
+
+def interventi_nei_testi(testi: list[Testo], modifiche: dict[str, tuple[datetime, str] | None], proprietario: str) -> list[str]:
+    """Ogni testo modificato è un intervento: gli agenti non modificano i loro testi, quindi è stato il proprietario o una chat (che usa lo stesso account degli agenti)."""
+    interventi = []
+    for testo in testi:
+        modifica = modifiche.get(testo.nodo)
+        if modifica is None:
+            continue
+        quando, chi = modifica
+        if chi and chi == proprietario:
+            da_chi = "dal proprietario"
+        elif chi and chi == testo.autore and testo.autore != sg.BOT_DI_ACTIONS:
+            da_chi = "dall'account di Claude, cioè da una chat"
+        else:
+            da_chi = "da un altro account"
+        interventi.append(f"{testo.dove} modificato il {quando.strftime('%Y-%m-%d')} {da_chi}")
+    return interventi
+
+
+def criterio_interventi(interventi_commenti: list[str], revisioni: list[dict], commenti_revisione: list[dict], push: list[tuple[datetime, str, str]], proprietario: str, interventi_testi: list[str], testi_non_provati: str, testi_controllati: int) -> Criterio:
+    """Gli interventi di commenti, revisioni, push e testi modificati. Se non si è potuto sapere se i testi sono stati modificati (testi_non_provati) e non c'è altro: non provato, quindi no."""
     nome = "Nessun intervento del proprietario o di una chat"
-    interventi = list(interventi_commenti)
+    interventi = list(interventi_commenti) + list(interventi_testi)
     for revisione in revisioni:
         if revisione.get("author_association") in sg.ASSOCIAZIONI_FIDATE or login(revisione) == proprietario:
             interventi.append(f"una revisione di `{pulisci(login(revisione), 60)}`")
@@ -415,8 +495,13 @@ def criterio_interventi(interventi_commenti: list[str], revisioni: list[dict], c
         if chi == proprietario:
             interventi.append(f"un push del proprietario ({quando.strftime('%Y-%m-%d')})")
     if interventi:
-        return Criterio(nome, False, "; ".join(interventi[:MASSIMO_NOMI]) + (f" e altri {len(interventi) - MASSIMO_NOMI}" if len(interventi) > MASSIMO_NOMI else ""))
-    return Criterio(nome, True, "nessuno")
+        motivo = "; ".join(interventi[:MASSIMO_NOMI]) + (f" e altri {len(interventi) - MASSIMO_NOMI}" if len(interventi) > MASSIMO_NOMI else "")
+        if testi_non_provati:
+            motivo += f"; modifiche dei testi non controllate: {testi_non_provati}"
+        return Criterio(nome, False, motivo)
+    if testi_non_provati:
+        return Criterio(nome, None, f"non provato: non so se i testi sono stati modificati ({testi_non_provati})")
+    return Criterio(nome, True, f"nessuno; {testi_controllati} {'testo mai modificato' if testi_controllati == 1 else 'testi mai modificati'}")
 
 
 def criterio_controlli(esito: tuple[bool, str] | None, motivo_non_provati: str) -> Criterio:
@@ -582,6 +667,9 @@ def valuta_pr(api, git: Git, repository: str, numero: int, sha_main: str, eccezi
     git.assicura_commit(sha_pr, f"refs/pull/{numero}/head")
     unione = git.unisci(sha_main, sha_pr)
     rapporti, interventi = classifica_commenti(commenti, automazione, proprietario)
+    da_controllare = testi_da_controllare(pr, rapporti)
+    modifiche, testi_non_provati = modifiche_dei_testi(api, da_controllare)
+    interventi_testi = interventi_nei_testi(da_controllare, modifiche, proprietario) if modifiche is not None else []
     testi = testi_dell_agente(pr, rapporti, automazione) if tipo else []
     push = push_del_ramo(attivita)
     criterio_voci, criterio_segni = criteri_dei_dati(unione, eccezioni, lambda percorso: git.leggi(sha_main, percorso), lambda percorso: git.leggi(unione.albero, percorso))
@@ -593,7 +681,7 @@ def valuta_pr(api, git: Git, repository: str, numero: int, sha_main: str, eccezi
         criterio_segni,
         criterio_dubbi(testi, automazione) if tipo else Criterio("Dubbi dell'agente: «Nessuno.»", None, "non provato: non è il ramo di un'automazione"),
         criterio_tempi(testi, push, sha_pr, automazione) if tipo else Criterio("Testo dell'agente dopo l'ultimo push", None, "non provato: non è il ramo di un'automazione"),
-        criterio_interventi(interventi, revisioni, commenti_revisione, push, proprietario),
+        criterio_interventi(interventi, revisioni, commenti_revisione, push, proprietario, interventi_testi, testi_non_provati, len(da_controllare)),
     ]
     if criterio_ramo.riuscito and criteri[1].riuscito and criteri[2].riuscito:
         esito = git.prova_controlli(sha_main, unione) if prova else (True, "Verifica riuscita: (non eseguita nelle prove)")
