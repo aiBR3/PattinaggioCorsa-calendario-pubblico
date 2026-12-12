@@ -4,7 +4,7 @@ prove_lettura_web.py — prove automatiche di lettura_web.py su risposte costrui
 
 Non legge la rete: al posto di urllib.request.urlopen usa una funzione finta che restituisce, una dopo l'altra, le risposte o gli errori preparati, e ricorda le richieste ricevute. Protegge la decisione del proprietario del 2026-12-12 (script/LEGGIMI.md, "Lettura delle pagine web"):
   - dopo un errore di certificato in https si rilegge una volta lo stesso indirizzo in http, e la risposta lo dice;
-  - dopo un rifiuto 403 o 406 si riprova una volta con l'altra identità onesta, mai con quella di un browser;
+  - dopo un rifiuto 403, 406 o 999 si riprova una volta con l'altra identità onesta, mai con quella di un browser;
   - nessun ripiego per gli altri errori, per un 429, né per una richiesta con credenziali;
   - un sito che devia su http una richiesta https resta rifiutato da arrivo_ammesso().
 Gli indirizzi usati qui sono inventati.
@@ -139,8 +139,8 @@ def principale() -> int:
         errore = errore_di(richiesta, problema)
         verifica(f"3. nessun ripiego in http per {nome}: l'errore arriva com'è, dopo una sola richiesta", errore is problema and len(richieste) == 1 and messaggi == [], (errore, len(richieste), messaggi))
 
-    # --- 4. Rifiuto 403 o 406: una volta con l'altra identità ----------------------------------------------------------
-    for codice in (403, 406):
+    # --- 4. Rifiuto 403, 406 o 999: una volta con l'altra identità ----------------------------------------------------------
+    for codice in (403, 406, 999):
         apri(nuova(), rifiuto(codice), RispostaFinta())
         verifica(f"4. dopo un {codice} si riprova una volta con l'identità alternativa, stesse intestazioni e stesso indirizzo",
                  len(richieste) == 2 and richieste[1].full_url == INDIRIZZO and richieste[1].get_header("User-agent") == w.IDENTITA_ALTERNATIVA and richieste[1].get_header("Accept") == "text/html",

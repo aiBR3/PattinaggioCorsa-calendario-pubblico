@@ -89,7 +89,7 @@ python3 script/segnala_guasti.py segnala --tipo rilettura --cosa "che cosa non h
 # Dopo ogni modifica a segnala_guasti.py: prove su risposte costruite (una issue per tipo, issue esterne, doppioni, controlli)
 python3 script/prove_segnala_guasti.py
 
-# Dopo ogni modifica a lettura_web.py: prove su risposte costruite (http dopo un errore di certificato, l'altra identità dopo 403 o 406, nessun ripiego con credenziali o dopo un 429, arrivo ammesso)
+# Dopo ogni modifica a lettura_web.py: prove su risposte costruite (http dopo un errore di certificato, l'altra identità dopo 403, 406 o 999, nessun ripiego con credenziali o dopo un 429, arrivo ammesso)
 python3 script/prove_lettura_web.py
 
 # Tutti i controlli di una PR, come li esegue verifica.yml (con --elenco li elenca soltanto)
@@ -161,7 +161,7 @@ Cosa fa `leggi_comunicato.py` e cosa no:
 Gli script che leggono pagine pubbliche (`raccogli_fisr.py`, `raccogli_societa.py`, `raccogli_comunicati.py`, `leggi_comunicato.py`, `converti_pattinate.py`) aprono ogni richiesta con `lettura_web.apri()` invece che con `urllib.request.urlopen()`. Ogni script tiene i suoi tentativi per un sito che non risponde e i suoi controlli su ciò che riceve; il modulo aggiunge a ogni tentativo due ripieghi, una volta ciascuno, e li scrive su stderr (nel log del job) con il motivo. È la stessa scala che `CLAUDE.md` (Convenzioni, "Lettura delle pagine web") dà a chat e attività pianificate:
 
 - **certificato**: dopo un errore di certificato in https (scaduto, non valido, oppure l'avviso TLS di un proxy che lo verifica al posto nostro) lo stesso indirizzo in http, con le stesse intestazioni e lo stesso corpo; la risposta ha `ripiego_http` vero. Non vale per un indirizzo con una porta diversa da 443;
-- **identità**: dopo un rifiuto 403 o 406 la stessa richiesta con l'altra identità onesta, `IDENTITA_ALTERNATIVA` ("Mozilla/5.0 (compatible; PattinaggioCorsa-calendario-pubblico/1.0; +indirizzo del repository)") oppure, per chi parte da quella, `IDENTITA_PROGETTO`; tutte e due dicono chi legge e nessuna imita un browser;
+- **identità**: dopo un rifiuto 403, 406 o 999 (il codice con cui alcuni hosting, come Aruba, respingono i programmi che non riconoscono, con la pagina "AW Special Error") la stessa richiesta con l'altra identità onesta, `IDENTITA_ALTERNATIVA` ("Mozilla/5.0 (compatible; PattinaggioCorsa-calendario-pubblico/1.0; +indirizzo del repository)") oppure, per chi parte da quella, `IDENTITA_PROGETTO`; tutte e due dicono chi legge e nessuna imita un browser;
 - **mai**: un ripiego per una richiesta con credenziali (intestazioni Authorization, Cookie o Proxy-Authorization, utente e password nell'indirizzo), che in http viaggerebbero in chiaro: per questo `raccogli_segnalazioni.py`, che manda la chiave dell'API di Tally, non usa il modulo; un cambio d'identità dopo un 429 (troppe richieste), un 404, un 410 o un errore del server;
 - **sito federale**: `raccogli_comunicati.py` e `leggi_comunicato.py` accettano solo risposte da www.fisr.it con `lettura_web.arrivo_ammesso()`: in https, oppure in http solo quando è il ripiego chiesto dallo script; un sito che devia su http una richiesta https resta "deviata fuori da www.fisr.it".
 
