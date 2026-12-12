@@ -38,6 +38,18 @@
   note: "Letta il 2026-12-09: il sito non ha un calendario con le date. La sezione 'Wettkampfkalender' (https://driv-speedskating.com/driv-event/, con le parti 'Internationale Wettkämpfe', 'Nationale Wettkämpfe' e 'Regio- und Nachwuchscups') è un testo descrittivo, fermo al 2022, con i link ai siti dei circuiti: European Cup, World Inline Cup, BMW Berlin-Marathon, German Inline Cup, Bayern Inline Cup, Inline-Löwen-Cup, Skating Nord-Cup, Mitteldeutscher Skating Cup, Baden-Württemberg Inline Cup; il calendario interno del sito (events/?ical=1) ha gli ultimi eventi nel 2022-2023, e la parte 'Nightskating' di 'Breitensport' è solo testo, senza date né elenco. Le date delle gare tedesche si leggono in speedskating-events."
   ultimo_controllo: 2026-12-09
 
+- id: eventbrite
+  nome: "Eventbrite — piattaforma di biglietti e iscrizioni (ricerca degli eventi)"
+  url: https://www.eventbrite.it/d/italy/pattinata/
+  paese: ""
+  metodo: manuale
+  frequenza: a_richiesta
+  copre: [gare, pattinate]
+  affidabilita: aggregatore
+  stato: scartata
+  note: "Valutata il 2026-12-12 su richiesta del proprietario e scartata: è una piattaforma generalista di biglietti e iscrizioni, non dello sport, e vale per tutti i suoi domini nazionali. Nessuna lettura automatica: l'API non ha più una ricerca degli eventi (chiusa nel 2020: restano solo le chiamate per un evento o un luogo già noti) e i termini d'uso (sezione 13, versione del 2025-08-20) vietano di estrarre dati dai siti con scraping, crawling o altri mezzi automatici; il robots.txt invece non blocca né le ricerche (/d/) né le pagine degli eventi (/e/). Prova del 2026-12-12, da una chat, cinque pagine di ricerca aperte una volta sola, 20 risultati ciascuna: 'pattinata', 'pattini' e 'roller blade' in Italia, 'roller' su eventbrite.fr, 'inline skating' su eventbrite.de; pertinente solo la pattinata dei Babbi Natale di Udine, già nel calendario dalla fonte rollerevolution, il resto eventi di altro genere (cene, concerti, yoga, roller disco). Dicembre è fuori stagione, ma la ricerca riempie la pagina con eventi qualsiasi. La scelta riguarda Eventbrite come elenco di eventi, non le pagine d'iscrizione su Eventbrite indicate da un organizzatore, come quella di Udine."
+  ultimo_controllo: 2026-12-12
+
 - id: federazioni-estere
   nome: "Federazioni di CH, ES, PT, FR, AT, DE, SI"
   url: ""
