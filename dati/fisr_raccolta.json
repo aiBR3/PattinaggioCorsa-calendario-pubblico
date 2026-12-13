@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-06T14:35:40+00:00",
+ "generato_il": "2026-12-13T20:06:04+00:00",
  "fonte": "https://www.fisr.info/attivita/corsa_calendario.php",
  "richieste": [
   "stagione corrente"
@@ -7,29 +7,9 @@
  "stagioni": [
   "2026/27"
  ],
- "filtro_da": "2026-11-22",
+ "filtro_da": "2026-11-29",
  "anomalie_globali": [],
  "righe": [
-  {
-   "stagione": "2026/27",
-   "mese_tabella": "2026-11",
-   "data_grezza": "28-29/11",
-   "data_inizio": "2026-11-28",
-   "data_fine": "2026-11-29",
-   "evento_grezzo": "4° TROFEO NAZIONALE CITTÃ DI PESCARA",
-   "evento": "4° TROFEO NAZIONALE CITTÃ DI PESCARA",
-   "localita": "Pescara",
-   "organizzatore": "C.SP.P.PESCARA",
-   "scadenza_iscrizioni_grezza": "20/11",
-   "scadenza_iscrizioni": "2026-11-20",
-   "termine_depennamenti_grezzo": "24/11",
-   "non_autorizzata": false,
-   "formato": "7_celle",
-   "id_manif": "",
-   "url_modulo": "",
-   "anomalie": [],
-   "regolamento": null
-  },
   {
    "stagione": "2026/27",
    "mese_tabella": "2026-12",
@@ -45,523 +25,30 @@
    "termine_depennamenti_grezzo": "05/12",
    "non_autorizzata": false,
    "formato": "7_celle",
-   "id_manif": "7046",
-   "url_modulo": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7046",
+   "id_manif": "",
+   "url_modulo": "",
    "anomalie": [],
-   "regolamento": {
-    "id_manif": "7046",
-    "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7046",
-    "scaricata": true,
-    "codifica": "cp1252",
-    "denominazione": "49° GRAN PREMIO INDOOR CITTà DI IMOLA",
-    "dal": "2026-12-08",
-    "al": "2026-12-08",
-    "dal_grezzo": "08/12/26 - 08/12/26",
-    "categoria_manifestazione": "B",
-    "disciplina": "pista",
-    "societa": "GRUPPO IMOLESE P.",
-    "campo_gara": "Pista Piana in cemento sviluppo: per le cat. G-E 90mt per le cat. R12-R-A-J-S-M 100mt, via B. Croce Imola.. CAP della localit 40026.",
-    "orario_inizio": "9 30",
-    "iscrizioni_entro": "2026-12-02",
-    "righe_programma": [
-     {
-      "categoria": "SENIORES",
-      "sesso": "F",
-      "distanza": "3 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "SENIORES",
-      "sesso": "F",
-      "distanza": "3000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "SENIORES",
-      "sesso": "M",
-      "distanza": "3 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "SENIORES",
-      "sesso": "M",
-      "distanza": "3000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "JUNIORES",
-      "sesso": "F",
-      "distanza": "3 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "JUNIORES",
-      "sesso": "F",
-      "distanza": "3000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "JUNIORES",
-      "sesso": "M",
-      "distanza": "3 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "JUNIORES",
-      "sesso": "M",
-      "distanza": "3000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "ALLIEVI",
-      "sesso": "F",
-      "distanza": "3 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "ALLIEVI",
-      "sesso": "F",
-      "distanza": "3000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "ALLIEVI",
-      "sesso": "M",
-      "distanza": "3 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "ALLIEVI",
-      "sesso": "M",
-      "distanza": "3000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "RAGAZZI",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "RAGAZZI",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "RAGAZZI",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "RAGAZZI",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "RAGAZZI 12",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "RAGAZZI 12",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "RAGAZZI 12",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "RAGAZZI 12",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "punti"
-     },
-     {
-      "categoria": "ESORDIENTI",
-      "sesso": "F",
-      "distanza": "0 g",
-      "tipo": "Destrezza S"
-     },
-     {
-      "categoria": "ESORDIENTI",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint (GE)"
-     },
-     {
-      "categoria": "ESORDIENTI",
-      "sesso": "F",
-      "distanza": "10 g",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "ESORDIENTI",
-      "sesso": "M",
-      "distanza": "0 g",
-      "tipo": "Destrezza S"
-     },
-     {
-      "categoria": "ESORDIENTI",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint (GE)"
-     },
-     {
-      "categoria": "ESORDIENTI",
-      "sesso": "M",
-      "distanza": "10 g",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "GIOVANISSIMI",
-      "sesso": "F",
-      "distanza": "0 g",
-      "tipo": "Destrezza S"
-     },
-     {
-      "categoria": "GIOVANISSIMI",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint (GE)"
-     },
-     {
-      "categoria": "GIOVANISSIMI",
-      "sesso": "F",
-      "distanza": "6 g",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "GIOVANISSIMI",
-      "sesso": "M",
-      "distanza": "0 g",
-      "tipo": "Destrezza S"
-     },
-     {
-      "categoria": "GIOVANISSIMI",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint (GE)"
-     },
-     {
-      "categoria": "GIOVANISSIMI",
-      "sesso": "M",
-      "distanza": "6 g",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 75",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 75",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 75",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 75",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 70",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 70",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 70",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 70",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 65",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 65",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 65",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 65",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 60",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 60",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 60",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 60",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 55",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 55",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 55",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 55",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 50",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 50",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 50",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 50",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 45",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 45",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 45",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 45",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 40",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 40",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 40",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 40",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 35",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 35",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 35",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 35",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 30",
-      "sesso": "F",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 30",
-      "sesso": "F",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     },
-     {
-      "categoria": "MASTER OVER 30",
-      "sesso": "M",
-      "distanza": "2 g",
-      "tipo": "Sprint"
-     },
-     {
-      "categoria": "MASTER OVER 30",
-      "sesso": "M",
-      "distanza": "2000 m",
-      "tipo": "In linea"
-     }
-    ],
-    "categorie_programma": [
-     "SENIORES",
-     "JUNIORES",
-     "ALLIEVI",
-     "RAGAZZI",
-     "RAGAZZI 12",
-     "ESORDIENTI",
-     "GIOVANISSIMI",
-     "MASTER OVER 75",
-     "MASTER OVER 70",
-     "MASTER OVER 65",
-     "MASTER OVER 60",
-     "MASTER OVER 55",
-     "MASTER OVER 50",
-     "MASTER OVER 45",
-     "MASTER OVER 40",
-     "MASTER OVER 35",
-     "MASTER OVER 30"
-    ],
-    "righe_master_amatori": [
-     "MASTER OVER 75 | F | 2 g | Sprint |",
-     "MASTER OVER 75 | F | 2000 m | In linea |",
-     "MASTER OVER 75 | M | 2 g | Sprint |",
-     "MASTER OVER 75 | M | 2000 m | In linea |",
-     "MASTER OVER 70 | F | 2 g | Sprint |",
-     "MASTER OVER 70 | F | 2000 m | In linea |",
-     "MASTER OVER 70 | M | 2 g | Sprint |",
-     "MASTER OVER 70 | M | 2000 m | In linea |",
-     "MASTER OVER 65 | F | 2 g | Sprint |",
-     "MASTER OVER 65 | F | 2000 m | In linea |",
-     "MASTER OVER 65 | M | 2 g | Sprint |",
-     "MASTER OVER 65 | M | 2000 m | In linea |",
-     "MASTER OVER 60 | F | 2 g | Sprint |",
-     "MASTER OVER 60 | F | 2000 m | In linea |",
-     "MASTER OVER 60 | M | 2 g | Sprint |",
-     "MASTER OVER 60 | M | 2000 m | In linea |",
-     "MASTER OVER 55 | F | 2 g | Sprint |",
-     "MASTER OVER 55 | F | 2000 m | In linea |",
-     "MASTER OVER 55 | M | 2 g | Sprint |",
-     "MASTER OVER 55 | M | 2000 m | In linea |",
-     "MASTER OVER 50 | F | 2 g | Sprint |",
-     "MASTER OVER 50 | F | 2000 m | In linea |",
-     "MASTER OVER 50 | M | 2 g | Sprint |",
-     "MASTER OVER 50 | M | 2000 m | In linea |",
-     "MASTER OVER 45 | F | 2 g | Sprint |",
-     "MASTER OVER 45 | F | 2000 m | In linea |",
-     "MASTER OVER 45 | M | 2 g | Sprint |",
-     "MASTER OVER 45 | M | 2000 m | In linea |",
-     "MASTER OVER 40 | F | 2 g | Sprint |",
-     "MASTER OVER 40 | F | 2000 m | In linea |",
-     "MASTER OVER 40 | M | 2 g | Sprint |",
-     "MASTER OVER 40 | M | 2000 m | In linea |",
-     "MASTER OVER 35 | F | 2 g | Sprint |",
-     "MASTER OVER 35 | F | 2000 m | In linea |",
-     "MASTER OVER 35 | M | 2 g | Sprint |",
-     "MASTER OVER 35 | M | 2000 m | In linea |",
-     "MASTER OVER 30 | F | 2 g | Sprint |",
-     "MASTER OVER 30 | F | 2000 m | In linea |",
-     "MASTER OVER 30 | M | 2 g | Sprint |",
-     "MASTER OVER 30 | M | 2000 m | In linea |",
-     "Martedì 8 Dicembre : ? G-E m/f Ritrovo ore 9 00 Inizio gare ore 9 30. ? Rag.12 Ritrovo ore 11 00 Inizio gare ore 11 30 ? PRIMI PASSI ? SKATEAMO ritrovo ore 12 30 inizio esibizione ore 13 00 ? Master m/f Ritrovo ore13 00 Inizio gare ore 13 30. ? Rag.- All.-Jun.-Sen. m/f Ritrovo ore14 00 Inizio gare o",
-     "Per le Categorie G-E-R12 utilizzeranno Numeri gara consegnati dall?organizzazione LE ISCRIZIONI SI POSSONO PAGARE CON : In Contanti o con POS sul campo gara -TRAMITE BONIFICO BANCARIO alla Società Organizzatrice entro il 5/12/2026 : Gruppo Imolese Pattinaggio Banca di Imola A.G.D. Campanella IBAN: I"
-    ],
-    "anomalie": []
-   }
+   "regolamento": null
+  },
+  {
+   "stagione": "2026/27",
+   "mese_tabella": "2027-01",
+   "data_grezza": "06/01",
+   "data_inizio": "2027-01-06",
+   "data_fine": "2027-01-06",
+   "evento_grezzo": "4° TROFEO DELLA BEFANA Attivita' non ancora autorizzata",
+   "evento": "4° TROFEO DELLA BEFANA Attivita' non ancora autorizzata",
+   "localita": "PESCARA",
+   "organizzatore": "C.SP.P.PESCARA",
+   "scadenza_iscrizioni_grezza": "31/12",
+   "scadenza_iscrizioni": "2026-12-31",
+   "termine_depennamenti_grezzo": "03/01",
+   "non_autorizzata": true,
+   "formato": "7_celle",
+   "id_manif": "",
+   "url_modulo": "",
+   "anomalie": [],
+   "regolamento": null
   },
   {
    "stagione": "2026/27",
@@ -576,6 +63,26 @@
    "scadenza_iscrizioni_grezza": "26/01",
    "scadenza_iscrizioni": "2027-01-26",
    "termine_depennamenti_grezzo": "27/01",
+   "non_autorizzata": true,
+   "formato": "7_celle",
+   "id_manif": "",
+   "url_modulo": "",
+   "anomalie": [],
+   "regolamento": null
+  },
+  {
+   "stagione": "2026/27",
+   "mese_tabella": "2027-03",
+   "data_grezza": "29/03",
+   "data_inizio": "2027-03-29",
+   "data_fine": "2027-03-29",
+   "evento_grezzo": "XX TROFEO DI PRIMAVERA Attivita' non ancora autorizzata",
+   "evento": "XX TROFEO DI PRIMAVERA Attivita' non ancora autorizzata",
+   "localita": "PADERNO D'ADDA",
+   "organizzatore": "A.S.DIL.PADERNESE",
+   "scadenza_iscrizioni_grezza": "25/03",
+   "scadenza_iscrizioni": "2027-03-25",
+   "termine_depennamenti_grezzo": "26/03",
    "non_autorizzata": true,
    "formato": "7_celle",
    "id_manif": "",
@@ -726,6 +233,26 @@
   {
    "stagione": "2026/27",
    "mese_tabella": "2027-09",
+   "data_grezza": "12/09",
+   "data_inizio": "2027-09-12",
+   "data_fine": "2027-09-12",
+   "evento_grezzo": "27. TROFEO COMINA TRIROLLER Marathon 2025/26/27 Attivita' non ancora autorizzata",
+   "evento": "27. TROFEO COMINA TRIROLLER Marathon 2025/26/27 Attivita' non ancora autorizzata",
+   "localita": "Pordenone",
+   "organizzatore": "S.CLUB COMINA",
+   "scadenza_iscrizioni_grezza": "08/09",
+   "scadenza_iscrizioni": "2027-09-08",
+   "termine_depennamenti_grezzo": "10/09",
+   "non_autorizzata": true,
+   "formato": "7_celle",
+   "id_manif": "",
+   "url_modulo": "",
+   "anomalie": [],
+   "regolamento": null
+  },
+  {
+   "stagione": "2026/27",
+   "mese_tabella": "2027-09",
    "data_grezza": "25-26/09",
    "data_inizio": "2027-09-25",
    "data_fine": "2027-09-26",
@@ -749,11 +276,10 @@
    7054,
    7403
   ],
-  "scartate": 345,
+  "scartate": 339,
   "riletti": [
    7046,
-   7047,
-   7052
+   7047
   ],
   "riletti_non_tenuti": []
  },
@@ -2123,6 +1649,989 @@
    "anomalie": []
   },
   {
+   "id_manif": "7108",
+   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7108",
+   "scaricata": true,
+   "codifica": "cp1252",
+   "denominazione": "4° TROFEO DELLA BEFANA",
+   "dal": "2027-01-06",
+   "al": "2027-01-06",
+   "dal_grezzo": "06/01/27 - 06/01/27",
+   "categoria_manifestazione": "B",
+   "disciplina": "pista",
+   "societa": "C.SP.P.PESCARA",
+   "campo_gara": "Pista mt 175 con curve sopraelevate e fondo vesmaco, Via Maestri del Lavoro. CAP della localit 65125.",
+   "orario_inizio": "9:00",
+   "iscrizioni_entro": "2026-12-31",
+   "righe_programma": [
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "5000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "5000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "100 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "800 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "100 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "800 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "100 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "600 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "100 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "600 m",
+     "tipo": "In linea"
+    }
+   ],
+   "categorie_programma": [
+    "ALLIEVI",
+    "RAGAZZI",
+    "RAGAZZI 12",
+    "ESORDIENTI",
+    "GIOVANISSIMI"
+   ],
+   "righe_master_amatori": [],
+   "anomalie": []
+  },
+  {
+   "id_manif": "7109",
+   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7109",
+   "scaricata": true,
+   "codifica": "cp1252",
+   "denominazione": "27. TROFEO COMINA TRIROLLER Marathon 2025/26/27",
+   "dal": "2027-09-12",
+   "al": "2027-09-12",
+   "dal_grezzo": "12/09/27 - 12/09/27",
+   "categoria_manifestazione": "A",
+   "disciplina": "strada",
+   "societa": "S.CLUB COMINA",
+   "campo_gara": "Circuito stradale chiuso al traffico di 42 km con partenza da Pordenone passaggio per Cordenons San Quirino Aviano. Roveredo in Piano e arrivo a Pordenone. Manto stradale in grana fine nuovo nell'80% del percorso., Via San Valentino. CAP della localit 33170.",
+   "orario_inizio": "9.00",
+   "iscrizioni_entro": "2027-09-08",
+   "righe_programma": [
+    {
+     "categoria": "SENIORES",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "SENIORES",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "JUNIORES",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "JUNIORES",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "21000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "21000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 75",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 75",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 70",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 70",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 65",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 65",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 60",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 60",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 55",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 55",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 50",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 50",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 45",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 45",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 40",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 40",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 35",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 35",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 30",
+     "sesso": "F",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "MASTER OVER 30",
+     "sesso": "M",
+     "distanza": "42000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "AMATORI 2",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "AMATORI 2",
+     "sesso": "F",
+     "distanza": "21000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "AMATORI 2",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "AMATORI 2",
+     "sesso": "M",
+     "distanza": "21000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "AMATORI 1",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "AMATORI 1",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "PRIMI PASSI",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "PRIMI PASSI",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "In linea"
+    }
+   ],
+   "categorie_programma": [
+    "SENIORES",
+    "JUNIORES",
+    "ALLIEVI",
+    "RAGAZZI",
+    "RAGAZZI 12",
+    "ESORDIENTI",
+    "GIOVANISSIMI",
+    "MASTER OVER 75",
+    "MASTER OVER 70",
+    "MASTER OVER 65",
+    "MASTER OVER 60",
+    "MASTER OVER 55",
+    "MASTER OVER 50",
+    "MASTER OVER 45",
+    "MASTER OVER 40",
+    "MASTER OVER 35",
+    "MASTER OVER 30",
+    "AMATORI 2",
+    "AMATORI 1",
+    "PRIMI PASSI"
+   ],
+   "righe_master_amatori": [
+    "MASTER OVER 75 | F | 42000 m | In linea |",
+    "MASTER OVER 75 | M | 42000 m | In linea |",
+    "MASTER OVER 70 | F | 42000 m | In linea |",
+    "MASTER OVER 70 | M | 42000 m | In linea |",
+    "MASTER OVER 65 | F | 42000 m | In linea |",
+    "MASTER OVER 65 | M | 42000 m | In linea |",
+    "MASTER OVER 60 | F | 42000 m | In linea |",
+    "MASTER OVER 60 | M | 42000 m | In linea |",
+    "MASTER OVER 55 | F | 42000 m | In linea |",
+    "MASTER OVER 55 | M | 42000 m | In linea |",
+    "MASTER OVER 50 | F | 42000 m | In linea |",
+    "MASTER OVER 50 | M | 42000 m | In linea |",
+    "MASTER OVER 45 | F | 42000 m | In linea |",
+    "MASTER OVER 45 | M | 42000 m | In linea |",
+    "MASTER OVER 40 | F | 42000 m | In linea |",
+    "MASTER OVER 40 | M | 42000 m | In linea |",
+    "MASTER OVER 35 | F | 42000 m | In linea |",
+    "MASTER OVER 35 | M | 42000 m | In linea |",
+    "MASTER OVER 30 | F | 42000 m | In linea |",
+    "MASTER OVER 30 | M | 42000 m | In linea |",
+    "AMATORI 2 | F | 3000 m | In linea |",
+    "AMATORI 2 | F | 21000 m | In linea |",
+    "AMATORI 2 | M | 3000 m | In linea |",
+    "AMATORI 2 | M | 21000 m | In linea |",
+    "AMATORI 1 | F | 3000 m | In linea |",
+    "AMATORI 1 | M | 3000 m | In linea |",
+    "Il programma di massima prevede l'accoglienza atleti e consegna pettorali presso il Pattinodromo di Pordenone in via Interna dalle ore 14.00 dell'11/09. Breafing (aperitivo) e info sulla gara ore 18.00 dell'11/09. Partenza Maratona da Pordenone ore 9.00. Partenza Mezza Maratona da Aviano ore 9.30 ci",
+    "Quota iscrizione Allievi e Amatori euro 25 00 Quota iscrizione Mini Roller M. Euro 5 00 Dettagli della gara saranno dati in un secondo momento. Quanti non potranno ritirare i pettorali il giorno 11 dovranno delegare altra società/atleta al ritiro. Pacco gara per tutti gli atleti Maratona e Mezza Mar"
+   ],
+   "anomalie": []
+  },
+  {
+   "id_manif": "7110",
+   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7110",
+   "scaricata": true,
+   "codifica": "utf-8",
+   "denominazione": "41. Memorial Arturo Ponzetti",
+   "dal": "2027-05-02",
+   "al": "2027-05-02",
+   "dal_grezzo": "02/05/27 - 02/05/27",
+   "categoria_manifestazione": "A",
+   "disciplina": "pista",
+   "societa": "SKATING C.ROVIGO",
+   "campo_gara": "Pattinodromo delle Rose - Pista sopraelevata metri 200 x 6 metri; pista piana 20x40. Resinatura Atp Roller, Rovigo - Via Muratori. CAP della localit 45100.",
+   "orario_inizio": "9.30",
+   "iscrizioni_entro": "2027-04-26",
+   "righe_programma": [
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "5000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "5000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "300 g",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "300 g",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "300 g",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "2000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "300 g",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "2000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "Destrezza 1"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "10 g",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "Destrezza 1"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "10 g",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "Destrezza 1"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "8 g",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "Destrezza 1"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "8 g",
+     "tipo": "In linea"
+    }
+   ],
+   "categorie_programma": [
+    "ALLIEVI",
+    "RAGAZZI",
+    "RAGAZZI 12",
+    "ESORDIENTI",
+    "GIOVANISSIMI"
+   ],
+   "righe_master_amatori": [],
+   "anomalie": []
+  },
+  {
+   "id_manif": "7111",
+   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7111",
+   "scaricata": true,
+   "codifica": "cp1252",
+   "denominazione": "XX TROFEO DI PRIMAVERA",
+   "dal": "2027-03-29",
+   "al": "2027-03-29",
+   "dal_grezzo": "29/03/27 - 29/03/27",
+   "categoria_manifestazione": "B",
+   "disciplina": "strada",
+   "societa": "A.S.DIL.PADERNESE",
+   "campo_gara": "Circuito stradale in mescola di asfalto extrafine. Lunghezza 290m - Larghezza 7.50m. Illuminazione a giorno. Sito in via Airoldi 22 - Paderno d'Adda - (LC). CAP della localita' 23877. Centro Sportivo Comunale \"E. Bearzot\", via Airoldi 22 - Paderno d'Adda - (LC). CAP della localit 23877.",
+   "orario_inizio": "8.30",
+   "iscrizioni_entro": "2027-03-25",
+   "righe_programma": [
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "5000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "5000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "2000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "2000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "200 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "1500 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "200 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "1500 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "200 m",
+     "tipo": "Sprint (GE)"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "1000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "200 m",
+     "tipo": "Sprint (GE)"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "1000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "60 m",
+     "tipo": "Sprint in corsia"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "600 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "60 m",
+     "tipo": "Sprint in corsia"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "600 m",
+     "tipo": "In linea"
+    }
+   ],
+   "categorie_programma": [
+    "ALLIEVI",
+    "RAGAZZI",
+    "RAGAZZI 12",
+    "ESORDIENTI",
+    "GIOVANISSIMI"
+   ],
+   "righe_master_amatori": [],
+   "anomalie": []
+  },
+  {
+   "id_manif": "7113",
+   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7113",
+   "scaricata": true,
+   "codifica": "cp1252",
+   "denominazione": "XXVI TROFEO LA TORR",
+   "dal": "2027-06-06",
+   "al": "2027-06-06",
+   "dal_grezzo": "06/06/27 - 06/06/27",
+   "categoria_manifestazione": "B",
+   "disciplina": "strada",
+   "societa": "ROTELL.ROSEDA MERATE",
+   "campo_gara": "Anello mt. 250x7 con curve simmetriche fondo Mapei, Via Matteotti 65 - Merate. CAP della localit 23807.",
+   "orario_inizio": "9.00",
+   "iscrizioni_entro": "2027-06-02",
+   "righe_programma": [
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "10000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "500 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "10000 m",
+     "tipo": "Eliminazione"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "3000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "300 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "3000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "200 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "2000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "200 m",
+     "tipo": "Sprint"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "2000 m",
+     "tipo": "punti"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "50 m",
+     "tipo": "Sprint in corsia"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "200 m",
+     "tipo": "Sprint (GE)"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "1000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "50 m",
+     "tipo": "Sprint in corsia"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "200 m",
+     "tipo": "Sprint (GE)"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "1000 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "50 m",
+     "tipo": "Sprint in corsia"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "150 m",
+     "tipo": "Sprint (GE)"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "600 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "50 m",
+     "tipo": "Sprint in corsia"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "150 m",
+     "tipo": "Sprint (GE)"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "600 m",
+     "tipo": "In linea"
+    }
+   ],
+   "categorie_programma": [
+    "ALLIEVI",
+    "RAGAZZI",
+    "RAGAZZI 12",
+    "ESORDIENTI",
+    "GIOVANISSIMI"
+   ],
+   "righe_master_amatori": [],
+   "anomalie": []
+  },
+  {
+   "id_manif": "7114",
+   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7114",
+   "scaricata": true,
+   "codifica": "cp1252",
+   "denominazione": "XX Trofeo Per la vita con l'AVIS",
+   "dal": "2027-07-17",
+   "al": "2027-07-18",
+   "dal_grezzo": "17/07/27 - 18/07/27",
+   "categoria_manifestazione": "B",
+   "disciplina": "pista",
+   "societa": "SKATING C.PERTICHESE",
+   "campo_gara": "pista con curve sopraelevate mt . 200 pista piana mt 25X50 resina Vesmaco, Pattinodromo comunale Via Zuanon San Giorgio delle Pertiche. CAP della localit 35010.",
+   "orario_inizio": "16.30",
+   "iscrizioni_entro": "2027-07-14",
+   "righe_programma": [
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "2 g",
+     "tipo": "Destrezza S"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "2 g",
+     "tipo": "Destrezza S"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "2 g",
+     "tipo": "Destrezza S"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "2 g",
+     "tipo": "Destrezza S"
+    }
+   ],
+   "categorie_programma": [
+    "ESORDIENTI",
+    "GIOVANISSIMI"
+   ],
+   "righe_master_amatori": [],
+   "anomalie": []
+  },
+  {
    "id_manif": "7046",
    "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7046",
    "scaricata": true,
@@ -3076,371 +3585,6 @@
     "MASTER OVER 30 | M | 3000 m | In linea |",
     "I numeri gara potranno essere ritirati nel pomeriggio del 30 gennaioo e la mattina del 31. Il costo di iscrizione va assolto tramite bonifico bancario istantaneo. Dovrà essere accreditato in conto entro il 26 gennaio inviando ricevuta di pagamento tramite email a cpgaaq@virgilio.it- Conto corrente 1"
    ],
-   "anomalie": []
-  },
-  {
-   "id_manif": "7052",
-   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7052",
-   "scaricata": true,
-   "codifica": "cp1252",
-   "denominazione": "4° TROFEO NAZIONALE CITTÃ DI PESCARA",
-   "dal": "2026-11-28",
-   "al": "2026-11-29",
-   "dal_grezzo": "28/11/26 - 29/11/26",
-   "categoria_manifestazione": "B",
-   "disciplina": "pista",
-   "societa": "C.SP.P.PESCARA",
-   "campo_gara": "Pista mt 175 con curve sopraelevate e fondo vesmaco, Via Maestri del Lavoro. CAP della localit 65125.",
-   "orario_inizio": "9:00",
-   "iscrizioni_entro": "2026-11-20",
-   "righe_programma": [
-    {
-     "categoria": "SENIORES",
-     "sesso": "F",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "F",
-     "distanza": "500 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "F",
-     "distanza": "5000 m",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "F",
-     "distanza": "8000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "M",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "M",
-     "distanza": "500 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "M",
-     "distanza": "5000 m",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "M",
-     "distanza": "8000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "F",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "F",
-     "distanza": "500 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "F",
-     "distanza": "5000 m",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "F",
-     "distanza": "8000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "M",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "M",
-     "distanza": "500 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "M",
-     "distanza": "5000 m",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "M",
-     "distanza": "8000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "F",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "F",
-     "distanza": "500 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "F",
-     "distanza": "3000 m",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "F",
-     "distanza": "5000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "M",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "M",
-     "distanza": "500 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "M",
-     "distanza": "3000 m",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "M",
-     "distanza": "5000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "F",
-     "distanza": "12 g",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "F",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "F",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "F",
-     "distanza": "3000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "M",
-     "distanza": "12 g",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "M",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "M",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "M",
-     "distanza": "3000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "F",
-     "distanza": "12 g",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "F",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "F",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "F",
-     "distanza": "3000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "M",
-     "distanza": "12 g",
-     "tipo": "punti"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "M",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "M",
-     "distanza": "300 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "M",
-     "distanza": "3000 m",
-     "tipo": "Eliminazione"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "F",
-     "distanza": "40 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "F",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "F",
-     "distanza": "400 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "F",
-     "distanza": "800 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "M",
-     "distanza": "40 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "M",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "M",
-     "distanza": "400 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "M",
-     "distanza": "800 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "F",
-     "distanza": "40 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "F",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "F",
-     "distanza": "300 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "F",
-     "distanza": "600 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "M",
-     "distanza": "40 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "M",
-     "distanza": "200 m",
-     "tipo": "Sprint"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "M",
-     "distanza": "300 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "M",
-     "distanza": "600 m",
-     "tipo": "In linea"
-    }
-   ],
-   "categorie_programma": [
-    "SENIORES",
-    "JUNIORES",
-    "ALLIEVI",
-    "RAGAZZI",
-    "RAGAZZI 12",
-    "ESORDIENTI",
-    "GIOVANISSIMI"
-   ],
-   "righe_master_amatori": [],
    "anomalie": []
   }
  ]

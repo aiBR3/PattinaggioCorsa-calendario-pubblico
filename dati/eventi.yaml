@@ -1461,6 +1461,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Lo stesso giorno la fonte ha due pattinate 'Befane': la città è stata aggiunta al nome per distinguerle."
 
+- id: 2027-01-06-pescara-trofeo-befana
+  nome: "4° Trofeo della Befana"
+  nome_fonte: "4° TROFEO DELLA BEFANA"
+  data_inizio: 2027-01-06
+  data_fine: 2027-01-06
+  luogo: "Pescara"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "C.SP.P.PESCARA"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7108"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2026-12-31
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-13
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7108
+      letto_il: 2026-12-13
+  verificato_il: 2026-12-13
+  prova: "Regolamento di gara id_manif 7108, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria B su pista. Campo di gara: Pista mt 175 con curve sopraelevate e fondo vesmaco, Via Maestri del Lavoro."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
 - id: 2027-01-23-pattinata-anni-80
   nome: "Pattinata anni 80"
   nome_fonte: "Pattinata anni 80"
@@ -1629,6 +1654,31 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
+
+- id: 2027-03-29-paderno-dadda-trofeo-primavera
+  nome: "XX Trofeo di Primavera"
+  nome_fonte: "XX TROFEO DI PRIMAVERA"
+  data_inizio: 2027-03-29
+  data_fine: 2027-03-29
+  luogo: "Paderno d'Adda"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "A.S.DIL.PADERNESE"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7111"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-03-25
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-13
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7111
+      letto_il: 2026-12-13
+  verificato_il: 2026-12-13
+  prova: "Regolamento di gara id_manif 7111, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria B su strada. Campo di gara: Circuito stradale in mescola di asfalto extrafine. Lunghezza 290m - Larghezza 7.50m. Illuminazione a giorno. Sito in via Airoldi 22 - Paderno d'Adda - (LC). CAP della localita' 23877. Centro Sportivo Comunale \"E. Bearzot…"
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
 
 - id: 2027-03-29-pattinata-pasquetta-mare
   nome: "Pattinata – Pasquetta al Mare"
@@ -2787,6 +2837,31 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
+
+- id: 2027-09-12-pordenone-trofeo-comina-triroller-marathon
+  nome: "27° Trofeo Comina Triroller Marathon 2025/26/27"
+  nome_fonte: "27. TROFEO COMINA TRIROLLER Marathon 2025/26/27"
+  data_inizio: 2027-09-12
+  data_fine: 2027-09-12
+  luogo: "Pordenone"
+  paese: IT
+  tipo: gara
+  categorie: ["master", "amatori"]
+  distanze: ["42000 m in linea", "3000 m in linea", "21000 m in linea"]
+  organizzatore: "S.CLUB Comina"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7109"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-09-08
+  stato: non_autorizzato
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-13
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7109
+      letto_il: 2026-12-13
+  verificato_il: 2026-12-13
+  prova: "Regolamento di gara id_manif 7109, art. 10 'Programma gare': righe 'MASTER OVER 75 | F | 42000 m | In linea'; 'MASTER OVER 75 | M | 42000 m | In linea' e seguenti. Categorie elencate: MASTER OVER 75, MASTER OVER 70, MASTER OVER 65, MASTER OVER 60, MASTER OVER 55, MASTER OVER 50, MASTER OVER 45, MASTER OVER 40, MASTER OVER 35, MASTER OVER 30, AMATORI 2, AMATORI 1."
+  note: "Manifestazione di categoria A su strada. Campo di gara: Circuito stradale chiuso al traffico di 42 km con partenza da Pordenone passaggio per Cordenons San Quirino Aviano. Roveredo in Piano e arrivo a Pordenone. Manto stradale in grana fine nuovo nell'80% del percorso., Via S…"
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata' (il regolamento esiste già)."
 
 - id: 2027-09-19-pattinata-caorle
   nome: "Pattinata – Caorle"
