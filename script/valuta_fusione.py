@@ -504,12 +504,30 @@ def criterio_interventi(interventi_commenti: list[str], revisioni: list[dict], c
     return Criterio(nome, True, f"nessuno; {testi_controllati} {'testo mai modificato' if testi_controllati == 1 else 'testi mai modificati'}")
 
 
-def criterio_controlli(esito: tuple[bool, str] | None, motivo_non_provati: str) -> Criterio:
+def criterio_controlli(esito: tuple[bool, str] | None, motivo_non_rifatti: str) -> Criterio:
     nome = "Controlli di `script/verifica.py` con gli script di main"
     if esito is None:
-        return Criterio(nome, None, f"non provati: {motivo_non_provati}")
+        return Criterio(nome, None, f"non rifatti: {motivo_non_rifatti}")
     riuscito, riga = esito
     return Criterio(nome, riuscito, pulisci(riga, 200))
+
+
+def motivo_controlli_non_rifatti(primi: list[Criterio]) -> str:
+    """Perché i controlli non si rifanno: i criteri tra i primi tre che non sono passati, per nome; il dettaglio sta già nella loro riga del commento."""
+    if not primi:
+        raise ValueError("motivo_controlli_non_rifatti: nessun criterio ricevuto")
+
+    def nomi(criteri: list[Criterio]) -> str:
+        virgolettati = [f"«{criterio.nome}»" for criterio in criteri]
+        return virgolettati[0] if len(virgolettati) == 1 else ", ".join(virgolettati[:-1]) + " e " + virgolettati[-1]
+
+    falliti = [criterio for criterio in primi if criterio.riuscito is False]
+    if falliti:
+        return ("non riuscito " if len(falliti) == 1 else "non riusciti ") + nomi(falliti)
+    non_provati = [criterio for criterio in primi if criterio.riuscito is None]
+    if non_provati:
+        return ("non provato " if len(non_provati) == 1 else "non provati ") + nomi(non_provati)
+    raise ValueError("motivo_controlli_non_rifatti: i primi criteri sono tutti passati, i controlli andavano rifatti")
 
 
 # ---------- commento ----------
@@ -683,11 +701,12 @@ def valuta_pr(api, git: Git, repository: str, numero: int, sha_main: str, eccezi
         criterio_tempi(testi, push, sha_pr, automazione) if tipo else Criterio("Testo dell'agente dopo l'ultimo push", None, "non provato: non è il ramo di un'automazione"),
         criterio_interventi(interventi, revisioni, commenti_revisione, push, proprietario, interventi_testi, testi_non_provati, len(da_controllare)),
     ]
-    if criterio_ramo.riuscito and criteri[1].riuscito and criteri[2].riuscito:
+    primi = criteri[:3]
+    if all(criterio.riuscito is True for criterio in primi):
         esito = git.prova_controlli(sha_main, unione) if prova else (True, "Verifica riuscita: (non eseguita nelle prove)")
         criteri.append(criterio_controlli(esito, ""))
     else:
-        criteri.append(criterio_controlli(None, "la PR non è di un'automazione, non si unisce a main o tocca file che non sono dati"))
+        criteri.append(criterio_controlli(None, motivo_controlli_non_rifatti(primi)))
     return criteri, sha_pr
 
 
