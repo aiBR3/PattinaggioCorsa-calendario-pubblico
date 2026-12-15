@@ -1,0 +1,60 @@
+# Esito delle attività pianificate: ogni attività pianificata (arricchimento, rilettura, scoperta) lo avvia alla fine, anche quando si ferma prima, con `python3 script/segnala_guasti.py esito`. Il titolo dell'esecuzione dice quale attività, quale giorno e com'è finita: `controlla` lo cerca, così un'attività che non è partita o non è arrivata alla fine apre la issue del suo guasto. Come funziona: script/LEGGIMI.md, "Avvisi dei guasti".
+#
+# Quando: solo quando lo avvia un agente (o qualcuno a mano, da "Actions → Run workflow"), mai a orario: GitHub spegne per inattività solo i workflow a orario, quindi non serve il job `mantieni_attivo` di raccolta.yml.
+# Cosa: controlla i dati ricevuti con lo script e li scrive nel riassunto dell'esecuzione. Non scrive nel repository, non apre issue e non tocca le PR. Le notifiche di GitHub sulle esecuzioni vanno a chi le avvia, non al proprietario.
+
+name: Esito delle attività pianificate
+run-name: "${{ inputs.tipo }} del ${{ inputs.data }} — ${{ inputs.esito }}: ${{ inputs.riga }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "Attività pianificata"
+        required: true
+        type: choice
+        options:
+          - arricchimento
+          - rilettura
+          - scoperta
+      data:
+        description: "Giorno dell'esecuzione, in UTC (AAAA-MM-GG)"
+        required: true
+        type: string
+      esito:
+        description: "Com'è finita"
+        required: true
+        type: choice
+        options:
+          - completata
+          - nessun giro
+          - bloccata
+      riga:
+        description: "In una riga: i numeri e il link alla PR, oppure dove si è fermata (niente nomi di persone)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  registra:
+    name: Registra l'esito
+    # Solo da main: `controlla` conta solo le esecuzioni avviate da main.
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v6
+
+      # I dati arrivano allo script come variabili d'ambiente e mai dentro il comando, così un testo non diventa un comando della shell. Lo script usa solo la libreria standard: basta il Python della macchina.
+      - name: Controlla e riassume l'esito
+        env:
+          TIPO: ${{ inputs.tipo }}
+          DATA: ${{ inputs.data }}
+          ESITO: ${{ inputs.esito }}
+          RIGA: ${{ inputs.riga }}
+        run: |
+          set -euo pipefail
+          python3 script/segnala_guasti.py riassumi-esito --tipo "${TIPO}" --data "${DATA}" --esito "${ESITO}" --riga "${RIGA}" >> "$GITHUB_STEP_SUMMARY"
