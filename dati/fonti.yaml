@@ -22,9 +22,9 @@
   frequenza: stagionale
   copre: [gare]
   affidabilita: organizzatore
-  stato: da_verificare
-  note: "Letta il 2026-11-17 la circolare 2026 (PDF in aics.it/wp-content/uploads, trovato con la ricerca web 'AICS pattinaggio corsa circuito nazionale'; la home di aics.it non ha un link al settore): 'Circuito Nazionale di Gare a Tappe di Pattinaggio Corsa su Strada', 1ª tappa a Verolavecchia (BS) il 07/06/2026; nel 2023 una tappa era a Lumezzane (BS). Ammette società AICS, FISR e di altri Enti di promozione. Categorie da Giovanissimi a Senior, promozionali e agonisti; nessuna categoria Master. 'Amatori' c'è, ma è 'preagonismo per Amatori tutte le categorie (4 anni ai 50)': 60 m e un giro di pista non competitivo, con medaglia per tutti. In perimetro per la lettera, poco interessante per un amatore adulto: bassa priorità. Si legge una volta a stagione con una ricerca web, non c'è una pagina indice. Le circolari contengono IBAN e nomi di persone: non si copiano (regola 9)."
-  ultimo_controllo: 2026-11-17
+  stato: scartata
+  note: "Scartata il 2026-12-15 su decisione del proprietario: non ha una pagina che la scoperta possa aprire (la home non porta al settore e le circolari si trovano solo con una ricerca web) e non ha categorie Master; la sua 'Amatori' è un'attività promozionale di 60 m e un giro di pista, non competitiva. Letta il 2026-11-17 la circolare 2026 (PDF in aics.it/wp-content/uploads, trovato con la ricerca web 'AICS pattinaggio corsa circuito nazionale'; la home di aics.it non ha un link al settore): 'Circuito Nazionale di Gare a Tappe di Pattinaggio Corsa su Strada', 1ª tappa a Verolavecchia (BS) il 07/06/2026; nel 2023 una tappa era a Lumezzane (BS). Ammette società AICS, FISR e di altri Enti di promozione. Categorie da Giovanissimi a Senior, promozionali e agonisti; nessuna categoria Master. 'Amatori' c'è, ma è 'preagonismo per Amatori tutte le categorie (4 anni ai 50)': 60 m e un giro di pista non competitivo, con medaglia per tutti. In perimetro per la lettera, poco interessante per un amatore adulto: bassa priorità. Si legge una volta a stagione con una ricerca web, non c'è una pagina indice. Le circolari contengono IBAN e nomi di persone: non si copiano (regola 9)."
+  ultimo_controllo: 2026-12-15
 
 - id: driv-speedskating
   nome: "DRIV (Germania) — speedskating, calendario delle gare"
@@ -214,9 +214,9 @@
   frequenza: stagionale
   copre: [gare]
   affidabilita: organizzatore
-  stato: da_verificare
-  note: "Trovata dalla scoperta il 2026-12-08. Calendario dell'organizzatore dello Spreewaldmarathon (Burg) e del Lausitz-Marathon (Klettwitz), che hanno le gare sui pattini già nel calendario (2027-04-24-burg-spreewaldmarathon-skate-marathon, 2027-05-08-klettwitz-lausitz-marathon-skate-marathon). La pagina 'Unsere Höhepunkte 2027' elenca date e luoghi delle sei manifestazioni dell'anno (Frostwiesen-Lauf 23-24/01, Schneeglöckchenlauf 19-21/03, Spreewaldmarathon 22-25/04, Lausitz-Marathon 08/05, Weinlauf 12/06, Lausitzer Seenland 100 03-04/07) e linka le pagine di iscrizione (anmeldung/anm.php?N=…), ma non dice quali hanno la gara sui pattini: quello sta sui siti dei singoli eventi. Dalla shell si legge (200). Serve ad accorgersi di una data che cambia; Seenland 100 2027 non ha gare sui pattini (voce escluso)."
-  ultimo_controllo: 2026-12-08
+  stato: scartata
+  note: "Scartata il 2026-12-15 su decisione del proprietario: la pagina non nomina mai i pattini e alle sei manifestazioni dell'organizzatore aggiunge un calendario regionale di gare di corsa di altri organizzatori. Le due gare sui pattini sono già in calendario e la rilettura riapre le loro pagine; le edizioni successive le elenca il feed di speedskating-events (Spreewald dal 2025 al 2027, Lausitz nel 2025 e nel 2026, letto il 2026-12-15). Da attiva la scoperta la aprirebbe a ogni giro, perché nessuna voce usa il suo dominio. Il 2026-12-15 dalla shell rispondeva 200 e non aveva un robots.txt (404). Trovata dalla scoperta il 2026-12-08. Calendario dell'organizzatore dello Spreewaldmarathon (Burg) e del Lausitz-Marathon (Klettwitz), che hanno le gare sui pattini già nel calendario (2027-04-24-burg-spreewaldmarathon-skate-marathon, 2027-05-08-klettwitz-lausitz-marathon-skate-marathon). La pagina 'Unsere Höhepunkte 2027' elenca date e luoghi delle sei manifestazioni dell'anno (Frostwiesen-Lauf 23-24/01, Schneeglöckchenlauf 19-21/03, Spreewaldmarathon 22-25/04, Lausitz-Marathon 08/05, Weinlauf 12/06, Lausitzer Seenland 100 03-04/07) e linka le pagine di iscrizione (anmeldung/anm.php?N=…), ma non dice quali hanno la gara sui pattini: quello sta sui siti dei singoli eventi. Dalla shell si legge (200). Serve ad accorgersi di una data che cambia; Seenland 100 2027 non ha gare sui pattini (voce escluso)."
+  ultimo_controllo: 2026-12-15
 
 - id: madroller-madeira
   nome: "Madeira Roller Skate (MadRoller) — programma del torneo"
@@ -226,9 +226,9 @@
   frequenza: stagionale
   copre: [gare]
   affidabilita: organizzatore
-  stato: da_verificare
-  note: "Trovata dalla scoperta il 2026-12-10 (pista da speedskating-events). Sito ufficiale del torneo di velocità di Madeira, a marzo, con tre gare in quattro giorni: Biosfera Roller Skate a Faial (Santana), Calheta Roller Skate a Prazeres e Maratona Internacional da Madeira em Patins a Funchal. La pagina del programma dà giorno per giorno orari, gare e categorie; ogni gara ha la sua pagina (/biosfera-roller-skate/, /calheta-roller-skate/, /maratona-internacional-da-madeira-em-patins/); /inscricoes/ dà quote e pacchetti. Si legge dalla shell (200). Letta il 2026-12-10: edizione 2027 dall'11 al 14 marzo; Masters (+30) nella gara a punti di 3 km del Biosfera (12/03), nelle finali a eliminazione della Calheta (5 km, 13/03: li nomina solo il programma, non la pagina della gara, che ha anche un 'Roller Fest' per principianti) e nella maratona di Funchal (14/03); la pagina delle iscrizioni era ancora del 2026 e nessuna pagina diceva chi può iscriversi."
-  ultimo_controllo: 2026-12-10
+  stato: attiva
+  note: "Attivata il 2026-12-15 su decisione del proprietario: è la pagina dell'organizzatore, il robots.txt non vieta nulla e dalla shell risponde 200 (anche il 2026-12-15). Le tre gare sono anche nel feed di speedskating-events, che linka le loro pagine. Trovata dalla scoperta il 2026-12-10 (pista da speedskating-events). Sito ufficiale del torneo di velocità di Madeira, a marzo, con tre gare in quattro giorni: Biosfera Roller Skate a Faial (Santana), Calheta Roller Skate a Prazeres e Maratona Internacional da Madeira em Patins a Funchal. La pagina del programma dà giorno per giorno orari, gare e categorie; ogni gara ha la sua pagina (/biosfera-roller-skate/, /calheta-roller-skate/, /maratona-internacional-da-madeira-em-patins/); /inscricoes/ dà quote e pacchetti. Si legge dalla shell (200). Letta il 2026-12-10: edizione 2027 dall'11 al 14 marzo; Masters (+30) nella gara a punti di 3 km del Biosfera (12/03), nelle finali a eliminazione della Calheta (5 km, 13/03: li nomina solo il programma, non la pagina della gara, che ha anche un 'Roller Fest' per principianti) e nella maratona di Funchal (14/03); la pagina delle iscrizioni era ancora del 2026 e nessuna pagina diceva chi può iscriversi."
+  ultimo_controllo: 2026-12-15
 
 - id: pattiniamolitalia-eventi
   nome: "Pattiniamo l'Italia — eventi"
@@ -370,9 +370,9 @@
   frequenza: mensile
   copre: [gare]
   affidabilita: aggregatore
-  stato: da_verificare
-  note: "Letta il 2026-11-17: piattaforma di gestione delle gare e dei risultati usata da organizzatori tedeschi; la home elenca i prossimi eventi (per il 2027: arena geisingen international 15-18/04, summer cup 10/07, Löwen-Cup Finale 16-17/10) e le serie (Bayern Inline Cup, Inline-Löwen-Cup). Sono soprattutto gare su pista per i giovani; tra le passate c'è 'arena geisingen masters 2026' (23/10). Ogni evento ha una pagina con i documenti dell'organizzatore. Bassa priorità: utile per i Master tedeschi su pista, non per le maratone."
-  ultimo_controllo: 2026-11-17
+  stato: scartata
+  note: "Scartata il 2026-12-15 su decisione del proprietario: è un aggregatore, che non si attiva come fonte (appunti/compiti-del-proprietario.md, «Attivare una fonte»), e i suoi eventi stanno nel feed di speedskating-events, curato dallo stesso autore e già attivo. Letta il 2026-11-17: piattaforma di gestione delle gare e dei risultati usata da organizzatori tedeschi; la home elenca i prossimi eventi (per il 2027: arena geisingen international 15-18/04, summer cup 10/07, Löwen-Cup Finale 16-17/10) e le serie (Bayern Inline Cup, Inline-Löwen-Cup). Sono soprattutto gare su pista per i giovani; tra le passate c'è 'arena geisingen masters 2026' (23/10). Ogni evento ha una pagina con i documenti dell'organizzatore. Bassa priorità: utile per i Master tedeschi su pista, non per le maratone."
+  ultimo_controllo: 2026-12-15
 
 - id: speedskating-events
   nome: "Speedskating Events — calendario europeo delle gare di velocità (feed ICS)"
