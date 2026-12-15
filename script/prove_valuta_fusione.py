@@ -9,7 +9,7 @@ Non usa la rete e non tocca GitHub: le funzioni dello script ricevono un'API fin
   - la sezione dei dubbi di ogni testo dell'agente dice soltanto «Nessuno.», e l'ultimo testo è dopo l'ultimo push;
   - un commento, una revisione o un push del proprietario, o un commento dell'account di Claude che non è un rapporto, bastano a dire no; i commenti di chi viene da fuori non contano;
   - basta a dire no anche il testo della PR o un rapporto dell'agente modificato dopo essere stato scritto (domanda GraphQL); se la domanda non riesce o la risposta non torna, il criterio non è provato e la risposta è no;
-  - i controlli si rifanno con gli script di main, sui soli file di dati dell'unione;
+  - i controlli si rifanno con gli script di main, sui soli file di dati dell'unione; quando non si rifanno, il commento nomina il criterio che non è passato;
   - un commento per PR, aggiornato solo quando cambia; senza --scrivi nulla viene scritto; nel commento non passano menzioni né marcatori HTML.
 
 Uso:
@@ -295,6 +295,17 @@ def prove_commento() -> None:
     verifica("commento: un criterio non provato vale no", testo.startswith("## Fusione automatica: no"))
     testo = vf.componi_commento([vf.Criterio("A", False, "@aiBR3 <!-- x --> riga\nnuova")], "1" * 40, "2" * 40)
     verifica("commento: niente menzioni, marcatori HTML né righe in più nei motivi", "@" not in testo and "<!-- x" not in testo and "riga nuova" in testo)
+    ramo, unione, file = vf.Criterio("Ramo", True, "ok"), vf.Criterio("Unione", False, "conflitti"), vf.Criterio("File", None, "non provato")
+    verifica("controlli non rifatti: nominano solo il criterio non riuscito, non quello non provato per causa sua", vf.motivo_controlli_non_rifatti([ramo, unione, file]) == "non riuscito «Unione»")
+    verifica("controlli non rifatti: più criteri non riusciti, al plurale e in ordine", vf.motivo_controlli_non_rifatti([vf.Criterio("Ramo", False, "x"), unione, vf.Criterio("File", False, "y")]) == "non riusciti «Ramo», «Unione» e «File»")
+    verifica("controlli non rifatti: senza criteri non riusciti nominano quelli non provati", vf.motivo_controlli_non_rifatti([ramo, vf.Criterio("Unione", True, "ok"), file]) == "non provato «File»")
+    for nome, primi in (("nessun criterio", []), ("tutti passati", [ramo, vf.Criterio("Unione", True, "ok"), vf.Criterio("File", True, "ok")])):
+        try:
+            vf.motivo_controlli_non_rifatti(primi)
+            fermato = False
+        except ValueError:
+            fermato = True
+        verifica(f"controlli non rifatti: {nome} è un ingresso sbagliato e ferma lo script", fermato)
 
 
 # ---------- prove su un repository git costruito ----------
@@ -436,6 +447,7 @@ def prove_con_git() -> None:
         criteri, _ = vf.valuta_pr(api_script, oggetto_git, REPO, 7, sha_main, ["dati/eventi.yaml", "dati/fisr_raccolta.json"])
         per_nome = {criterio.nome: criterio for criterio in criteri}
         verifica("git, una PR che tocca anche uno script: no, e i controlli non girano", per_nome["Solo file di dati delle eccezioni di CODEOWNERS"].riuscito is False and criteri[-1].riuscito is None)
+        verifica("git, una PR che tocca anche uno script: il motivo dei controlli non rifatti nomina il criterio dei file", criteri[-1].motivo == "non rifatti: non riuscito «Solo file di dati delle eccezioni di CODEOWNERS»")
 
         git(cartella, "checkout", "--quiet", "-b", "raccolta/2026-12-27", sha_base)
         scrivi(cartella, "README.md", "testo diverso\n")
@@ -445,6 +457,9 @@ def prove_con_git() -> None:
         git(cartella, "checkout", "--quiet", "main")
         unione = oggetto_git.unisci(sha_main, sha_conflitto)
         verifica("git, una PR in conflitto con main: nessun albero e il file in conflitto nominato", unione.albero == "" and unione.conflitti == ["README.md"])
+        api_conflitto = ApiFinta(sha_main, pr("raccolta/2026-12-27", sha=sha_conflitto, aperta="2026-12-27T05:20:00Z"), [commento(RAPPORTO_PULITO, quando="2026-12-29T05:10:00Z")], [push("2026-12-27T05:19:00Z", BOT, sha_conflitto, "branch_creation")])
+        criteri, _ = vf.valuta_pr(api_conflitto, oggetto_git, REPO, 7, sha_main, ["dati/eventi.yaml", "dati/fisr_raccolta.json"])
+        verifica("git, una PR in conflitto: il motivo dei controlli non rifatti nomina solo il conflitto, non i file non provati", criteri[-1].riuscito is None and criteri[-1].motivo == "non rifatti: non riuscito «Si unisce a main senza conflitti»")
 
 
 def prove_riga_di_comando() -> None:
