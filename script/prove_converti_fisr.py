@@ -312,6 +312,25 @@ def principale() -> int:
     righe = c.righe_del_programma(strano)
     verifica("23. separatore e lunghezze corretti, solo righe Master/Amatori", len(righe) == 1 and righe[0].count(" | ") == 3 and bool(c.ESPRESSIONE_RIGA_PROGRAMMA.fullmatch(righe[0])), righe)
 
+    # 24. campo di gara: l'indirizzo resta intero, la descrizione si accorcia a fine parola (Pordenone, regolamento 7109: «Via S…»)
+    lunga = "Circuito stradale chiuso al traffico di 42 km " + "con passaggio per molti paesi diversi " * 6 + "e arrivo in città."
+    frase = c.frase_campo_di_gara(lunga, "Via San Valentino")
+    descrizione = frase.split(" Indirizzo: ")[0].removeprefix("Campo di gara: ")
+    verifica("24. descrizione lunga: accorciata a fine parola, entro il limite, e l'indirizzo intero in coda", frase.endswith("Indirizzo: Via San Valentino.") and descrizione.endswith("…") and len(descrizione) <= c.LUNGHEZZA_MASSIMA_DESCRIZIONE_CAMPO and descrizione[:-1] in lunga and lunga[len(descrizione) - 1] == " ", frase)
+    verifica("24. descrizione corta: intera, con il punto, e l'indirizzo senza il punto doppio del modulo", c.frase_campo_di_gara("Pista mt 175 con curve sopraelevate", "via B. Croce Imola.") == "Campo di gara: Pista mt 175 con curve sopraelevate. Indirizzo: via B. Croce Imola.")
+    verifica("24. caselle non separate (formato vecchio): via la coda del CAP, come prima", c.frase_campo_di_gara("Pista di prova, Via Roma 1. CAP della località 00100.", "") == "Campo di gara: Pista di prova, Via Roma 1.")
+    verifica("24. solo indirizzo, o nulla", c.frase_campo_di_gara("", "Piazza Grande 1") == "Indirizzo: Piazza Grande 1." and c.frase_campo_di_gara(" ", "") == "")
+    verifica("24. parola più lunga del limite: tagliata lo stesso, mai oltre il limite", c.accorcia_a_fine_parola("x" * 300, 220) == "x" * 219 + "…")
+    try:
+        c.frase_campo_di_gara(None, "")
+        fermato = False
+    except ValueError:
+        fermato = True
+    verifica("24. ingresso che non è un testo: si ferma", fermato)
+    con_indirizzo = dict(regolamento_finto("9103", ["MASTER OVER 30"]), campo_gara="Pista di prova", indirizzo_campo_gara="Via della Prova 3")
+    voce = c.costruisci_evento(riga_finta(), con_indirizzo, "2026-12-15")
+    verifica("24. la voce nuova ha descrizione e indirizzo nelle note", "Campo di gara: Pista di prova. Indirizzo: Via della Prova 3." in voce["note"], voce["note"])
+
     superate = sum(esiti)
     print(f"\n{superate}/{len(esiti)} prove superate")
     if not esiti:

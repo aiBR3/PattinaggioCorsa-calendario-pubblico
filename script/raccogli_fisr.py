@@ -52,6 +52,9 @@ ESPRESSIONE_RIGA = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
 ESPRESSIONE_CELLA = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 ESPRESSIONE_MODULO = re.compile(r"corsa_trofeo_modulo\.php\?id_manif=(\d+)")
 ESPRESSIONE_STAGIONE = re.compile(r"Calendario (\d{4})/(\d{2})")
+# ART. 3 del modulo: descrizione e indirizzo del campo di gara sono due caselle a parte ("descritto:<br /><font>DESCRIZIONE</font>, <font>INDIRIZZO</font>. CAP della località <font>CAP</font>."); nel testo senza tag si confondono.
+ESPRESSIONE_CASELLE_ART3 = re.compile(r"descritto:\s*(?:<br\s*/?>\s*)*<font[^>]*>(?P<campo>.*?)</font>\s*,\s*<font[^>]*>(?P<indirizzo>.*?)</font>\s*\.?\s*CAP della localit", re.S | re.I)
+LUNGHEZZA_MASSIMA_INDIRIZZO = 200  # oltre, la casella non contiene un indirizzo: campo di gara e indirizzo restano insieme, con un'anomalia
 ESPRESSIONE_RIGA_PROGRAMMA = re.compile(r"^(?P<categoria>[^|]+?)\s*\|\s*(?P<sesso>[FM]|M/F|F/M)\s*\|\s*(?P<distanza>[^|]*?)\s*\|\s*(?P<tipo>[^|]*?)\s*\|?$")
 
 
@@ -68,7 +71,8 @@ class Regolamento:
     categoria_manifestazione: str = ""   # es. "B"
     disciplina: str = ""                 # es. "pista", "strada"
     societa: str = ""
-    campo_gara: str = ""
+    campo_gara: str = ""                 # ART. 3, casella della descrizione; se le caselle non si separano, tutta la riga (descrizione, indirizzo e CAP)
+    indirizzo_campo_gara: str = ""       # ART. 3, casella dell'indirizzo, così come la scrive l'organizzatore; vuota se le caselle non si separano
     orario_inizio: str = ""
     iscrizioni_entro: str = ""
     righe_programma: list[dict] = field(default_factory=list)   # art. 10, grezze
@@ -316,6 +320,29 @@ def testo_da_html(pagina: str) -> list[str]:
     return [riga for riga in righe if riga and riga != "|"]
 
 
+def testo_della_casella(frammento: str) -> str:
+    """Il testo di una casella del modulo: senza tag, con la codifica riparata e gli spazi ridotti a uno."""
+    testo = html.unescape(re.sub(r"<[^>]+>", " ", frammento))
+    return re.sub(r"\s+", " ", ripara_codifica(testo).replace("\xa0", " ")).strip()
+
+
+def separa_caselle_art3(pagina: str, regolamento: Regolamento) -> None:
+    """Se l'ART. 3 ha le due caselle di descrizione e indirizzo, mette la descrizione in campo_gara e l'indirizzo in indirizzo_campo_gara. Altrimenti lascia campo_gara com'è (tutta la riga) e lo scrive tra le anomalie."""
+    if not isinstance(pagina, str) or not isinstance(regolamento, Regolamento):
+        raise TypeError("separa_caselle_art3: servono il testo della pagina e un Regolamento")
+    corrispondenza = ESPRESSIONE_CASELLE_ART3.search(pagina)
+    if not corrispondenza:
+        regolamento.anomalie.append("ART. 3: descrizione e indirizzo del campo di gara non separabili (formato diverso), lasciati insieme")
+        return
+    descrizione = testo_della_casella(corrispondenza["campo"])
+    indirizzo = testo_della_casella(corrispondenza["indirizzo"])
+    if len(indirizzo) > LUNGHEZZA_MASSIMA_INDIRIZZO:
+        regolamento.anomalie.append(f"ART. 3: la casella dell'indirizzo ha {len(indirizzo)} caratteri, troppi per un indirizzo: campo di gara e indirizzo lasciati insieme")
+        return
+    regolamento.campo_gara = descrizione
+    regolamento.indirizzo_campo_gara = indirizzo
+
+
 def analizza_regolamento(id_manif: str, grezzo: bytes) -> Regolamento:
     regolamento = Regolamento(id_manif=id_manif, url=URL_MODULO + id_manif, scaricata=True)
     pagina, regolamento.codifica = decodifica(grezzo)
@@ -343,6 +370,7 @@ def analizza_regolamento(id_manif: str, grezzo: bytes) -> Regolamento:
     if corrispondenza := re.search(r"ART\. 3 .*?con inizio alle ore (?P<ora>[\d.,: ]+?) del giorno.*?descritto:\s*\n(?P<campo>[^\n]+)", testo_intero, flags=re.S):
         regolamento.orario_inizio = corrispondenza["ora"].strip()
         regolamento.campo_gara = ripara_codifica(corrispondenza["campo"].strip(" |"))
+        separa_caselle_art3(pagina, regolamento)
     else:
         regolamento.anomalie.append("ART. 3 (campo di gara) non riconosciuto")
 

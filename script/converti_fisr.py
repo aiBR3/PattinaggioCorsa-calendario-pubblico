@@ -426,6 +426,38 @@ def verifica_programmi(percorso: Path) -> int:
     return 0
 
 
+LUNGHEZZA_MASSIMA_DESCRIZIONE_CAMPO = 220  # caratteri della descrizione del campo di gara nelle note; l'indirizzo non si taglia mai
+ESPRESSIONE_RUMORE_CAP = re.compile(r"\.?\.? ?CAP della localit[àa]? \d{5}\.?$")  # coda del modulo quando le caselle dell'ART. 3 non si separano: inutile per chi legge
+
+
+def accorcia_a_fine_parola(testo: str, massimo: int) -> str:
+    """Il testo intero se sta in `massimo` caratteri; altrimenti tagliato all'ultimo spazio, senza punteggiatura in coda, e chiuso con «…» (al più `massimo` caratteri compresi i puntini)."""
+    if not isinstance(testo, str) or not isinstance(massimo, int) or massimo < 2:
+        raise ValueError(f"accorcia_a_fine_parola: servono un testo e un massimo di almeno 2 caratteri, ricevuti {type(testo).__name__} e {massimo!r}")
+    if len(testo) <= massimo:
+        return testo
+    tagliato = testo[: massimo - 1]
+    if not testo[massimo - 1].isspace() and " " in tagliato:
+        tagliato = tagliato[: tagliato.rindex(" ")]
+    tagliato = tagliato.rstrip(" ,;:-–—(")
+    return (tagliato or testo[: massimo - 1]) + "…"
+
+
+def frase_campo_di_gara(descrizione: str, indirizzo: str) -> str:
+    """La frase delle note sul campo di gara dell'ART. 3: «Campo di gara: DESCRIZIONE. Indirizzo: INDIRIZZO.». La descrizione si accorcia a fine parola; l'indirizzo resta intero. Stringa vuota se non c'è né l'una né l'altro."""
+    if not isinstance(descrizione, str) or not isinstance(indirizzo, str):
+        raise ValueError("frase_campo_di_gara: descrizione e indirizzo devono essere testi (anche vuoti)")
+    descrizione = ESPRESSIONE_RUMORE_CAP.sub(".", re.sub(r"\s+", " ", descrizione).strip())
+    descrizione = accorcia_a_fine_parola(descrizione, LUNGHEZZA_MASSIMA_DESCRIZIONE_CAMPO) if descrizione else ""
+    indirizzo = re.sub(r"\s+", " ", indirizzo).strip().rstrip(". ").strip()
+    parti = []
+    if descrizione:
+        parti.append("Campo di gara: " + descrizione + ("" if descrizione.endswith((".", "…", "!", "?")) else "."))
+    if indirizzo:
+        parti.append(f"Indirizzo: {indirizzo}.")
+    return " ".join(parti)
+
+
 def categorie_dal_titolo(nome: str) -> list[str] | None:
     """'Campionato Italiano maratona cat. J/S/M' → ['J', 'S', 'M']; None se il titolo non indica categorie."""
     sigle: list[str] = []
@@ -469,11 +501,10 @@ def costruisci_evento(riga: dict | None, regolamento: dict | None, letto_il: str
         verificato_il = letto_il
         if regolamento.get("categoria_manifestazione") or regolamento.get("disciplina"):
             note.append(f"Manifestazione di categoria {regolamento.get('categoria_manifestazione') or '?'} su {regolamento.get('disciplina') or '?'}.")
-        if regolamento.get("campo_gara"):
-            campo = re.sub(r"\s+", " ", regolamento["campo_gara"]).strip()
-            campo = re.sub(r"\.?\.? ?CAP della localit[àa]? \d{5}\.?$", ".", campo)   # rumore del modulo, inutile per chi legge
-            note.append("Campo di gara: " + (campo[:220] + "…" if len(campo) > 220 else campo))
-        if not luogo and regolamento.get("campo_gara"):
+        frase_campo = frase_campo_di_gara(str(regolamento.get("campo_gara") or ""), str(regolamento.get("indirizzo_campo_gara") or ""))
+        if frase_campo:
+            note.append(frase_campo)
+        if not luogo and frase_campo:
             luogo = "da indicare (vedi note)"
         if riga is None:
             note_interne.append("Non compare nella lista corsa_calendario.php: trovato solo tra i regolamenti.")
