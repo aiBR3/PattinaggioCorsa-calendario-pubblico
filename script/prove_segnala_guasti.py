@@ -2,13 +2,15 @@
 """
 prove_segnala_guasti.py — prove automatiche di segnala_guasti.py su risposte di GitHub costruite.
 
-Non usa la rete e non tocca GitHub: le funzioni dello script ricevono un'API finta che tiene in memoria etichette, issue, commenti, esecuzioni e PR; due prove eseguono lo script da riga di comando con un `gh` finto, per controllare anche come passa i dati a `gh api`. Protegge queste regole (script/LEGGIMI.md, "Avvisi dei guasti"):
+Non usa la rete e non tocca GitHub: le funzioni dello script ricevono un'API finta che tiene in memoria etichette, issue, commenti, esecuzioni e PR, e gli esiti delle attività pianificate; alcune prove eseguono lo script da riga di comando con un `gh` finto, per controllare anche come passa i dati a `gh api`. Protegge queste regole (script/LEGGIMI.md, "Avvisi dei guasti"):
   - una issue per tipo: il primo guasto la apre con le due etichette e la assegna al proprietario, i successivi la commentano nominandolo;
   - una issue esterna non viene mai toccata, nemmeno se ha le stesse etichette, e le sue chiavi non contano;
   - lo stesso guasto (stessa chiave) non si segnala due volte, anche se la issue è stata chiusa;
   - il testo che arriva da fuori non porta menzioni, marcatori HTML né righe in più;
   - senza --scrivi nulla viene scritto;
-  - controlla vede il workflow non attivo, la raccolta saltata, la raccolta finita male e la PR di raccolta non lavorata dall'agente, e non dà falsi allarmi nei casi normali.
+  - controlla vede il workflow non attivo, la raccolta saltata, la raccolta finita male e la PR di raccolta non lavorata dall'agente, e non dà falsi allarmi nei casi normali;
+  - controlla vede l'esito mancante o non riuscito dell'ultimo giorno previsto di arricchimento, rilettura e scoperta, non controlla i giorni fino all'arrivo di esito.yml su main e non segnala due volte lo stesso martedì (esito mancante e PR non lavorata);
+  - esito avvia esito.yml da main con i dati ripuliti e la data di oggi; riassumi-esito rifiuta i dati non validi; esito.yml ripete i nomi, i valori e il titolo dello script e non mette i dati nei comandi.
 
 Uso:
     python3 script/prove_segnala_guasti.py
@@ -25,7 +27,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -61,16 +63,29 @@ def pr_di_raccolta(numero: int, aperta: str, ramo: str | None = None) -> dict:
     return {"number": numero, "created_at": aperta, "head": {"ref": ramo or f"raccolta/{aperta[:10]}"}, "html_url": f"https://github.com/{REPO}/pull/{numero}"}
 
 
+def esito_registrato(numero: int, tipo: str, giorno: str, com_e_finita: str = "completata", stato: str = "completed", conclusione: str | None = "success", ramo: str = "main", evento: str = "workflow_dispatch", creata: str | None = None) -> dict:
+    """Un'esecuzione di esito.yml come la restituisce GitHub, con il titolo nella forma dello script."""
+    titolo = sg.MODELLO_TITOLO_ESITO.format(tipo=tipo, data=giorno, esito=com_e_finita, riga="3 voci: PR #200")
+    return {"id": numero, "display_title": titolo, "event": evento, "head_branch": ramo, "status": stato, "conclusion": conclusione, "created_at": creata or f"{giorno}T05:20:00Z", "html_url": f"https://github.com/{REPO}/actions/runs/{numero}"}
+
+
+# esito.yml arrivato su main dopo le date delle prove di controlla più vecchie: lì non si controlla nessun esito.
+ESITI_NON_ANCORA = {"state": "active", "created_at": "2026-12-31T10:00:00Z"}
+ESITI_ATTIVI = {"state": "active", "created_at": "2026-11-01T10:00:00Z"}
+
+
 class ApiFinta:
     """Risponde come l'API REST di GitHub per le sole chiamate che lo script fa; ogni altra chiamata è un errore della prova."""
 
-    def __init__(self, etichette_iniziali=None, issue_iniziali=None, commenti=None, workflow=None, esecuzioni=None, pr=None):
+    def __init__(self, etichette_iniziali=None, issue_iniziali=None, commenti=None, workflow=None, esecuzioni=None, pr=None, workflow_esiti=None, esiti=None):
         self.etichette = list(etichette_iniziali if etichette_iniziali is not None else etichette("bug", "question"))
         self.issue = list(issue_iniziali or [])
         self.commenti = {numero: list(lista) for numero, lista in (commenti or {}).items()}
         self.workflow = workflow if workflow is not None else {"state": "active"}
         self.esecuzioni = list(esecuzioni or [])
         self.pr = list(pr or [])
+        self.workflow_esiti = workflow_esiti if workflow_esiti is not None else dict(ESITI_NON_ANCORA)
+        self.esiti = list(esiti or [])
         self.chiamate: list[tuple[str, str, dict | None]] = []
         self.prossimo = 500
 
@@ -110,6 +125,12 @@ class ApiFinta:
             return {"total_count": len(self.esecuzioni), "workflow_runs": [dict(elemento) for elemento in self.esecuzioni]}
         if metodo == "GET" and via == f"{R}/pulls":
             return [dict(elemento) for elemento in self.pr]
+        if metodo == "GET" and via == f"{R}/actions/workflows/esito.yml":
+            return dict(self.workflow_esiti)
+        if metodo == "GET" and via == f"{R}/actions/workflows/esito.yml/runs":
+            return {"total_count": len(self.esiti), "workflow_runs": [dict(elemento) for elemento in self.esiti]}
+        if metodo == "POST" and via == f"{R}/actions/workflows/esito.yml/dispatches":
+            return None
         raise AssertionError(f"chiamata non prevista: {metodo} {percorso}")
 
 
@@ -330,6 +351,175 @@ def prove_controlla() -> None:
     verifica("ultimo martedì verificabile: martedì alle 12:00 UTC → lo stesso giorno", sg.ultimo_martedi_verificabile(datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)).isoformat() == "2026-12-08")
 
 
+SERA = datetime(2026, 12, 10, 14, 0, tzinfo=timezone.utc)  # giovedì 10: rilettura e scoperta dello stesso giorno già finite
+
+
+def attivita(api, adesso=SERA):
+    esito = sg.Esito(stampa=False)
+    guasti = sg.guasti_delle_attivita(api, REPO, adesso, esito)
+    return guasti, esito
+
+
+def prove_esiti() -> None:
+    utc = timezone.utc
+    verifica("ultimo giorno della scoperta: sabato 12 → il 10", sg.ultimo_giorno_verificabile(datetime(2026, 12, 12, 10, 0, tzinfo=utc), "scoperta").isoformat() == "2026-12-10")
+    verifica("ultimo giorno della scoperta: il 10 prima delle 12:00 UTC → il 25 del mese prima", sg.ultimo_giorno_verificabile(datetime(2026, 12, 10, 11, 59, tzinfo=utc), "scoperta").isoformat() == "2026-11-25")
+    verifica("ultimo giorno della scoperta: il 25 alle 12:00 UTC → lo stesso giorno", sg.ultimo_giorno_verificabile(datetime(2026, 12, 25, 12, 0, tzinfo=utc), "scoperta").isoformat() == "2026-12-25")
+    verifica("ultimo giorno della rilettura: mercoledì → il giovedì prima", sg.ultimo_giorno_verificabile(datetime(2026, 12, 16, 20, 0, tzinfo=utc), "rilettura").isoformat() == "2026-12-10")
+    verifica("ultimo giorno della rilettura: giovedì alle 12:00 UTC → lo stesso giorno", sg.ultimo_giorno_verificabile(datetime(2026, 12, 17, 12, 0, tzinfo=utc), "rilettura").isoformat() == "2026-12-17")
+    verifica("attività senza giorni previsti: errore", "giorni previsti" in errore_di(sg.giorno_previsto, "raccolta", SERA.date()))
+
+    completi = [esito_registrato(1, "arricchimento", "2026-12-08"), esito_registrato(2, "rilettura", "2026-12-10", "nessun giro"), esito_registrato(3, "scoperta", "2026-12-10")]
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=completi)
+    guasti, esito = attivita(api)
+    verifica("esiti: tutti presenti, nessun guasto e nessuna scrittura", guasti == [] and not api.scritture() and len([riga for riga in esito.righe if riga.startswith("ok — esito")]) == 3, esito.righe)
+    letture = [percorso for metodo, percorso, dati in api.chiamate if "/esito.yml/runs" in percorso]
+    verifica("esiti: una sola lettura, delle esecuzioni avviate a mano da main dal giorno più vecchio da controllare", len(letture) == 1 and "event=workflow_dispatch" in letture[0] and "branch=main" in letture[0] and "created=%3E%3D2026-12-08" in letture[0], letture)
+
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], completi[2]])
+    guasti, _ = attivita(api)
+    verifica("esito della rilettura mancante: guasto della rilettura, con la chiave del giorno e la pagina di esito.yml", [(g.tipo, g.chiave) for g in guasti] == [("rilettura", "esito-rilettura-2026-12-10")] and guasti[0].url.endswith("/actions/workflows/esito.yml") and "non è partita" in guasti[0].cose[0], [(g.tipo, g.chiave, g.url, g.cose) for g in guasti])
+    verifica("esito mancante: il testo dell'avviso sta nei limiti di --cosa", all(len(sg.pulisci_cosa(cosa)) == len(cosa) for guasto in guasti for cosa in guasto.cose), [g.cose for g in guasti])
+
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=[esito_registrato(4, "arricchimento", "2026-12-08"), esito_registrato(5, "rilettura", "2026-12-03", "nessun giro"), esito_registrato(6, "scoperta", "2026-11-25")])
+    guasti, _ = attivita(api, adesso=GIOVEDI)
+    verifica("giovedì prima delle 12:00 UTC: si controllano la rilettura del giovedì prima e la scoperta del 25", guasti == [], [g.cose for g in guasti])
+
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], esito_registrato(7, "rilettura", "2026-12-10", "bloccata"), completi[2]])
+    guasti, esito = attivita(api)
+    verifica("esito «bloccata»: nessun guasto nuovo, l'ha già segnalato l'agente", guasti == [] and any("bloccata (il guasto l'ha già segnalato l'agente)" in riga for riga in esito.righe), esito.righe)
+
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], esito_registrato(8, "rilettura", "2026-12-10", conclusione="failure"), completi[2]])
+    guasti, _ = attivita(api)
+    verifica("esito arrivato ma esecuzione di esito.yml finita male: guasto con il link all'esecuzione", [g.tipo for g in guasti] == ["rilettura"] and guasti[0].url.endswith("/actions/runs/8") and "`failure`" in guasti[0].cose[0], [(g.url, g.cose) for g in guasti])
+
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], esito_registrato(9, "rilettura", "2026-12-10", conclusione="failure", creata="2026-12-10T05:20:00Z"), esito_registrato(10, "rilettura", "2026-12-10", creata="2026-12-10T05:30:00Z"), completi[2]])
+    guasti, _ = attivita(api)
+    verifica("un'esecuzione finita male e una riuscita per lo stesso giorno: nessun guasto", guasti == [], [g.cose for g in guasti])
+
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], esito_registrato(11, "rilettura", "2026-12-10", stato="in_progress", conclusione=None), completi[2]])
+    guasti, _ = attivita(api)
+    verifica("esecuzione di esito.yml ancora in corso: nessun guasto", guasti == [], [g.cose for g in guasti])
+
+    titolo_sbagliato = dict(esito_registrato(12, "rilettura", "2026-12-10"), display_title="rilettura del 2026-12-10: completata")
+    altri = [esito_registrato(13, "rilettura", "2026-12-10", ramo="workflow/prova"), esito_registrato(14, "rilettura", "2026-12-10", evento="push"), esito_registrato(15, "rilettura", "2026-12-03"), esito_registrato(16, "arricchimento", "2026-12-10"), titolo_sbagliato]
+    api = ApiFinta(workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], completi[2], *altri])
+    guasti, _ = attivita(api)
+    verifica("esiti da un altro ramo, da un altro evento, di un altro giorno, di un'altra attività o con un titolo diverso: non contano", [g.tipo for g in guasti] == ["rilettura"], [g.cose for g in guasti])
+
+    api = ApiFinta(workflow_esiti={"state": "active", "created_at": "2026-12-10T09:00:00Z"})
+    guasti, _ = attivita(api)
+    verifica("esito.yml arrivato su main il giorno stesso: nessun giorno da controllare e nessuna lettura delle esecuzioni", guasti == [] and not [c for c in api.chiamate if "/runs" in c[1]], api.chiamate)
+
+    api = ApiFinta(workflow_esiti={"state": "active", "created_at": "2026-12-09T09:00:00Z"})
+    guasti, _ = attivita(api)
+    letture = [percorso for metodo, percorso, dati in api.chiamate if "/esito.yml/runs" in percorso]
+    verifica("esito.yml arrivato su main mercoledì: non si controlla il martedì prima, sì il giovedì", sorted(g.tipo for g in guasti) == ["rilettura", "scoperta"] and len(letture) == 1 and "created=%3E%3D2026-12-10" in letture[0], ([g.tipo for g in guasti], letture))
+
+    api = ApiFinta(workflow_esiti={"state": "disabled_manually", "created_at": "2026-11-01T10:00:00Z"})
+    guasti, _ = attivita(api)
+    verifica("esito.yml spento: ogni esito mancante lo dice, con lo stato", len(guasti) == 3 and all("non è attivo (stato `disabled_manually`)" in g.cose[0] for g in guasti), [g.cose for g in guasti])
+
+    api = ApiFinta(workflow_esiti={"state": "active"})
+    verifica("esito.yml senza data di nascita nella risposta: errore", "data mancante" in errore_di(sg.guasti_delle_attivita, api, REPO, SERA, sg.Esito(stampa=False)))
+
+    class ApiConEsecuzioniStrane(ApiFinta):
+        def chiama(self, metodo, percorso, dati=None):
+            risposta = super().chiama(metodo, percorso, dati)
+            return {"workflow_runs": "nessuna"} if "/esito.yml/runs" in percorso else risposta
+
+    api = ApiConEsecuzioniStrane(workflow_esiti=dict(ESITI_ATTIVI))
+    verifica("elenco delle esecuzioni nella forma sbagliata: errore", "forma" in errore_di(sg.guasti_delle_attivita, api, REPO, SERA, sg.Esito(stampa=False)))
+
+    raccolta = [esecuzione(900, "2026-12-06T17:00:00Z")]
+    pr41 = [pr_di_raccolta(41, "2026-12-06T17:10:00Z")]
+    commento_agente = {"id": 3, "body": "## Arricchimento del 2026-12-08", "user": {"login": "agente", "type": "User"}, "author_association": "COLLABORATOR", "created_at": "2026-12-08T05:12:00Z"}
+
+    api = ApiFinta(esecuzioni=raccolta, pr=pr41, workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[1], completi[2]])
+    guasti, esito = controlla(api, adesso=SERA)
+    nuove = [c[2] for c in api.scritture() if c[1] == f"{R}/issues"]
+    verifica("martedì senza esito e PR di raccolta non lavorata: un solo avviso dell'arricchimento", [(g.tipo, g.chiave) for g in guasti] == [("arricchimento", "esito-arricchimento-2026-12-08")] and len(nuove) == 1 and any(riga.startswith("nota — la PR di raccolta #41") for riga in esito.righe), ([(g.tipo, g.chiave) for g in guasti], esito.righe))
+
+    api = ApiFinta(esecuzioni=raccolta, pr=pr41, workflow_esiti=dict(ESITI_ATTIVI), esiti=completi)
+    guasti, _ = controlla(api, adesso=SERA)
+    verifica("esito del martedì presente ma PR di raccolta non lavorata: resta l'avviso della PR", [(g.tipo, g.chiave) for g in guasti] == [("arricchimento", "arricchimento-pr41-2026-12-08")], [(g.tipo, g.chiave) for g in guasti])
+
+    api = ApiFinta(esecuzioni=raccolta, pr=pr41, commenti={41: [commento_agente]}, workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], completi[2]])
+    guasti, _ = controlla(api, adesso=SERA)
+    nuove = [c[2] for c in api.scritture() if c[1] == f"{R}/issues"]
+    verifica("controlla, rilettura senza esito: apre la issue della rilettura con la chiave del giorno", len(nuove) == 1 and nuove[0]["title"] == "Guasto: rilettura" and "<!-- chiave: esito-rilettura-2026-12-10 -->" in nuove[0]["body"], api.scritture())
+
+    gia = issue(30, "rilettura", stato="closed", corpo="<!-- chiave: esito-rilettura-2026-12-10 -->")
+    api = ApiFinta(etichette_iniziali=etichette(*sg.ETICHETTE), issue_iniziali=[gia], esecuzioni=raccolta, pr=pr41, commenti={41: [commento_agente]}, workflow_esiti=dict(ESITI_ATTIVI), esiti=[completi[0], completi[2]])
+    guasti, _ = controlla(api, adesso=SERA)
+    verifica("esito mancante già segnalato (anche con la issue chiusa): nessuna scrittura", len(guasti) == 1 and not api.scritture(), api.scritture())
+
+
+def prove_comando_esito() -> None:
+    api = ApiFinta()
+    esito = sg.Esito(stampa=False)
+    risultato = sg.registra_esito(api, REPO, "scoperta", "completata", "3 voci nuove\n@qualcuno <b> PR #200", SERA, True, esito)
+    avvii = [dati for metodo, percorso, dati in api.scritture() if percorso == f"{R}/actions/workflows/esito.yml/dispatches"]
+    verifica("esito: avvia esito.yml una volta sola, da main", risultato == "registrato" and len(avvii) == 1 and len(api.scritture()) == 1 and avvii[0]["ref"] == "main", api.scritture())
+    if avvii:
+        dati = avvii[0]["inputs"]
+        verifica("esito: tipo, giorno di oggi e com'è finita", (dati["tipo"], dati["data"], dati["esito"]) == ("scoperta", "2026-12-10", "completata"), dati)
+        verifica("esito: riga ripulita (una riga, niente menzioni né marcatori)", dati["riga"] == "3 voci nuove ＠qualcuno ‹b› PR #200", dati["riga"])
+    verifica("esito: dice il titolo dell'esecuzione", any(riga.startswith("registrato l'esito: «scoperta del 2026-12-10 — completata: 3 voci nuove") for riga in esito.righe), esito.righe)
+
+    api = ApiFinta()
+    sg.registra_esito(api, REPO, "rilettura", "nessun giro", "x", datetime(2026, 12, 10, 23, 30, tzinfo=timezone(timedelta(hours=-2))), True, sg.Esito(stampa=False))
+    verifica("esito: il giorno è quello UTC, anche da un orologio con un altro fuso", [c[2]["inputs"]["data"] for c in api.scritture()] == ["2026-12-11"], api.scritture())
+
+    api = ApiFinta()
+    sg.registra_esito(api, REPO, "arricchimento", "completata", "x" * 500, SERA, True, sg.Esito(stampa=False))
+    righe = [c[2]["inputs"]["riga"] for c in api.scritture()]
+    verifica("esito: riga tagliata a 200 caratteri", len(righe) == 1 and len(righe[0]) == sg.LUNGHEZZA_MASSIMA_RIGA_ESITO and righe[0].endswith("…"), [len(r) for r in righe])
+
+    api = ApiFinta()
+    esito = sg.Esito(stampa=False)
+    risultato = sg.registra_esito(api, REPO, "rilettura", "completata", "x", SERA, False, esito)
+    verifica("esito senza --scrivi: nessuna scrittura, dice che cosa farebbe", risultato == "a secco" and not api.chiamate and any("a secco: avvierei esito.yml" in riga for riga in esito.righe), (api.chiamate, esito.righe))
+
+    for tipo, com_e_finita, riga, attesa in (("raccolta", "completata", "x", "--tipo"), ("rilettura", "ok", "x", "--esito"), ("rilettura", "completata", " \n ", "--riga")):
+        api = ApiFinta()
+        verifica(f"esito con {attesa} non valido: errore, nessuna chiamata", attesa in errore_di(sg.registra_esito, api, REPO, tipo, com_e_finita, riga, SERA, True, sg.Esito(stampa=False)) and not api.chiamate, api.chiamate)
+
+    andata_e_ritorno = all(sg.ESPRESSIONE_TITOLO_ESITO.match(sg.titolo_dell_esito(tipo, SERA.date(), com_e_finita, "riga: con i due punti — e il trattino")).groups() == (tipo, "2026-12-10", com_e_finita) for tipo in sg.ATTIVITA_CON_ESITO for com_e_finita in sg.ESITI_DELLE_ATTIVITA)
+    verifica("titolo dell'esito: controlla riconosce ogni tipo e ogni esito che lo script scrive", andata_e_ritorno)
+
+    riassunto = sg.riassunto_dell_esito("scoperta", "2026-12-10", "completata", "3 voci @x")
+    verifica("riassunto dell'esito: titolo, com'è finita e riga ripulita", riassunto.startswith("### Esito della scoperta del 2026-12-10") and "- com'è finita: completata" in riassunto and "3 voci ＠x" in riassunto, riassunto)
+    for data in ("10/12/2026", "2026-02-30", "2026-12-10T00:00", ""):
+        verifica(f"riassunto dell'esito con la data {data!r}: errore", "--data" in errore_di(sg.riassunto_dell_esito, "scoperta", data, "completata", "x"))
+
+
+def prove_workflow_esiti() -> None:
+    percorso = PERCORSO_SCRIPT.parent.parent / ".github" / "workflows" / "esito.yml"
+    if not percorso.is_file():
+        verifica("esito.yml esiste accanto allo script", False, percorso)
+        return
+    testo = percorso.read_text(encoding="utf-8")
+    righe = [riga.strip() for riga in testo.splitlines()]
+    titolo = 'run-name: "' + re.sub(r"\{(\w+)\}", r"${{ inputs.\1 }}", sg.MODELLO_TITOLO_ESITO) + '"'
+    verifica("esito.yml: il titolo dell'esecuzione ha la forma che controlla riconosce", titolo in righe, titolo)
+    scelte: list[list[str]] = []
+    for numero, riga in enumerate(righe):
+        if riga == "options:":
+            seguenti = []
+            for altra in righe[numero + 1:]:
+                if not altra.startswith("- "):
+                    break
+                seguenti.append(altra[2:].strip().strip('"'))
+            scelte.append(seguenti)
+    verifica("esito.yml: le scelte di tipo ed esito sono quelle dello script, nello stesso ordine", scelte == [list(sg.ATTIVITA_CON_ESITO), list(sg.ESITI_DELLE_ATTIVITA)], scelte)
+    verifica("esito.yml: si avvia solo a mano o dall'API, mai a orario", "workflow_dispatch:" in testo and "schedule:" not in testo)
+    verifica("esito.yml: gira solo da main", "github.ref == 'refs/heads/main'" in testo)
+    verifica("esito.yml: controlla i dati con riassumi-esito", "script/segnala_guasti.py riassumi-esito" in testo)
+    verifica("esito.yml: i dati arrivano allo script come variabili d'ambiente, mai dentro il comando", not [riga for riga in righe if "segnala_guasti.py" in riga and "${{" in riga])
+    verifica("esito.yml: nessun permesso di scrittura", ": write" not in testo)
+
+
 GH_FINTO = r'''#!/usr/bin/env python3
 import json, os, sys
 argomenti = sys.argv[1:]
@@ -347,6 +537,8 @@ elif percorso.endswith("/labels"):
     print(json.dumps({"name": corpo["name"]}))
 elif percorso.endswith("/issues"):
     print(json.dumps({"number": 7, "labels": [{"name": n} for n in corpo["labels"]], "assignees": [{"login": n} for n in corpo["assignees"]]}))
+elif percorso.endswith("/actions/workflows/esito.yml/dispatches"):
+    pass  # GitHub risponde 204, senza corpo
 else:
     print("non previsto", file=sys.stderr)
     sys.exit(1)
@@ -386,11 +578,27 @@ def prove_riga_di_comando() -> None:
         esito = esegui(["segnala", "--tipo", "raccolta", "--cosa", "x", "--scrivi"], {"GH_FINTO_FALLISCE": "1"})
         verifica("riga di comando, gh rifiuta: esce con 1 e riporta l'errore", esito.returncode == 1 and "403" in esito.stderr, esito.stderr)
 
+        esito = esegui(["esito", "--tipo", "rilettura", "--esito", "nessun giro", "--riga", "Nessun giro previsto oggi", "--scrivi"])
+        avvii = [chiamata for chiamata in chiamate() if chiamata["metodo"] == "POST" and chiamata["percorso"].endswith("/actions/workflows/esito.yml/dispatches")]
+        verifica("riga di comando, esito: avvia esito.yml passando il JSON a gh api", esito.returncode == 0 and len(avvii) == 1 and "--input" in avvii[0]["argomenti"] and avvii[0]["corpo"]["inputs"]["esito"] == "nessun giro", esito.stderr or chiamate())
+        verifica("riga di comando, esito: dice il titolo dell'esecuzione", "registrato l'esito: «rilettura del " in esito.stdout, esito.stdout)
+        esito = esegui(["esito", "--tipo", "rilettura", "--esito", "fatta", "--riga", "x", "--scrivi"])
+        verifica("riga di comando, esito non ammesso: esce con 1 senza chiamare gh", esito.returncode == 1 and not chiamate(), (esito.returncode, chiamate()))
+        esito = esegui(["esito", "--tipo", "rilettura", "--esito", "completata", "--riga", "x", "--scrivi"], {"GH_FINTO_FALLISCE": "1"})
+        verifica("riga di comando, esito rifiutato da gh: esce con 1 e riporta l'errore", esito.returncode == 1 and "403" in esito.stderr, esito.stderr)
+        esito = esegui(["riassumi-esito", "--tipo", "rilettura", "--data", "2026-12-17", "--esito", "completata", "--riga", "x"])
+        verifica("riga di comando, riassumi-esito: stampa il riassunto senza chiamare gh", esito.returncode == 0 and not chiamate() and esito.stdout.startswith("### Esito della rilettura del 2026-12-17"), (esito.returncode, esito.stdout, chiamate()))
+        esito = esegui(["riassumi-esito", "--tipo", "rilettura", "--data", "17-12-2026", "--esito", "completata", "--riga", "x"])
+        verifica("riga di comando, riassumi-esito con una data sbagliata: esce con 1", esito.returncode == 1 and "--data" in esito.stderr and not esito.stdout, (esito.returncode, esito.stderr))
+
 
 def principale() -> int:
     prove_ingressi()
     prove_segnala()
     prove_controlla()
+    prove_esiti()
+    prove_comando_esito()
+    prove_workflow_esiti()
     prove_riga_di_comando()
     superate = esiti.count(True)
     print(f"\n{superate}/{len(esiti)} prove superate")

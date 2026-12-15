@@ -20,7 +20,7 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 | Fonti nuove della scoperta, sempre `da_verificare`: le attiva o le scarta lui | `agenti/scoperta.md`, passo 5 |
 
 - **Testo libero delle segnalazioni**: annuncio e note restano nel modulo e li legge solo lui; `testo_in_tally: true` in `dati/segnalazioni.yaml` dice che ci sono (`dati/LEGGIMI.md`).
-- **Notifica dell'app Claude a fine attività**: per una rilettura o una scoperta senza novità è l'unico esito (`agenti/attivita-pianificata.md`). Quali attività che non partono segnalano gli avvisi, e quali no: `script/LEGGIMI.md`, "Avvisi dei guasti".
+- **Notifica dell'app Claude a fine attività**: l'esito in breve di ogni esecuzione, anche di una rilettura o di una scoperta senza novità, sta anche nella scheda Actions, "Esito delle attività pianificate" (`agenti/attivita-pianificata.md`). Un'attività che non parte, o non arriva alla fine, apre la issue del suo guasto; che cosa resta scoperto: `script/LEGGIMI.md`, "Avvisi dei guasti".
 
 ## A calendario
 

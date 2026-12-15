@@ -6,7 +6,7 @@ Una voce per problema: un titolo e, sotto, che cosa non funziona e che cosa fare
 
 ## Sessione Claude: quali API di GitHub rispondono
 
-In una sessione Claude funziona solo REST (`gh api repos/aiBR3/…`): GraphQL, `gh pr create` e `gh pr list` rispondono 403. Il proxy blocca anche le API di Pages, degli environment, dei segreti, dei permessi di Actions e dei collaboratori, e ogni chiamata verso repository non collegati alla sessione: quelle impostazioni le cambia il proprietario dalla pagina di GitHub. I ruleset si leggono (`/rulesets`, `/rules/branches/main`).
+In una sessione Claude funziona solo REST (`gh api repos/aiBR3/…`): GraphQL, `gh pr create` e `gh pr list` rispondono 403. Il proxy blocca anche le API di Pages, degli environment, dei segreti, dei permessi di Actions e dei collaboratori, e ogni chiamata verso repository non collegati alla sessione: quelle impostazioni le cambia il proprietario dalla pagina di GitHub. Blocca anche la scrittura dello stato di un commit (`POST …/statuses/SHA`: 403 «Write access to this GitHub API path is not permitted through this proxy», 2026-12-15): per lasciare un segno su GitHub senza scrivere nel repository si avvia un workflow (`POST …/actions/workflows/…/dispatches`, come fa `segnala_guasti.py esito`). I ruleset si leggono (`/rulesets`, `/rules/branches/main`).
 
 ## GitHub: conflitto dopo il rinomina di una cartella
 
