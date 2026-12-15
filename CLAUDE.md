@@ -78,5 +78,6 @@ uscita/                    ← calendario, pagina e rapporti generati in locale 
 - I rami `raccolta/…`, `societa/…`, `arricchimento/…`, `rilettura/…` e `scoperta/…` sono delle automazioni: agenti, workflow e `script/valuta_fusione.py` li riconoscono dal nome. Una chat non li usa mai, nemmeno per lavorare sugli stessi dati, perché usa lo stesso account degli agenti: usa `appunti/…`, `workflow/…`, `dati/…` o `agenti/…`.
 - Le etichette `automatico` e `guasto: …` delle issue le mette solo `script/segnala_guasti.py`, e nessun modello di issue le usa: distinguono gli avvisi dei guasti dalle issue aperte da fuori (`script/LEGGIMI.md`, "Avvisi dei guasti").
 - Gli script non danno nulla per scontato: controllano cosa ricevono in ingresso e cosa producono in uscita, e si fermano con un messaggio chiaro.
-- Messaggi di commit in italiano, al presente, un argomento per PR ("Aggiunge le gare di dicembre da fisr.info").
-- Ogni PR dice nel testo: cosa cambia e perché, da quali fonti, cosa resta in dubbio. Il perché di una decisione resta solo lì.
+- Messaggi di commit in italiano, al presente ("Aggiunge le gare di dicembre da fisr.info").
+- Una PR per argomento, con tutti i commit che servono. Finché la PR è aperta, un aggiustamento sullo stesso argomento, anche chiesto dal proprietario dopo averla letta, è un commit in più sul suo ramo e non una PR nuova; se è già fusa, si apre una PR nuova da `main` aggiornato. I commit si aggiungono e non si riscrivono (niente `--amend` né force push, salvo il ribasamento dopo un conflitto: `appunti/diario.md`).
+- Ogni PR dice nel testo, aggiornato a ogni commit: cosa cambia e perché, da quali fonti, cosa resta in dubbio. Il perché di una decisione resta solo lì.
