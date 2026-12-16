@@ -14,7 +14,7 @@ Chi lo consulta: chi si iscrive al calendario, da iPhone (app Calendario) o da A
 
 ## Regole inviolabili
 
-1. **Nessuno scrive su `main`.** Ogni modifica è una pull request; il merge lo fa solo il proprietario (aiBR3), a mano. Vale anche per chi agisce con le sue credenziali. Agenti e sessioni Claude lavorano con un account GitHub secondario, senza permessi di amministratore: il suo nome non si scrive in nessun file.
+1. **Su `main` scrive solo il proprietario (aiBR3).** Lui può fare commit direttamente; tutti gli altri propongono ogni modifica con una pull request, e il merge lo fa solo lui, a mano. Chi agisce con le sue credenziali conta tra gli altri. Agenti e sessioni Claude lavorano con un account GitHub secondario, senza permessi di amministratore: il suo nome non si scrive in nessun file.
 2. **Chi raccoglie non decide.** Un compito di raccolta restituisce dati grezzi con la fonte e la data di lettura; non classifica, non scarta, non corregge, non "migliora" i nomi.
 3. **Chi decide cita la prova.** `categorie` si compila solo insieme a `prova`: una frase citata, con l'articolo o la sezione, da un documento di chi fa la gara: il regolamento di gara o del campionato (FISR), il bollettino della federazione internazionale (World Skate), oppure la pagina ufficiale dell'organizzatore (sito del club o della società che organizza), che da sola basta per Amatori/Fitness, perché quelle gare non hanno regolamento federale. Mai da un aggregatore, da un social o da un articolo, con una sola eccezione: quando l'unico annuncio di un evento è il post pubblicato sul proprio social dalla società che lo organizza (non una condivisione di altri), quel post vale come pagina dell'organizzatore, ma solo se è il proprietario a mandarlo in una chat, con lo screenshot e il link, e a confermare la frase citata. Senza prova: `categorie: []` e `stato: da_verificare`.
 4. **Non inventare.** Campo sconosciuto = campo vuoto. Mai dedurre date, luoghi o categorie dal nome dell'evento o dall'edizione precedente. Unica eccezione: il luogo delle pattinate di Pattiniamo l'Italia, che la fonte scrive solo nel titolo, si legge dal titolo.
@@ -36,7 +36,7 @@ Chi lo consulta: chi si iscrive al calendario, da iPhone (app Calendario) o da A
 - **Ogni giorno**, `controllo.yml`: script, nessun modello decide. Controlla che raccolta e attività pianificate abbiano lavorato e, se no, apre una issue dei guasti (`script/LEGGIMI.md`, "Avvisi dei guasti").
 - **Ogni giorno alle 19:07** (ora italiana), `fusione.yml`: script, nessun modello decide. Per ogni PR automatica aperta scrive in un commento se si fonderebbe da sola e perché; non fonde (`script/LEGGIMI.md`, "Valutazione della fusione").
 - **Il 1° del mese**, `promemoria.yml`: script. Apre una issue per il proprietario con i suoi compiti a calendario (`script/LEGGIMI.md`, "Promemoria mensile").
-- **Il proprietario** rivede e fonde (che cosa fa e come: `appunti/compiti-del-proprietario.md`). A ogni merge su `main`, `pubblica.yml` genera calendario e pagina e li pubblica su GitHub Pages.
+- **Il proprietario** rivede e fonde, e può fare commit direttamente su `main` (che cosa fa e come: `appunti/compiti-del-proprietario.md`). A ogni aggiornamento di `main`, `pubblica.yml` rifà i controlli di `script/verifica.py`, poi genera calendario e pagina e li pubblica su GitHub Pages.
 
 ## Struttura del repository
 
