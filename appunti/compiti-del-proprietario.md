@@ -29,11 +29,12 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 
 ## Quando cambia qualcosa
 
-- **Attività pianificate**: si creano e si cambiano dalla loro pagina (orario, modello, impegno, testo). Quando un testo di `agenti/attivita-pianificata.md` cambia con una PR, dopo il merge va ricopiato nell'attività.
-- **Frasi della scoperta**: `agenti/scoperta-ricerche.md`, con una PR.
+- **Commit diretti.** Nel ruleset "Protezione su main" è nella lista di chi scavalca le regole in modalità "Always allow": può fare commit su `main` da git o dalla pagina di GitHub, senza PR. Un commit che non passa i controlli non viene pubblicato (`script/LEGGIMI.md`).
+- **Attività pianificate**: si creano e si cambiano dalla loro pagina (orario, modello, impegno, testo). Quando un testo di `agenti/attivita-pianificata.md` cambia, appena è su `main` va ricopiato nell'attività.
+- **Frasi della scoperta**: `agenti/scoperta-ricerche.md`.
 - **Limiti dei prompt**: si ritarano, nelle tabelle "Limiti" dei prompt, quando le PR elencano una volta dopo l'altra voci lasciate fuori (sezioni "Non fatto" e "Non rilette").
 - **Segreti e impostazioni di GitHub** (la chiave di Tally nell'environment `segnalazioni`, il ruleset, i permessi di Actions): li vede e li cambia solo lui.
-- **Testi della pagina e del README**: suoi, con piccole PR.
+- **Testi della pagina e del README**: suoi.
 
 ## Procedimenti
 

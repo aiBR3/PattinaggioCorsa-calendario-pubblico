@@ -1,6 +1,6 @@
 # Attività pianificata "Arricchimento calendario pattinaggio corsa"
 
-L'attività pianificata Claude che ogni martedì esegue `agenti/arricchimento.md` la crea e la gestisce il proprietario dalla pagina delle attività pianificate (claude.ai/code/routines, oppure dall'app Claude per computer, scheda Code → Scheduled). Questo file è la memoria della sua configurazione: se l'attività va ricreata, si ricopia da qui. Il testo del prompt è volutamente corto: tutto il procedimento sta in `agenti/arricchimento.md`, nel repository, così si cambia con una PR senza toccare l'attività. Un prompt nuovo si collauda a mano, anche in cieco, prima di creare la sua attività.
+L'attività pianificata Claude che ogni martedì esegue `agenti/arricchimento.md` la crea e la gestisce il proprietario dalla pagina delle attività pianificate (claude.ai/code/routines, oppure dall'app Claude per computer, scheda Code → Scheduled). Questo file è la memoria della sua configurazione: se l'attività va ricreata, si ricopia da qui. Il testo del prompt è volutamente corto: tutto il procedimento sta in `agenti/arricchimento.md`, nel repository, così si cambia lì senza toccare l'attività. Un prompt nuovo si collauda a mano, anche in cieco, prima di creare la sua attività.
 
 ## Testo del prompt (da incollare tale e quale)
 
@@ -35,7 +35,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 - Per provarla fuori orario: "Run now" nella pagina dell'attività; senza una PR `raccolta/…` aperta l'agente resta su `main` e fa solo il ricontrollo delle voci vecchie (Passo 1 del prompt), aprendo al massimo una PR `arricchimento/AAAA-MM-GG`.
 - Ogni esecuzione compare in "History" nella pagina dell'attività e si apre come una sessione: lì si legge cosa ha fatto. "Succeeded" dice solo che la sessione è finita senza errore, non che il lavoro è giusto: la verifica è la PR. L'esito in breve sta anche nella scheda Actions del repository, "Esito delle attività pianificate".
 - Per sospendere: l'interruttore in alto nella pagina dell'attività. Per cambiare orario, modello, ambiente o prompt: menu accanto al nome → Edit → Save changes. Per tutte e tre le attività: il controllo dei guasti si aspetta un esito in ogni giorno previsto, quindi un'attività sospesa fa aprire l'avviso dell'esito mancante, e se cambia il giorno di un'attività va cambiato anche `giorno_previsto` in `script/segnala_guasti.py` (`script/LEGGIMI.md`, "Avvisi dei guasti").
-- Il testo del prompt si cambia qui e poi nell'attività; `agenti/arricchimento.md` si cambia solo con una PR.
+- Il testo del prompt si cambia qui e poi nell'attività; `agenti/arricchimento.md` si cambia solo nel repository.
 
 # Attività pianificata "Rilettura mensile calendario pattinaggio corsa"
 
@@ -76,7 +76,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 - Per provarla subito: "Run now" nella pagina dell'attività. Nei giorni senza giro si ferma con "Oggi non è previsto nessun giro di rilettura": è il comportamento atteso. Per forzare un giro fuori calendario si avvia una sessione a mano con lo stesso testo più le parole "giro completo" (o "giro corto").
 - Senza novità non apre PR e non scrive nel repository: l'esito si legge nella scheda Actions ("Esito delle attività pianificate"), nella pagina dell'attività ("History") e nella notifica di fine esecuzione.
 - Quando apre una PR (ramo `rilettura/AAAA-MM-GG`), in cima al testo ci sono le cose da decidere; l'agente non le applica: che cosa ne fa il proprietario sta in `appunti/compiti-del-proprietario.md`.
-- Il testo del prompt si cambia qui e poi nell'attività; `agenti/rilettura-mensile.md` si cambia solo con una PR.
+- Il testo del prompt si cambia qui e poi nell'attività; `agenti/rilettura-mensile.md` si cambia solo nel repository.
 
 # Attività pianificata "Scoperta calendario pattinaggio corsa"
 
@@ -117,5 +117,5 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 - Per provarla subito: "Run now" nella pagina dell'attività. Fa un giro intero in qualunque giorno; il giorno decide solo quali frasi usa quando sono più di 10.
 - Senza voci nuove e senza fonti nuove non apre PR e non scrive nel repository: l'esito si legge nella scheda Actions ("Esito delle attività pianificate"), nella pagina dell'attività ("History") e nella notifica di fine esecuzione.
 - Quando apre una PR (ramo `scoperta/AAAA-MM-GG`), le voci nuove sono in una tabella in cima e le cose da decidere subito dopo. Una fonte nuova arriva sempre `da_verificare`: come la attiva il proprietario, o la scarta, sta in `appunti/compiti-del-proprietario.md`.
-- Le frasi della ricerca aperta si cambiano in `agenti/scoperta-ricerche.md`, con una PR: l'attività non va toccata.
-- Il testo del prompt si cambia qui e poi nell'attività; `agenti/scoperta.md` si cambia solo con una PR.
+- Le frasi della ricerca aperta si cambiano in `agenti/scoperta-ricerche.md`: l'attività non va toccata.
+- Il testo del prompt si cambia qui e poi nell'attività; `agenti/scoperta.md` si cambia solo nel repository.
