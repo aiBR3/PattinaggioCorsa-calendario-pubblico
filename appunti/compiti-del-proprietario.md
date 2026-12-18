@@ -6,7 +6,7 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 
 - **Issue dei guasti** (filtro `label:automatico`; come nascono: `script/LEGGIMI.md`, "Avvisi dei guasti"): le guarda, rimedia e le chiude; il guasto successivo ne apre una nuova. Un workflow a orario spento (`raccolta.yml` o `societa.yml`) che la riattivazione automatica non ha rimesso in funzione si riattiva a mano dalla sua pagina in Actions.
 - **Issue del promemoria** (filtro `label:promemoria`; come nasce: `script/LEGGIMI.md`, "Promemoria mensile"): il 1° del mese, con la lista della sezione "A calendario"; la chiude quando ha fatto.
-- **Pull request.** Le fonde solo lui: nel ruleset "Protezione su main" è l'unico che può scavalcare "Restrict updates", quindi spunta "Merge without waiting for requirements to be met (bypass rules)" e preme "Bypass rules and merge"; un'approvazione decade ai commit successivi. GitHub chiede la sua revisione quando una PR tocca file fuori dalle eccezioni di `CODEOWNERS`: è il segno che c'è altro oltre ai dati. Sulle PR automatiche `fusione.yml` scrive ogni giorno, in un commento che si aggiorna, se si fonderebbero da sole e perché (`script/LEGGIMI.md`, "Valutazione della fusione"): è un parere, non fonde; un commento, una revisione o un push del proprietario lo fanno rispondere no. Le cose da decidere stanno in cima al testo della PR o al commento dell'agente; le decide lui:
+- **Pull request.** Le fonde solo lui: nel ruleset "main protetto" è l'unico che può scavalcare "Restrict updates", quindi spunta "Merge without waiting for requirements to be met (bypass rules)" e preme "Bypass rules and merge"; un'approvazione decade ai commit successivi. GitHub chiede la sua revisione quando una PR tocca file fuori dalle eccezioni di `CODEOWNERS`: è il segno che c'è altro oltre ai dati. Sulle PR automatiche `fusione.yml` scrive ogni giorno, in un commento che si aggiorna, se si fonderebbero da sole e perché (`script/LEGGIMI.md`, "Valutazione della fusione"): è un parere, non fonde; un commento, una revisione o un push del proprietario lo fanno rispondere no. Le cose da decidere stanno in cima al testo della PR o al commento dell'agente; le decide lui:
 
 | Che cosa decide | Dove sta la regola che ferma l'agente |
 |---|---|
@@ -29,7 +29,7 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 
 ## Quando cambia qualcosa
 
-- **Commit diretti.** Nel ruleset "Protezione su main" è nella lista di chi scavalca le regole in modalità "Always allow": può fare commit su `main` da git o dalla pagina di GitHub, senza PR. Un commit che non passa i controlli non viene pubblicato (`script/LEGGIMI.md`).
+- **Commit diretti.** Nel ruleset "main protetto" è nella lista di chi scavalca le regole in modalità "Always allow": può fare commit su `main` da git o dalla pagina di GitHub, senza PR. Force push e cancellazione di `main` restano bloccati anche per lui dal ruleset "main no force push", che non ha nessuno nella lista di chi scavalca. Un commit che non passa i controlli non viene pubblicato (`script/LEGGIMI.md`).
 - **Attività pianificate**: si creano e si cambiano dalla loro pagina (orario, modello, impegno, testo). Quando un testo di `agenti/attivita-pianificata.md` cambia, appena è su `main` va ricopiato nell'attività.
 - **Frasi della scoperta**: `agenti/scoperta-ricerche.md`.
 - **Limiti dei prompt**: si ritarano, nelle tabelle "Limiti" dei prompt, quando le PR elencano una volta dopo l'altra voci lasciate fuori (sezioni "Non fatto" e "Non rilette").
