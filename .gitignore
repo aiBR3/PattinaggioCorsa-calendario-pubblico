@@ -8,3 +8,6 @@ __pycache__/
 
 # Uscita generata in locale (su Pages la genera il workflow)
 uscita/
+
+# Chiavi private (per esempio quella di una GitHub App): in un repository pubblico non devono mai entrare
+*.pem
