@@ -1,9 +1,2 @@
+# Tutti i file sono del proprietario: ogni pull request aspetta la sua approvazione (regola 1 di CLAUDE.md). Quali file una PR automatica può toccare lo dice FILE_DI_DATI in script/valuta_fusione.py.
 * @aiBR3
-
-# Eccezione: i file che la raccolta e l'arricchimento scrivono ogni settimana non hanno un responsabile, così la loro pull request non resta bloccata.
-/dati/eventi.yaml
-/dati/societa.yaml
-/dati/segnalazioni.yaml
-/dati/fisr_comunicati.yaml
-/dati/fisr_programmi_gare.yaml
-/dati/fisr_raccolta.json

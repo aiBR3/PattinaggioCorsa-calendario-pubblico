@@ -2,7 +2,7 @@
 """
 valuta_fusione.py — per ogni pull request automatica aperta dice se si fonderebbe da sola e perché, in un commento sulla PR (uno per PR, aggiornato quando cambia). Non fonde, non approva e non tocca i rami. I criteri e il perché di ognuno: script/LEGGIMI.md, "Valutazione della fusione".
 
-Non esegue mai codice della PR: unisce la PR a main con `git merge-tree` (senza toccare la cartella di lavoro), legge i file di dati dell'unione e rifà i controlli di `script/verifica.py` in una copia di main con sopra i soli file cambiati dalla PR, che devono essere file di dati delle eccezioni di CODEOWNERS.
+Non esegue mai codice della PR: unisce la PR a main con `git merge-tree` (senza toccare la cartella di lavoro), legge i file di dati dell'unione e rifà i controlli di `script/verifica.py` in una copia di main con sopra i soli file cambiati dalla PR, che devono essere i file di dati che le automazioni scrivono (FILE_DI_DATI).
 
 Parla con GitHub solo con `gh api`, come segnala_guasti.py, da cui prende le chiamate e i controlli sulla forma delle risposte: REST per tutto, più una domanda GraphQL per PR per sapere se il testo della PR o un rapporto dell'agente sono stati modificati dopo essere stati scritti, perché REST non lo dice. Va lanciato dalla radice di un clone con la storia di main (nel workflow: actions/checkout con fetch-depth 0); i commit delle PR li scarica da sé.
 
@@ -63,7 +63,7 @@ AUTOMAZIONI = {
 }
 ASSOCIAZIONI_DI_CHI_HA_ACCESSO = {"COLLABORATOR", "MEMBER"}  # chi può scrivere nel repository senza esserne il proprietario
 
-# File di dati che lo script sa leggere: dove sta l'elenco delle voci, qual è la loro chiave e, se la chiave può essere vuota, quale campo la sostituisce (dati/LEGGIMI.md; per le società senza codice FISR fa come raccogli_societa.py). None = file grezzo, senza voci da controllare.
+# I file di dati che le automazioni scrivono, gli unici che una PR automatica può toccare (ogni altro file lo rivede il proprietario: in CODEOWNERS tutti i file sono suoi), e come lo script li legge: dove sta l'elenco delle voci, qual è la loro chiave e, se la chiave può essere vuota, quale campo la sostituisce (dati/LEGGIMI.md; per le società senza codice FISR fa come raccogli_societa.py). None = file grezzo, senza voci da controllare.
 FILE_DI_DATI = {
     "dati/eventi.yaml": ("", "id", ""),
     "dati/societa.yaml": ("", "codice_fisr", "nome_fisr"),
@@ -147,28 +147,7 @@ def sezione(testo: str, titolo: str) -> tuple[int, str]:
     return 1, "\n".join(contenuto).strip()
 
 
-# ---------- CODEOWNERS e rami ----------
-
-def leggi_eccezioni(testo: str | None) -> list[str]:
-    """I file senza responsabile di CODEOWNERS: le righe con un solo percorso, senza proprietario."""
-    if testo is None:
-        raise ErroreFusione("CODEOWNERS non c'è su main: senza l'elenco delle eccezioni non si può valutare nessuna PR")
-    eccezioni = []
-    for riga in testo.splitlines():
-        riga = riga.split("#", 1)[0].strip()
-        if not riga:
-            continue
-        parti = riga.split()
-        if len(parti) != 1:
-            continue
-        percorso = parti[0]
-        if not percorso.startswith("/") or any(segno in percorso for segno in "*?[]!") or percorso.endswith("/"):
-            raise ErroreFusione(f"CODEOWNERS: l'eccezione {percorso!r} non è il percorso di un file dalla radice (/cartella/file): lo script non sa leggerla")
-        eccezioni.append(percorso.lstrip("/"))
-    if not eccezioni:
-        raise ErroreFusione("CODEOWNERS non ha eccezioni: nessun file si potrebbe fondere da solo")
-    return eccezioni
-
+# ---------- rami ----------
 
 def tipo_del_ramo(ramo: object) -> str | None:
     if not isinstance(ramo, str):
@@ -215,13 +194,13 @@ def criterio_ramo_e_autore(pr: dict, repository: str, agente: str) -> Criterio:
     return Criterio(nome, True, f"ramo `{ramo}`, aperta {chi}")
 
 
-def criterio_file(unione: Unione, eccezioni: list[str]) -> Criterio:
-    nome = "Solo file di dati delle eccezioni di CODEOWNERS"
+def criterio_file(unione: Unione, file_ammessi: list[str]) -> Criterio:
+    nome = "Solo file di dati delle PR automatiche"
     if not unione.albero:
         return Criterio(nome, None, "non provato: la PR non si unisce a main")
     if not unione.file:
         return Criterio(nome, False, "unita a main, la PR non cambia nessun file")
-    fuori = [percorso for _, percorso in unione.file if percorso not in eccezioni]
+    fuori = [percorso for _, percorso in unione.file if percorso not in file_ammessi]
     if fuori:
         return Criterio(nome, False, f"tocca anche {elenco_breve(fuori)}: li rivede il proprietario")
     return Criterio(nome, True, f"tocca {elenco_breve([percorso for _, percorso in unione.file])}")
@@ -289,8 +268,8 @@ def confronta_voci(percorso: str, testo_main: str | None, testo_unito: str | Non
     return toccate, tolte
 
 
-def criteri_dei_dati(unione: Unione, eccezioni: list[str], leggi_main, leggi_unito) -> tuple[Criterio, Criterio]:
-    """Due criteri sulle voci toccate dei file delle eccezioni: nessuna voce del calendario `da_verificare` o tolta; nessun segno di qualcosa da decidere. Gli altri file li ferma già il criterio dei file."""
+def criteri_dei_dati(unione: Unione, file_ammessi: list[str], leggi_main, leggi_unito) -> tuple[Criterio, Criterio]:
+    """Due criteri sulle voci toccate dei file di dati delle PR automatiche: nessuna voce del calendario `da_verificare` o tolta; nessun segno di qualcosa da decidere. Gli altri file li ferma già il criterio dei file."""
     nome_voci = "Nessuna voce del calendario toccata è `da_verificare` o tolta"
     nome_segni = "Nessun segno da decidere nelle voci toccate"
     if not unione.albero:
@@ -300,7 +279,7 @@ def criteri_dei_dati(unione: Unione, eccezioni: list[str], leggi_main, leggi_uni
     segni: list[str] = []
     illeggibili: list[str] = []
     for _, percorso in unione.file:
-        if percorso not in eccezioni:
+        if percorso not in file_ammessi:
             continue
         if percorso not in FILE_DI_DATI:
             illeggibili.append(percorso)
@@ -691,7 +670,7 @@ def elenco(api, percorso: str, che_cosa: str) -> list[dict]:
     return risposta
 
 
-def valuta_pr(api, git: Git, repository: str, numero: int, sha_main: str, eccezioni: list[str], agente: str, prova: bool = True) -> tuple[list[Criterio], str]:
+def valuta_pr(api, git: Git, repository: str, numero: int, sha_main: str, file_ammessi: list[str], agente: str, prova: bool = True) -> tuple[list[Criterio], str]:
     """I criteri di una PR e il commit della PR guardato. Con prova=False non esegue i controlli (per le prove automatiche dello script)."""
     proprietario = repository.split("/")[0]
     pr = sg.dizionario(api.chiama("GET", f"repos/{repository}/pulls/{numero}"), f"PR #{numero}")
@@ -713,11 +692,11 @@ def valuta_pr(api, git: Git, repository: str, numero: int, sha_main: str, eccezi
     interventi_testi = interventi_nei_testi(da_controllare, modifiche, proprietario, agente) if modifiche is not None else []
     testi = testi_dell_agente(pr, rapporti, automazione) if tipo else []
     push = push_del_ramo(attivita)
-    criterio_voci, criterio_segni = criteri_dei_dati(unione, eccezioni, lambda percorso: git.leggi(sha_main, percorso), lambda percorso: git.leggi(unione.albero, percorso))
+    criterio_voci, criterio_segni = criteri_dei_dati(unione, file_ammessi, lambda percorso: git.leggi(sha_main, percorso), lambda percorso: git.leggi(unione.albero, percorso))
     criteri = [
         criterio_ramo,
         criterio_unione(unione),
-        criterio_file(unione, eccezioni),
+        criterio_file(unione, file_ammessi),
         criterio_voci,
         criterio_segni,
         criterio_dubbi(testi, automazione) if tipo else Criterio("Dubbi dell'agente: «Nessuno.»", None, "non provato: non è il ramo di un'automazione"),
@@ -759,7 +738,7 @@ def valuta(api, git: Git, repository: str, numero: int | None, scrivi: bool, esi
     riferimento = sg.dizionario(api.chiama("GET", f"repos/{repository}/git/ref/heads/{RAMO_PRINCIPALE}"), "ramo main")
     sha_main = str((riferimento.get("object") or {}).get("sha") or "") if isinstance(riferimento.get("object"), dict) else ""
     git.assicura_commit(sha_main, f"refs/heads/{RAMO_PRINCIPALE}")
-    eccezioni = leggi_eccezioni(git.leggi(sha_main, "CODEOWNERS"))
+    file_ammessi = list(FILE_DI_DATI)
     if numero is not None:
         pr = sg.dizionario(api.chiama("GET", f"repos/{repository}/pulls/{numero}"), f"PR #{numero}")
         numeri = [numero] if pr.get("state") == "open" else []
@@ -778,7 +757,7 @@ def valuta(api, git: Git, repository: str, numero: int | None, scrivi: bool, esi
             esito.scrivi("Nessuna PR automatica aperta: niente da valutare")
     risultati: dict[int, bool] = {}
     for numero_pr in sorted(numeri):
-        criteri, sha_pr = valuta_pr(api, git, repository, numero_pr, sha_main, eccezioni, agente, prova)
+        criteri, sha_pr = valuta_pr(api, git, repository, numero_pr, sha_main, file_ammessi, agente, prova)
         si = all(criterio.riuscito is True for criterio in criteri)
         risultati[numero_pr] = si
         esito.scrivi(f"PR #{numero_pr}: si fonderebbe da sola: {'sì' if si else 'no'}" + ("" if si else " (" + "; ".join(criterio.nome for criterio in criteri if criterio.riuscito is not True) + ")"))
