@@ -33,7 +33,7 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 - **Attività pianificate**: si creano e si cambiano dalla loro pagina (orario, modello, impegno, testo). Quando un testo di `agenti/attivita-pianificata.md` cambia, appena è su `main` va ricopiato nell'attività.
 - **Frasi della scoperta**: `agenti/scoperta-ricerche.md`.
 - **Limiti dei prompt**: si ritarano, nelle tabelle "Limiti" dei prompt, quando le PR elencano una volta dopo l'altra voci lasciate fuori (sezioni "Non fatto" e "Non rilette").
-- **Segreti e impostazioni di GitHub** (la chiave di Tally nell'environment `segnalazioni`, la variabile del repository `ACCOUNT_AGENTI` con il nome utente dell'account degli agenti, che serve a `fusione.yml` e va cambiata se cambia quell'account, i ruleset, i permessi di Actions, la policy delle Actions "workflow protetti", che lascia avviare i workflow solo a lui: quelli avviati dall'account degli agenti, anche con un push su un ramo, non partono): li vede e li cambia solo lui.
+- **Segreti e impostazioni di GitHub** (la chiave di Tally nell'environment `segnalazioni`, la variabile del repository `ACCOUNT_AGENTI` con il nome utente dell'account degli agenti, che serve a `fusione.yml` e a `controllo.yml` e va cambiata se cambia quell'account, i ruleset, i permessi di Actions, la policy delle Actions "workflow protetti", che lascia avviare i workflow solo a lui: quelli avviati dall'account degli agenti, anche con un push su un ramo, non partono): li vede e li cambia solo lui.
 - **Testi della pagina e del README**: suoi.
 
 ## Procedimenti

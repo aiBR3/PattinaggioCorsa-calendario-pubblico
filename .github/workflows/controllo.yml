@@ -30,6 +30,8 @@ jobs:
       - name: Controlla e segnala i guasti
         env:
           GH_TOKEN: ${{ github.token }}
+          # Il nome utente dell'account degli agenti, che controlla riconosce dal nome (script/LEGGIMI.md, "Avvisi dei guasti"): senza, il controllo si ferma e lo dice il passo seguente.
+          ACCOUNT_AGENTI: ${{ vars.ACCOUNT_AGENTI }}
         run: |
           set -euo pipefail
           python3 script/segnala_guasti.py controlla --scrivi | tee controllo.txt

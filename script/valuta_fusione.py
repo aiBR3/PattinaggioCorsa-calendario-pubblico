@@ -62,7 +62,6 @@ AUTOMAZIONI = {
     "scoperta": Automazione("agente", "", "Da decidere", True, True, frozenset({"agente"})),
 }
 ASSOCIAZIONI_DI_CHI_HA_ACCESSO = {"COLLABORATOR", "MEMBER"}  # chi può scrivere nel repository senza esserne il proprietario
-ESPRESSIONE_NOME_UTENTE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 
 # File di dati che lo script sa leggere: dove sta l'elenco delle voci, qual è la loro chiave e, se la chiave può essere vuota, quale campo la sostituisce (dati/LEGGIMI.md; per le società senza codice FISR fa come raccogli_societa.py). None = file grezzo, senza voci da controllare.
 FILE_DI_DATI = {
@@ -188,23 +187,6 @@ def e_il_bot(elemento: dict) -> bool:
     return utente.get("login") == sg.BOT_DI_ACTIONS and utente.get("type") == "Bot"
 
 
-def e_l_agente(nome: str, agente: str) -> bool:
-    """Vero se il nome utente è quello dell'account degli agenti; GitHub non distingue maiuscole e minuscole nei nomi utente."""
-    return bool(nome) and nome.casefold() == agente.casefold()
-
-
-def valida_agente(agente: object, proprietario: str) -> str:
-    """Il nome utente dell'account degli agenti, controllato; i messaggi d'errore non lo ripetono, perché finirebbero nei log pubblici."""
-    if not isinstance(agente, str) or not agente.strip():
-        raise ErroreFusione("manca il nome dell'account degli agenti: passarlo con --account-agenti o con la variabile ACCOUNT_AGENTI (nel workflow: la variabile del repository con lo stesso nome)")
-    agente = agente.strip()
-    if not ESPRESSIONE_NOME_UTENTE.match(agente):
-        raise ErroreFusione("il nome dell'account degli agenti (ACCOUNT_AGENTI) non è un nome utente di GitHub valido")
-    if agente.casefold() == proprietario.casefold() or agente == sg.BOT_DI_ACTIONS:
-        raise ErroreFusione("il nome dell'account degli agenti (ACCOUNT_AGENTI) è quello del proprietario o del bot di Actions: deve essere l'account secondario")
-    return agente
-
-
 # ---------- criteri ----------
 
 def criterio_ramo_e_autore(pr: dict, repository: str, agente: str) -> Criterio:
@@ -227,7 +209,7 @@ def criterio_ramo_e_autore(pr: dict, repository: str, agente: str) -> Criterio:
         return Criterio(nome, False, "la PR non è aperta")
     if automazione.autore == "bot" and not e_il_bot(pr):
         return Criterio(nome, False, f"le PR `{tipo}/…` le apre il bot di Actions, questa no: può venire da una chat")
-    if automazione.autore == "agente" and not e_l_agente(login(pr), agente):
+    if automazione.autore == "agente" and not sg.e_l_agente(login(pr), agente):
         return Criterio(nome, False, f"le PR `{tipo}/…` le apre l'account di Claude, questa no: può venire da una persona")
     chi = "dal bot di Actions" if automazione.autore == "bot" else "dall'account di Claude"
     return Criterio(nome, True, f"ramo `{ramo}`, aperta {chi}")
@@ -371,7 +353,7 @@ def classifica_commenti(commenti: list[dict], automazione: Automazione, propriet
         giorno = str(commento.get("created_at") or "")[:10]
         if associazione == "OWNER" or login(commento) == proprietario:
             interventi.append(f"un commento del proprietario ({giorno})")
-        elif e_l_agente(login(commento), agente):
+        elif sg.e_l_agente(login(commento), agente):
             if automazione.testata_rapporto and corpo.lstrip().startswith(automazione.testata_rapporto):
                 rapporti.append(commento)
             else:
@@ -498,7 +480,7 @@ def interventi_nei_testi(testi: list[Testo], modifiche: dict[str, tuple[datetime
         quando, chi = modifica
         if chi and chi == proprietario:
             da_chi = "dal proprietario"
-        elif e_l_agente(chi, agente):
+        elif sg.e_l_agente(chi, agente):
             da_chi = "dall'account di Claude, cioè da una chat"
         else:
             da_chi = "da un altro account"
@@ -516,7 +498,7 @@ def interventi_nei_push(push: list[tuple[datetime, str, str]], automazione: Auto
         elif chi == sg.BOT_DI_ACTIONS:
             if "bot" not in automazione.chi_fa_push:
                 interventi.append(f"un push del bot di Actions, che su questo ramo non scrive ({giorno})")
-        elif e_l_agente(chi, agente):
+        elif sg.e_l_agente(chi, agente):
             if "agente" not in automazione.chi_fa_push:
                 interventi.append(f"un push dell'account di Claude, che su questo ramo non scrive: una chat ({giorno})")
         else:
@@ -773,7 +755,7 @@ def scrivi_commento(api, repository: str, numero: int, corpo: str, scrivi: bool,
 
 
 def valuta(api, git: Git, repository: str, numero: int | None, scrivi: bool, esito: sg.Esito, agente: str, prova: bool = True) -> dict[int, bool]:
-    agente = valida_agente(agente, repository.split("/")[0])
+    agente = sg.valida_account_agenti(agente, repository.split("/")[0])
     riferimento = sg.dizionario(api.chiama("GET", f"repos/{repository}/git/ref/heads/{RAMO_PRINCIPALE}"), "ramo main")
     sha_main = str((riferimento.get("object") or {}).get("sha") or "") if isinstance(riferimento.get("object"), dict) else ""
     git.assicura_commit(sha_main, f"refs/heads/{RAMO_PRINCIPALE}")
@@ -824,7 +806,7 @@ def principale(argomenti: list[str] | None = None, api=None, git: Git | None = N
             if not re.fullmatch(r"[1-9][0-9]{0,6}", str(opzioni.pr).strip()):
                 raise ErroreFusione(f"--pr deve essere il numero di una PR: ricevuto {str(opzioni.pr)[:40]!r}")
             numero = int(str(opzioni.pr).strip())
-        agente = valida_agente(opzioni.account_agenti if opzioni.account_agenti is not None else os.environ.get("ACCOUNT_AGENTI", ""), repository.split("/")[0])
+        agente = sg.valida_account_agenti(opzioni.account_agenti if opzioni.account_agenti is not None else os.environ.get("ACCOUNT_AGENTI", ""), repository.split("/")[0])
         cartella = Path(os.getcwd())
         if git is None:
             if not (cartella / ".git").exists():
