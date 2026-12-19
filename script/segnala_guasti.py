@@ -2,11 +2,10 @@
 """
 segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento, la rilettura, la scoperta, l'aggiornamento del registro delle società, la pubblicazione, il controllo giornaliero, il promemoria mensile o la valutazione della fusione non funzionano: una issue per tipo di guasto, assegnata a lui. Come funziona e perché: script/LEGGIMI.md, "Avvisi dei guasti".
 
-Quattro comandi:
+Tre comandi:
   segnala         apre la issue del tipo indicato, con le etichette `automatico` e `guasto: TIPO`, assegnata al proprietario; se una issue di quel tipo è già aperta, vi aggiunge un commento che lo nomina. Lo usano i job "avvisi" di raccolta.yml, societa.yml e pubblica.yml, controllo.yml quando il controllo stesso non finisce, promemoria.yml quando non riesce ad aprire la issue del mese, fusione.yml quando la valutazione non finisce e gli agenti quando un passo si blocca.
-  controlla       guarda da fuori se raccolta, arricchimento, rilettura e scoperta hanno fatto il loro lavoro e segnala da sé ciò che non va: il workflow raccolta.yml non è attivo; nessuna raccolta a orario negli ultimi 8 giorni; l'ultima raccolta a orario è finita male; una PR di raccolta aperta da prima dell'ultimo martedì non ha commenti dell'agente da quel martedì; manca l'esito dell'ultimo giorno previsto di un'attività pianificata. Lo lanciano gli agenti all'avvio e, ogni giorno, controllo.yml.
-  esito           registra l'esito di un'attività pianificata avviando esito.yml, con il tipo, il giorno, com'è finita e una riga di riassunto nel titolo dell'esecuzione. Lo usano gli agenti alla fine, anche quando si fermano prima.
-  riassumi-esito  controlla i dati di un esito e ne stampa il riassunto in Markdown, senza chiamare GitHub. Lo usa esito.yml.
+  controlla       guarda da fuori se raccolta, arricchimento, rilettura e scoperta hanno fatto il loro lavoro e segnala da sé ciò che non va: il workflow raccolta.yml non è attivo; nessuna raccolta a orario negli ultimi 8 giorni; l'ultima raccolta a orario è finita male; una PR di raccolta aperta da prima dell'ultimo martedì non ha commenti dell'agente da quel martedì; manca l'esito dell'ultimo giorno previsto di un'attività pianificata; manca la issue degli esiti, o ce n'è più d'una. Lo lanciano gli agenti all'avvio e, ogni giorno, controllo.yml.
+  esito           registra l'esito di un'attività pianificata con un commento nella issue degli esiti: una riga con il tipo, il giorno, com'è finita e un riassunto. Lo usano gli agenti alla fine, anche quando si fermano prima.
 
 Una issue esterna non viene mai toccata: lo script considera sue solo le issue aperte dal bot di Actions, dal proprietario o da un collaboratore, e non legge il loro testo se non per cercare i propri segni `<!-- chiave: … -->`, che servono a non segnalare due volte lo stesso guasto (memoria di 30 giorni, aperte e chiuse). Ciò che arriva con --cosa e con --riga viene ripulito: una riga sola, al massimo 300 caratteri (200 per --riga), senza menzioni (la chiocciola diventa ＠) né marcatori HTML.
 
@@ -16,7 +15,6 @@ Uso:
   python3 script/segnala_guasti.py segnala --tipo raccolta|arricchimento|rilettura|scoperta|societa|pubblicazione|controllo|promemoria|fusione --cosa "…" [--cosa "…"] [--url URL] [--chiave CHIAVE] [--scrivi]
   python3 script/segnala_guasti.py controlla [--scrivi]
   python3 script/segnala_guasti.py esito --tipo arricchimento|rilettura|scoperta --esito completata|"nessun giro"|bloccata --riga "…" [--scrivi]
-  python3 script/segnala_guasti.py riassumi-esito --tipo … --data AAAA-MM-GG --esito … --riga "…"
 Senza --scrivi legge da GitHub e stampa che cosa farebbe, senza scrivere nulla. Esce con 0 quando ha finito, anche se ha trovato guasti; con 1 quando non ha potuto fare il suo lavoro (ingressi non validi, gh assente, API che non risponde o risponde in una forma inattesa).
 """
 
@@ -82,8 +80,8 @@ ORA_LIMITE_APERTURA = time(3, 0, tzinfo=timezone.utc)  # una PR di raccolta aper
 PREFISSO_RAMO_RACCOLTA = "raccolta/"
 RAMO_PRINCIPALE = "main"
 
-# Esito delle attività pianificate: i nomi e i valori stanno solo qui; esito.yml li ripete nelle sue scelte e prove_segnala_guasti.py controlla che coincidano.
-WORKFLOW_ESITI = "esito.yml"
+# Esito delle attività pianificate: i nomi e i valori stanno solo qui. Ogni esito è un commento nella issue aperta dal proprietario con questo titolo e bloccata, così la commentano solo lui e i collaboratori; contano solo i commenti di un autore fidato (autore_fidato).
+TITOLO_ISSUE_ESITI = "Esiti delle attività pianificate"
 ATTIVITA_CON_ESITO = {
     "arricchimento": "dell'arricchimento",
     "rilettura": "della rilettura",
@@ -93,9 +91,8 @@ ATTIVITA_CON_ESITO = {
 GIORNI_DEL_MESE_DELLA_SCOPERTA = (10, 25)
 ESITI_DELLE_ATTIVITA = ("completata", "nessun giro", "bloccata")
 LUNGHEZZA_MASSIMA_RIGA_ESITO = 200
-MODELLO_TITOLO_ESITO = "{tipo} del {data} — {esito}: {riga}"
-ESPRESSIONE_TITOLO_ESITO = re.compile("^(" + "|".join(map(re.escape, ATTIVITA_CON_ESITO)) + r") del (\d{4}-\d{2}-\d{2}) — (" + "|".join(map(re.escape, ESITI_DELLE_ATTIVITA)) + ")(?:: |$)")
-ESPRESSIONE_DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MODELLO_RIGA_ESITO = "{tipo} del {data} — {esito}: {riga}"
+ESPRESSIONE_RIGA_ESITO = re.compile("^(" + "|".join(map(re.escape, ATTIVITA_CON_ESITO)) + r") del (\d{4}-\d{2}-\d{2}) — (" + "|".join(map(re.escape, ESITI_DELLE_ATTIVITA)) + ")(?:: |$)")
 
 
 class ErroreGuasti(Exception):
@@ -209,15 +206,6 @@ def valida_esito_attivita(valore: str) -> str:
     return valore
 
 
-def valida_data(testo: str) -> date:
-    if not isinstance(testo, str) or not ESPRESSIONE_DATA.match(testo):
-        raise ErroreGuasti(f"--data deve essere nella forma AAAA-MM-GG: ricevuto {testo!r}")
-    try:
-        return date.fromisoformat(testo)
-    except ValueError as errore:
-        raise ErroreGuasti(f"--data non è un giorno del calendario: {testo!r}") from errore
-
-
 def valida_cose(cose: list[str] | None) -> list[str]:
     if not cose:
         raise ErroreGuasti("manca --cosa: scrivere che cosa non ha funzionato")
@@ -274,6 +262,27 @@ def issue_aperta_del_tipo(api, repository: str, tipo: str) -> dict | None:
         if {ETICHETTA_AUTOMATICO, f"guasto: {tipo}"} <= nomi_delle_etichette(elemento) and isinstance(elemento.get("number"), int):
             return elemento
     return None
+
+
+def cerca_issue_degli_esiti(api, repository: str, esito: Esito) -> tuple[dict | None, str]:
+    """La issue aperta dal proprietario con il titolo TITOLO_ISSUE_ESITI, dove gli agenti registrano gli esiti; restituisce (issue, "") oppure (None, che cosa non va) se non c'è o ce n'è più d'una. Una issue con lo stesso titolo aperta da altri non conta."""
+    proprietario = repository.split("/")[0]
+    risposta = api.chiama("GET", f"repos/{repository}/issues?state=open&creator={quote(proprietario, safe='')}&sort=created&direction=asc&per_page=100")
+    trovate = []
+    for elemento in lista_di_dizionari(risposta, "issue aperte del proprietario"):
+        utente = elemento.get("user") if isinstance(elemento.get("user"), dict) else {}
+        if "pull_request" in elemento or elemento.get("title") != TITOLO_ISSUE_ESITI or utente.get("login") != proprietario or elemento.get("author_association") != "OWNER" or not isinstance(elemento.get("number"), int):
+            continue
+        trovate.append(elemento)
+    if not trovate:
+        return None, f"manca la issue aperta «{TITOLO_ISSUE_ESITI}» del proprietario: senza, gli esiti delle attività pianificate non si registrano né si controllano; va aperta con quel titolo e bloccata (script/LEGGIMI.md, \"Avvisi dei guasti\")"
+    if len(trovate) > 1:
+        numeri = ", ".join(f"#{elemento['number']}" for elemento in trovate)
+        return None, f"ci sono più issue aperte «{TITOLO_ISSUE_ESITI}» del proprietario ({numeri}): ne va tenuta aperta una sola, la più vecchia"
+    issue = trovate[0]
+    if issue.get("locked") is not True:
+        esito.scrivi(f"ATTENZIONE: la issue #{issue['number']} degli esiti non è bloccata: chiunque può commentarla (i commenti di chi viene da fuori non contano)")
+    return issue, ""
 
 
 def chiavi_gia_segnalate(api, repository: str, adesso: datetime) -> set[str]:
@@ -476,60 +485,52 @@ def guasti_dell_arricchimento(api, repository: str, adesso: datetime, esito: Esi
 
 
 def guasti_delle_attivita(api, repository: str, adesso: datetime, esito: Esito) -> list[Guasto]:
-    """Per ogni attività pianificata, l'esito dell'ultimo giorno previsto già finito: ci vuole un'esecuzione riuscita di esito.yml, avviata da main, con il titolo di quel tipo e di quel giorno. I giorni fino a quello in cui esito.yml è arrivato su main non si controllano: allora gli agenti non registravano ancora l'esito."""
-    pagina_actions = f"https://github.com/{repository}/actions/workflows/{WORKFLOW_ESITI}"
-    workflow = dizionario(api.chiama("GET", f"repos/{repository}/actions/workflows/{WORKFLOW_ESITI}"), "workflow degli esiti")
-    stato = workflow.get("state")
-    if not isinstance(stato, str) or not stato:
-        raise ErroreGuasti("workflow degli esiti: stato mancante nella risposta di GitHub")
-    nato_il = istante(workflow.get("created_at"), "workflow degli esiti").date()
+    """Per ogni attività pianificata, l'esito dell'ultimo giorno previsto già finito: ci vuole, nella issue degli esiti, un commento di un autore fidato che cominci con la riga di quell'attività e di quel giorno, scritto quel giorno o dopo. I giorni fino a quello in cui la issue è stata aperta non si controllano: allora gli agenti non registravano ancora l'esito lì. Se la issue manca, o ce n'è più d'una, il guasto è del controllo."""
+    issue, problema = cerca_issue_degli_esiti(api, repository, esito)
+    if issue is None:
+        esito.scrivi(f"GUASTO — {problema}")
+        return [Guasto("controllo", [problema], f"https://github.com/{repository}/issues", f"issue-esiti-{settimana(adesso)}")]
+    numero = issue["number"]
+    pagina = f"https://github.com/{repository}/issues/{numero}"
+    nata_il = istante(issue.get("created_at"), "issue degli esiti").date()
     da_controllare: dict[str, date] = {}
     for tipo, nome in ATTIVITA_CON_ESITO.items():
         giorno = ultimo_giorno_verificabile(adesso, tipo)
-        if giorno <= nato_il:
-            esito.scrivi(f"ok — esito {nome} del {giorno.isoformat()}: non si controlla, {WORKFLOW_ESITI} è arrivato su main il {nato_il.isoformat()}")
+        if giorno <= nata_il:
+            esito.scrivi(f"ok — esito {nome} del {giorno.isoformat()}: non si controlla, la issue degli esiti #{numero} è stata aperta il {nata_il.isoformat()}")
             continue
         da_controllare[tipo] = giorno
     if not da_controllare:
         return []
     dal = min(da_controllare.values()).isoformat()
-    risposta = dizionario(api.chiama("GET", f"repos/{repository}/actions/workflows/{WORKFLOW_ESITI}/runs?event=workflow_dispatch&branch={RAMO_PRINCIPALE}&created={quote('>=' + dal, safe='')}&per_page=100"), "esecuzioni degli esiti")
-    trovate: dict[tuple[str, date], list[tuple[datetime, str, dict]]] = {}
-    for esecuzione in lista_di_dizionari(risposta.get("workflow_runs"), "esecuzioni degli esiti"):
-        titolo = esecuzione.get("display_title")
-        if esecuzione.get("event") != "workflow_dispatch" or esecuzione.get("head_branch") != RAMO_PRINCIPALE or not isinstance(titolo, str):
+    commenti = lista_di_dizionari(api.chiama("GET", f"repos/{repository}/issues/{numero}/comments?since={dal}T00:00:00Z&per_page=100"), f"commenti della issue #{numero} degli esiti")
+    trovati: dict[tuple[str, date], list[tuple[datetime, str]]] = {}
+    for commento in commenti:
+        testo = commento.get("body")
+        if not autore_fidato(commento) or not isinstance(testo, str):
             continue
-        corrisponde = ESPRESSIONE_TITOLO_ESITO.match(titolo)
+        corrisponde = ESPRESSIONE_RIGA_ESITO.match(testo.strip())
         if not corrisponde:
             continue
         try:
             giorno = date.fromisoformat(corrisponde[2])
         except ValueError:
             continue
-        trovate.setdefault((corrisponde[1], giorno), []).append((istante(esecuzione.get("created_at"), "esecuzione degli esiti"), corrisponde[3], esecuzione))
+        scritto = istante(commento.get("created_at"), f"commento della issue #{numero} degli esiti")
+        if scritto.date() < giorno:
+            continue
+        trovati.setdefault((corrisponde[1], giorno), []).append((scritto, corrisponde[3]))
     guasti: list[Guasto] = []
     for tipo, giorno in da_controllare.items():
         nome = f"{ATTIVITA_CON_ESITO[tipo]} del {giorno.isoformat()}"
-        elenco = sorted(trovate.get((tipo, giorno), []), key=lambda trovata: trovata[0], reverse=True)
-        riuscite = [trovata for trovata in elenco if trovata[2].get("status") == "completed" and trovata[2].get("conclusion") == "success"]
-        if riuscite:
-            com_e_finita = riuscite[0][1]
+        elenco = sorted(trovati.get((tipo, giorno), []), reverse=True)
+        if elenco:
+            com_e_finita = elenco[0][1]
             esito.scrivi(f"ok — esito {nome}: {com_e_finita}" + (" (il guasto l'ha già segnalato l'agente)" if com_e_finita == "bloccata" else ""))
             continue
-        if any(trovata[2].get("status") != "completed" for trovata in elenco):
-            esito.scrivi(f"ok — esito {nome}: l'esecuzione di {WORKFLOW_ESITI} è ancora in corso")
-            continue
-        if elenco:
-            ultima = elenco[0][2]
-            cosa = f"l'esito {nome} è arrivato, ma l'esecuzione di {WORKFLOW_ESITI} è finita con esito `{ultima.get('conclusion')}`: il motivo è nell'esecuzione"
-            url = str(ultima.get("html_url") or pagina_actions)
-        else:
-            cosa = f"nessun esito {nome} in {WORKFLOW_ESITI}: l'attività pianificata non è partita o si è fermata prima della fine (che cosa è successo lo dice la pagina dell'attività)"
-            url = pagina_actions
-        if stato != "active":
-            cosa += f"; il workflow {WORKFLOW_ESITI} non è attivo (stato `{stato}`): va riattivato dalla sua pagina in Actions (Enable workflow)"
+        cosa = f"nessun esito {nome} nella issue degli esiti #{numero}: l'attività pianificata non è partita o si è fermata prima della fine (che cosa è successo lo dice la pagina dell'attività)"
         esito.scrivi(f"GUASTO — {cosa}")
-        guasti.append(Guasto(tipo, [cosa], url, chiave_esito(tipo, giorno)))
+        guasti.append(Guasto(tipo, [cosa], pagina, chiave_esito(tipo, giorno)))
     return guasti
 
 
@@ -549,35 +550,29 @@ def controlla(api, repository: str, adesso: datetime, scrivi: bool, esito: Esito
 
 # ---------- esito delle attività pianificate ----------
 
-def titolo_dell_esito(tipo: str, giorno: date, com_e_finita: str, riga: str) -> str:
-    return MODELLO_TITOLO_ESITO.format(tipo=tipo, data=giorno.isoformat(), esito=com_e_finita, riga=riga)
+def riga_dell_esito(tipo: str, giorno: date, com_e_finita: str, riga: str) -> str:
+    return MODELLO_RIGA_ESITO.format(tipo=tipo, data=giorno.isoformat(), esito=com_e_finita, riga=riga)
 
 
 def registra_esito(api, repository: str, tipo: str, com_e_finita: str, riga: str, adesso: datetime, scrivi: bool, esito: Esito) -> str:
-    """Avvia esito.yml da main con i dati dell'esito di oggi (UTC); restituisce in breve che cosa ha fatto. Che l'esecuzione sia andata bene lo controlla poi `controlla`."""
+    """Scrive l'esito di oggi (UTC) come commento della issue degli esiti; restituisce in breve che cosa ha fatto. Gli ingressi si controllano prima di chiamare GitHub."""
     tipo = valida_attivita(tipo)
     com_e_finita = valida_esito_attivita(com_e_finita)
     riga = pulisci_riga_esito(riga)
     giorno = adesso.astimezone(timezone.utc).date()
-    titolo = titolo_dell_esito(tipo, giorno, com_e_finita, riga)
+    testo = riga_dell_esito(tipo, giorno, com_e_finita, riga)
+    issue, problema = cerca_issue_degli_esiti(api, repository, esito)
+    if issue is None:
+        raise ErroreGuasti(problema)
+    numero = issue["number"]
     if not scrivi:
-        esito.scrivi(f"a secco: avvierei {WORKFLOW_ESITI} con il titolo «{titolo}»")
+        esito.scrivi(f"a secco: commenterei la issue #{numero} degli esiti con «{testo}»")
         return "a secco"
-    dati = {"ref": RAMO_PRINCIPALE, "inputs": {"tipo": tipo, "data": giorno.isoformat(), "esito": com_e_finita, "riga": riga}}
-    risposta = api.chiama("POST", f"repos/{repository}/actions/workflows/{WORKFLOW_ESITI}/dispatches", dati)
-    if risposta is not None and not isinstance(risposta, dict):
-        raise ErroreGuasti(f"avvio di {WORKFLOW_ESITI}: la risposta di GitHub ha una forma inattesa")
-    esito.scrivi(f"registrato l'esito: «{titolo}»")
+    commento = dizionario(api.chiama("POST", f"repos/{repository}/issues/{numero}/comments", {"body": testo}), "commento dell'esito")
+    if not isinstance(commento.get("id"), int):
+        raise ErroreGuasti(f"GitHub non ha confermato il commento dell'esito sulla issue #{numero}")
+    esito.scrivi(f"registrato l'esito nella issue #{numero}: «{testo}»")
     return "registrato"
-
-
-def riassunto_dell_esito(tipo: str, data: str, com_e_finita: str, riga: str) -> str:
-    """Il riassunto in Markdown che esito.yml scrive nella pagina dell'esecuzione, dopo aver controllato i dati ricevuti."""
-    tipo = valida_attivita(tipo)
-    giorno = valida_data(data)
-    com_e_finita = valida_esito_attivita(com_e_finita)
-    riga = pulisci_riga_esito(riga)
-    return f"### Esito {ATTIVITA_CON_ESITO[tipo]} del {giorno.isoformat()}\n\n- com'è finita: {com_e_finita}\n- {riga}"
 
 
 # ---------- riga di comando ----------
@@ -591,13 +586,10 @@ def principale(argomenti: list[str] | None = None, api=None, adesso: datetime | 
     modo_segnala.add_argument("--url", default="", help="indirizzo di questo repository su GitHub con i dettagli (esecuzione, PR)")
     modo_segnala.add_argument("--chiave", default="", help="identifica il guasto: se è già stata segnalata negli ultimi 30 giorni non si scrive nulla")
     modo_controlla = modi.add_parser("controlla", help="controlla raccolta, arricchimento, rilettura e scoperta e segnala ciò che non va")
-    modo_esito = modi.add_parser("esito", help=f"registra l'esito di oggi di un'attività pianificata avviando {WORKFLOW_ESITI}")
-    modo_riassumi = modi.add_parser("riassumi-esito", help=f"controlla i dati di un esito e ne stampa il riassunto in Markdown (lo usa {WORKFLOW_ESITI}); non chiama GitHub")
-    for modo in (modo_esito, modo_riassumi):
-        modo.add_argument("--tipo", required=True, help=", ".join(ATTIVITA_CON_ESITO))
-        modo.add_argument("--esito", required=True, help=", ".join(ESITI_DELLE_ATTIVITA))
-        modo.add_argument("--riga", required=True, help=f"in una riga, al massimo {LUNGHEZZA_MASSIMA_RIGA_ESITO} caratteri: i numeri e il link alla PR, oppure dove si è fermata; senza dati di persone")
-    modo_riassumi.add_argument("--data", required=True, help="giorno dell'esecuzione, AAAA-MM-GG")
+    modo_esito = modi.add_parser("esito", help=f"registra l'esito di oggi di un'attività pianificata con un commento nella issue «{TITOLO_ISSUE_ESITI}»")
+    modo_esito.add_argument("--tipo", required=True, help=", ".join(ATTIVITA_CON_ESITO))
+    modo_esito.add_argument("--esito", required=True, help=", ".join(ESITI_DELLE_ATTIVITA))
+    modo_esito.add_argument("--riga", required=True, help=f"in una riga, al massimo {LUNGHEZZA_MASSIMA_RIGA_ESITO} caratteri: i numeri e il link alla PR, oppure dove si è fermata; senza dati di persone")
     for modo in (modo_segnala, modo_controlla, modo_esito):
         modo.add_argument("--repo", default=REPOSITORY_PREDEFINITO)
         modo.add_argument("--scrivi", action="store_true", help="scrive su GitHub (senza: legge e stampa che cosa farebbe)")
@@ -605,9 +597,6 @@ def principale(argomenti: list[str] | None = None, api=None, adesso: datetime | 
     adesso = adesso or datetime.now(timezone.utc)
     esito = Esito()
     try:
-        if opzioni.modo == "riassumi-esito":
-            print(riassunto_dell_esito(opzioni.tipo, opzioni.data, opzioni.esito, opzioni.riga))
-            return 0
         repository = valida_repository(opzioni.repo)
         if opzioni.modo == "segnala":
             guasto = Guasto(valida_tipo(opzioni.tipo), valida_cose(opzioni.cosa), valida_url(opzioni.url, repository), valida_chiave(opzioni.chiave))
