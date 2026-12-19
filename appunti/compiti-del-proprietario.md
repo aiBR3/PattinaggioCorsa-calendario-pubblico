@@ -20,7 +20,7 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 | Fonti nuove della scoperta, sempre `da_verificare`: le attiva o le scarta lui | `agenti/scoperta.md`, passo 5 |
 
 - **Testo libero delle segnalazioni**: annuncio e note restano nel modulo e li legge solo lui; `testo_in_tally: true` in `dati/segnalazioni.yaml` dice che ci sono (`dati/LEGGIMI.md`).
-- **Notifica dell'app Claude a fine attività**: l'esito in breve di ogni esecuzione, anche di una rilettura o di una scoperta senza novità, sta anche nella scheda Actions, "Esito delle attività pianificate" (`agenti/attivita-pianificata.md`). Un'attività che non parte, o non arriva alla fine, apre la issue del suo guasto; che cosa resta scoperto: `script/LEGGIMI.md`, "Avvisi dei guasti".
+- **Notifica dell'app Claude a fine attività**: l'esito in breve di ogni esecuzione, anche di una rilettura o di una scoperta senza novità, sta anche nella issue "Esiti delle attività pianificate" (`agenti/attivita-pianificata.md`). Quella issue la apre lui una volta, con quel titolo esatto, e la blocca ("Lock conversation"): resta aperta, una sola e con quel titolo, perché è lì che gli agenti scrivono e che il controllo legge; ogni esito è un commento, e se le notifiche non gli servono le spegne con "Unsubscribe" sulla issue. Un'attività che non parte, o non arriva alla fine, apre la issue del suo guasto; che cosa resta scoperto: `script/LEGGIMI.md`, "Avvisi dei guasti".
 
 ## A calendario
 
@@ -33,7 +33,7 @@ Che cosa fa il proprietario (aiBR3) e come. I procedimenti che applica solo lui 
 - **Attività pianificate**: si creano e si cambiano dalla loro pagina (orario, modello, impegno, testo). Quando un testo di `agenti/attivita-pianificata.md` cambia, appena è su `main` va ricopiato nell'attività.
 - **Frasi della scoperta**: `agenti/scoperta-ricerche.md`.
 - **Limiti dei prompt**: si ritarano, nelle tabelle "Limiti" dei prompt, quando le PR elencano una volta dopo l'altra voci lasciate fuori (sezioni "Non fatto" e "Non rilette").
-- **Segreti e impostazioni di GitHub** (la chiave di Tally nell'environment `segnalazioni`, il ruleset, i permessi di Actions): li vede e li cambia solo lui.
+- **Segreti e impostazioni di GitHub** (la chiave di Tally nell'environment `segnalazioni`, i ruleset, i permessi di Actions, la policy delle Actions "workflow protetti", che lascia avviare i workflow solo a lui: quelli avviati dall'account degli agenti, anche con un push su un ramo, non partono): li vede e li cambia solo lui.
 - **Testi della pagina e del README**: suoi.
 
 ## Procedimenti
