@@ -1,6 +1,6 @@
 # Calendario pubblico del pattinaggio corsa per Master e Amatori (generato automaticamente)
 
-Un calendario pubblico (compilato periodicamente da script e IA) con le gare e gli eventi di pattinaggio corsa aperti alle categorie **Master** e **Amatori/Fitness**, comprese le pattinate non competitive, **in Italia e nei paesi vicini** (Svizzera, Spagna, Portogallo, Francia, Austria, Germania, Slovenia).
+Un calendario pubblico (compilato periodicamente da script e IA) con le gare e gli eventi di *pattinaggio corsa* aperti alle categorie **Master** e **Amatori/Fitness**, comprese le pattinate non competitive, **in Italia e nei paesi vicini** (Svizzera, Spagna, Portogallo, Francia, Austria, Germania, Slovenia).
 
 Il calendario è un file `.ics` pubblicato con *GitHub Pages* e aggiornato ad ogni modifica.
 
