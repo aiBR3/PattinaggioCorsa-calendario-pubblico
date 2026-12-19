@@ -4,7 +4,7 @@ segnala_guasti.py — avvisa il proprietario quando la raccolta, l'arricchimento
 
 Tre comandi:
   segnala         apre la issue del tipo indicato, con le etichette `automatico` e `guasto: TIPO`, assegnata al proprietario; se una issue di quel tipo è già aperta, vi aggiunge un commento che lo nomina. Lo usano i job "avvisi" di raccolta.yml, societa.yml e pubblica.yml, controllo.yml quando il controllo stesso non finisce, promemoria.yml quando non riesce ad aprire la issue del mese, fusione.yml quando la valutazione non finisce e gli agenti quando un passo si blocca.
-  controlla       guarda da fuori se raccolta, arricchimento, rilettura e scoperta hanno fatto il loro lavoro e segnala da sé ciò che non va: il workflow raccolta.yml non è attivo; nessuna raccolta a orario negli ultimi 8 giorni; l'ultima raccolta a orario è finita male; una PR di raccolta aperta da prima dell'ultimo martedì non ha commenti dell'agente da quel martedì; manca l'esito dell'ultimo giorno previsto di un'attività pianificata; manca la issue degli esiti, o ce n'è più d'una. Lo lanciano gli agenti all'avvio e, ogni giorno, controllo.yml.
+  controlla       guarda da fuori se raccolta, arricchimento, rilettura e scoperta hanno fatto il loro lavoro e segnala da sé ciò che non va: il workflow raccolta.yml non è attivo; nessuna raccolta a orario negli ultimi 8 giorni; l'ultima raccolta a orario è finita male; una PR di raccolta aperta da prima dell'ultimo martedì non ha commenti dell'agente da quel martedì; manca l'esito dell'ultimo giorno previsto di un'attività pianificata; manca la issue degli esiti, o ce n'è più d'una. Lo lanciano gli agenti all'avvio e, ogni giorno, controllo.yml. Riconosce l'account degli agenti dal nome: dalla variabile d'ambiente ACCOUNT_AGENTI o, se manca, dall'account con cui gira gh.
   esito           registra l'esito di un'attività pianificata con un commento nella issue degli esiti: una riga con il tipo, il giorno, com'è finita e un riassunto. Lo usano gli agenti alla fine, anche quando si fermano prima.
 
 Una issue esterna non viene mai toccata: lo script considera sue solo le issue aperte dal bot di Actions, dal proprietario o da un collaboratore, e non legge il loro testo se non per cercare i propri segni `<!-- chiave: … -->`, che servono a non segnalare due volte lo stesso guasto (memoria di 30 giorni, aperte e chiuse). Ciò che arriva con --cosa e con --riga viene ripulito: una riga sola, al massimo 300 caratteri (200 per --riga), senza menzioni (la chiocciola diventa ＠) né marcatori HTML.
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -61,7 +62,8 @@ ETICHETTE = {
 
 BOT_DI_ACTIONS = "github-actions[bot]"
 ASSOCIAZIONI_FIDATE = {"OWNER", "COLLABORATOR"}
-ASSOCIAZIONE_AGENTE = "COLLABORATOR"  # l'account secondario delle sessioni Claude è collaboratore del repository
+# L'account degli agenti (e delle chat) si riconosce dal nome utente, mai dall'associazione «collaboratore», che vale anche per le persone: il nome viene dalla variabile ACCOUNT_AGENTI (nei workflow, la variabile del repository) o, nelle sessioni Claude, dall'account con cui gira gh. Il nome non sta in nessun file e gli script non lo scrivono mai.
+ESPRESSIONE_NOME_UTENTE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 
 LUNGHEZZA_MASSIMA_COSA = 300
 MASSIMO_COSE = 10
@@ -80,7 +82,7 @@ ORA_LIMITE_APERTURA = time(3, 0, tzinfo=timezone.utc)  # una PR di raccolta aper
 PREFISSO_RAMO_RACCOLTA = "raccolta/"
 RAMO_PRINCIPALE = "main"
 
-# Esito delle attività pianificate: i nomi e i valori stanno solo qui. Ogni esito è un commento nella issue aperta dal proprietario con questo titolo e bloccata, così la commentano solo lui e i collaboratori; contano solo i commenti di un autore fidato (autore_fidato).
+# Esito delle attività pianificate: i nomi e i valori stanno solo qui. Ogni esito è un commento nella issue aperta dal proprietario con questo titolo e bloccata, così la commentano solo lui e i collaboratori; contano solo i commenti dell'account degli agenti e del proprietario (autore_dell_esito).
 TITOLO_ISSUE_ESITI = "Esiti delle attività pianificate"
 ATTIVITA_CON_ESITO = {
     "arricchimento": "dell'arricchimento",
@@ -246,6 +248,45 @@ def autore_fidato(elemento: dict) -> bool:
     if utente.get("login") == BOT_DI_ACTIONS and utente.get("type") == "Bot":
         return True
     return elemento.get("author_association") in ASSOCIAZIONI_FIDATE
+
+
+def e_l_agente(nome: object, agente: str) -> bool:
+    """Vero se il nome utente è quello dell'account degli agenti; GitHub non distingue maiuscole e minuscole nei nomi utente."""
+    return isinstance(nome, str) and bool(nome) and nome.casefold() == agente.casefold()
+
+
+def login_di(elemento: dict) -> str:
+    utente = elemento.get("user") if isinstance(elemento.get("user"), dict) else {}
+    return str(utente.get("login") or "")
+
+
+def valida_account_agenti(agente: object, proprietario: str) -> str:
+    """Il nome utente dell'account degli agenti, controllato; i messaggi d'errore non lo ripetono, perché finirebbero nei log pubblici."""
+    if not isinstance(agente, str) or not agente.strip():
+        raise ErroreGuasti("manca il nome dell'account degli agenti: passarlo con --account-agenti o con la variabile ACCOUNT_AGENTI (nel workflow: la variabile del repository con lo stesso nome)")
+    agente = agente.strip()
+    if not ESPRESSIONE_NOME_UTENTE.match(agente):
+        raise ErroreGuasti("il nome dell'account degli agenti (ACCOUNT_AGENTI) non è un nome utente di GitHub valido")
+    if agente.casefold() == proprietario.casefold() or agente == BOT_DI_ACTIONS:
+        raise ErroreGuasti("il nome dell'account degli agenti (ACCOUNT_AGENTI) è quello del proprietario o del bot di Actions: deve essere l'account secondario (se gh usa l'account del proprietario, passare ACCOUNT_AGENTI)")
+    return agente
+
+
+def account_degli_agenti(api, proprietario: str) -> str:
+    """Il nome dell'account degli agenti: dalla variabile d'ambiente ACCOUNT_AGENTI, oppure, se manca, dall'account con cui gira gh (GET user), che nelle sessioni Claude è quello degli agenti. Nei workflow GET user non risponde: lì serve la variabile."""
+    nome = os.environ.get("ACCOUNT_AGENTI", "").strip()
+    if not nome:
+        try:
+            utente = dizionario(api.chiama("GET", "user"), "utente di gh")
+        except ErroreGuasti as errore:
+            raise ErroreGuasti("manca il nome dell'account degli agenti: nei workflow va passata la variabile del repository ACCOUNT_AGENTI, e gh non dice con quale account gira") from errore
+        nome = utente.get("login")
+    return valida_account_agenti(nome, proprietario)
+
+
+def autore_dell_esito(commento: dict, proprietario: str, agente: str) -> bool:
+    """Un esito lo scrivono l'account degli agenti o, a mano, il proprietario: i commenti di altri collaboratori, del bot o di chi viene da fuori non contano."""
+    return commento.get("author_association") == "OWNER" or login_di(commento) == proprietario or e_l_agente(login_di(commento), agente)
 
 
 def nomi_delle_etichette(elemento: dict) -> set[str]:
@@ -450,7 +491,7 @@ def guasti_della_raccolta(api, repository: str, adesso: datetime, esito: Esito) 
     return [Guasto("raccolta", [f"la raccolta a orario del {quando} è finita con esito `{conclusione}`"], url, f"esecuzione-{ultima['id']}")]
 
 
-def guasti_dell_arricchimento(api, repository: str, adesso: datetime, esito: Esito, esito_mancante: bool = False) -> list[Guasto]:
+def guasti_dell_arricchimento(api, repository: str, adesso: datetime, esito: Esito, agente: str, esito_mancante: bool = False) -> list[Guasto]:
     """Le PR di raccolta non lavorate dall'ultimo arricchimento. Con esito_mancante (manca anche l'esito di quel martedì) non danno un secondo avviso: è lo stesso guasto."""
     martedi = ultimo_martedi_verificabile(adesso)
     inizio_martedi = datetime.combine(martedi, time(0, 0, tzinfo=timezone.utc))
@@ -469,7 +510,7 @@ def guasti_dell_arricchimento(api, repository: str, adesso: datetime, esito: Esi
             continue
         da_controllare += 1
         commenti = lista_di_dizionari(api.chiama("GET", f"repos/{repository}/issues/{numero}/comments?since={inizio_martedi.strftime('%Y-%m-%dT%H:%M:%SZ')}&per_page=100"), f"commenti della PR #{numero}")
-        dell_agente = [commento for commento in commenti if commento.get("author_association") == ASSOCIAZIONE_AGENTE and istante(commento.get("created_at"), f"commento della PR #{numero}") >= inizio_martedi]
+        dell_agente = [commento for commento in commenti if e_l_agente(login_di(commento), agente) and istante(commento.get("created_at"), f"commento della PR #{numero}") >= inizio_martedi]
         if dell_agente:
             esito.scrivi(f"ok — la PR di raccolta #{numero} ha un commento dell'agente da martedì {martedi.isoformat()}")
             continue
@@ -484,8 +525,8 @@ def guasti_dell_arricchimento(api, repository: str, adesso: datetime, esito: Esi
     return guasti
 
 
-def guasti_delle_attivita(api, repository: str, adesso: datetime, esito: Esito) -> list[Guasto]:
-    """Per ogni attività pianificata, l'esito dell'ultimo giorno previsto già finito: ci vuole, nella issue degli esiti, un commento di un autore fidato che cominci con la riga di quell'attività e di quel giorno, scritto quel giorno o dopo. I giorni fino a quello in cui la issue è stata aperta non si controllano: allora gli agenti non registravano ancora l'esito lì. Se la issue manca, o ce n'è più d'una, il guasto è del controllo."""
+def guasti_delle_attivita(api, repository: str, adesso: datetime, esito: Esito, agente: str) -> list[Guasto]:
+    """Per ogni attività pianificata, l'esito dell'ultimo giorno previsto già finito: ci vuole, nella issue degli esiti, un commento dell'account degli agenti o del proprietario che cominci con la riga di quell'attività e di quel giorno, scritto quel giorno o dopo. I giorni fino a quello in cui la issue è stata aperta non si controllano: allora gli agenti non registravano ancora l'esito lì. Se la issue manca, o ce n'è più d'una, il guasto è del controllo."""
     issue, problema = cerca_issue_degli_esiti(api, repository, esito)
     if issue is None:
         esito.scrivi(f"GUASTO — {problema}")
@@ -507,7 +548,7 @@ def guasti_delle_attivita(api, repository: str, adesso: datetime, esito: Esito) 
     trovati: dict[tuple[str, date], list[tuple[datetime, str]]] = {}
     for commento in commenti:
         testo = commento.get("body")
-        if not autore_fidato(commento) or not isinstance(testo, str):
+        if not autore_dell_esito(commento, repository.split("/")[0], agente) or not isinstance(testo, str):
             continue
         corrisponde = ESPRESSIONE_RIGA_ESITO.match(testo.strip())
         if not corrisponde:
@@ -534,12 +575,12 @@ def guasti_delle_attivita(api, repository: str, adesso: datetime, esito: Esito) 
     return guasti
 
 
-def controlla(api, repository: str, adesso: datetime, scrivi: bool, esito: Esito) -> list[Guasto]:
+def controlla(api, repository: str, adesso: datetime, scrivi: bool, esito: Esito, agente: str) -> list[Guasto]:
     guasti_raccolta = guasti_della_raccolta(api, repository, adesso, esito)
-    guasti_esiti = guasti_delle_attivita(api, repository, adesso, esito)
+    guasti_esiti = guasti_delle_attivita(api, repository, adesso, esito, agente)
     chiave_martedi = chiave_esito("arricchimento", ultimo_martedi_verificabile(adesso))
     esito_mancante = any(guasto.chiave == chiave_martedi for guasto in guasti_esiti)
-    guasti = guasti_raccolta + guasti_dell_arricchimento(api, repository, adesso, esito, esito_mancante) + guasti_esiti
+    guasti = guasti_raccolta + guasti_dell_arricchimento(api, repository, adesso, esito, agente, esito_mancante) + guasti_esiti
     if guasti:
         chiavi_note = chiavi_gia_segnalate(api, repository, adesso)
         for guasto in guasti:
@@ -604,7 +645,8 @@ def principale(argomenti: list[str] | None = None, api=None, adesso: datetime | 
         elif opzioni.modo == "esito":
             registra_esito(api or ApiGitHub(), repository, opzioni.tipo, opzioni.esito, opzioni.riga, adesso, opzioni.scrivi, esito)
         else:
-            controlla(api or ApiGitHub(), repository, adesso, opzioni.scrivi, esito)
+            api = api or ApiGitHub()
+            controlla(api, repository, adesso, opzioni.scrivi, esito, account_degli_agenti(api, repository.split("/")[0]))
     except ErroreGuasti as errore:
         print(f"ERRORE: {errore}", file=sys.stderr)
         return 1

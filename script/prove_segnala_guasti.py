@@ -8,8 +8,8 @@ Non usa la rete e non tocca GitHub: le funzioni dello script ricevono un'API fin
   - lo stesso guasto (stessa chiave) non si segnala due volte, anche se la issue è stata chiusa;
   - il testo che arriva da fuori non porta menzioni, marcatori HTML né righe in più;
   - senza --scrivi nulla viene scritto;
-  - controlla vede il workflow non attivo, la raccolta saltata, la raccolta finita male e la PR di raccolta non lavorata dall'agente, e non dà falsi allarmi nei casi normali;
-  - controlla vede l'esito mancante dell'ultimo giorno previsto di arricchimento, rilettura e scoperta, conta solo i commenti di un autore fidato nella sola issue degli esiti aperta dal proprietario, non controlla i giorni fino all'apertura della issue, segnala come guasto del controllo la issue mancante o doppia e non segnala due volte lo stesso martedì (esito mancante e PR non lavorata);
+  - controlla vede il workflow non attivo, la raccolta saltata, la raccolta finita male e la PR di raccolta non lavorata dall'agente, e non dà falsi allarmi nei casi normali; l'agente lo riconosce dal nome (ACCOUNT_AGENTI o l'account di gh), non dall'associazione, e il commento di un'altra persona non vale come suo lavoro;
+  - controlla vede l'esito mancante dell'ultimo giorno previsto di arricchimento, rilettura e scoperta, conta solo i commenti dell'agente e del proprietario nella sola issue degli esiti aperta dal proprietario, non controlla i giorni fino all'apertura della issue, segnala come guasto del controllo la issue mancante o doppia e non segnala due volte lo stesso martedì (esito mancante e PR non lavorata);
   - esito commenta la issue degli esiti con la riga ripulita e la data di oggi, in una forma che controlla riconosce, e senza la issue si ferma senza scrivere.
 
 Uso:
@@ -65,6 +65,7 @@ def pr_di_raccolta(numero: int, aperta: str, ramo: str | None = None) -> dict:
 
 PROPRIETARIO = {"login": "aiBR3", "type": "User"}
 AGENTE = {"login": "agente", "type": "User"}
+PERSONA = {"login": "una-persona", "type": "User"}  # un altro collaboratore del repository
 NUMERO_ISSUE_ESITI = 3
 
 
@@ -100,6 +101,8 @@ class ApiFinta:
             self.commenti.setdefault(NUMERO_ISSUE_ESITI, []).extend(esiti)
         self.chiamate: list[tuple[str, str, dict | None]] = []
         self.prossimo = 500
+        self.autore_dei_commenti = (dict(BOT), "NONE")  # chi risulta autore dei commenti scritti: il bot nei workflow, l'account degli agenti nelle sessioni
+        self.utente: dict | None = None  # la risposta di GET user (None: gh non lo dice, come nei workflow)
 
     def scritture(self) -> list[tuple[str, str, dict | None]]:
         return [chiamata for chiamata in self.chiamate if chiamata[0] != "GET"]
@@ -131,7 +134,7 @@ class ApiFinta:
             if metodo == "GET":
                 return [dict(commento) for commento in self.commenti.get(numero, [])]
             self.prossimo += 1
-            commento = {"id": self.prossimo, "body": dati["body"], "user": dict(BOT), "author_association": "NONE", "created_at": "2026-12-10T06:30:00Z"}
+            commento = {"id": self.prossimo, "body": dati["body"], "user": dict(self.autore_dei_commenti[0]), "author_association": self.autore_dei_commenti[1], "created_at": "2026-12-10T06:30:00Z"}
             self.commenti.setdefault(numero, []).append(commento)
             return dict(commento)
         if metodo == "GET" and via == f"{R}/actions/workflows/raccolta.yml":
@@ -140,6 +143,10 @@ class ApiFinta:
             return {"total_count": len(self.esecuzioni), "workflow_runs": [dict(elemento) for elemento in self.esecuzioni]}
         if metodo == "GET" and via == f"{R}/pulls":
             return [dict(elemento) for elemento in self.pr]
+        if metodo == "GET" and via == "user":
+            if self.utente is None:
+                raise sg.ErroreGuasti("gh api GET user non è riuscito: HTTP 403 Resource not accessible by integration")
+            return dict(self.utente)
         raise AssertionError(f"chiamata non prevista: {metodo} {percorso}")
 
 
@@ -167,7 +174,7 @@ def segnala(api, guasto, scrivi=True, adesso=GIOVEDI):
 
 def controlla(api, scrivi=True, adesso=GIOVEDI):
     esito = sg.Esito(stampa=False)
-    guasti = sg.controlla(api, REPO, adesso, scrivi, esito)
+    guasti = sg.controlla(api, REPO, adesso, scrivi, esito, AGENTE["login"])
     return guasti, esito
 
 
@@ -189,6 +196,32 @@ def prove_ingressi() -> None:
     verifica("url con parentesi: errore", "--url" in errore_di(sg.valida_url, f"https://github.com/{REPO}/x)(y", REPO))
     verifica("url di questo repository: accettato", sg.valida_url(f"https://github.com/{REPO}/actions/runs/1", REPO) != "")
     verifica("repository non valido: errore", "--repo" in errore_di(sg.valida_repository, "solo-nome"))
+
+
+def prove_account_degli_agenti() -> None:
+    salvato = os.environ.pop("ACCOUNT_AGENTI", None)
+    try:
+        api = ApiFinta()
+        api.utente = {"login": "agente"}
+        verifica("account degli agenti senza ACCOUNT_AGENTI: è l'account con cui gira gh", sg.account_degli_agenti(api, "aiBR3") == "agente" and [c[1] for c in api.chiamate] == ["user"])
+        api = ApiFinta()
+        verifica("account degli agenti senza ACCOUNT_AGENTI e senza risposta di GET user (un workflow): errore che dice di passare la variabile", "ACCOUNT_AGENTI" in errore_di(sg.account_degli_agenti, api, "aiBR3"))
+        api = ApiFinta()
+        api.utente = {"login": "aiBR3"}
+        errore = errore_di(sg.account_degli_agenti, api, "aiBR3")
+        verifica("account degli agenti: se gh gira con l'account del proprietario, errore", "proprietario" in errore and "ACCOUNT_AGENTI" in errore)
+        os.environ["ACCOUNT_AGENTI"] = " agente "
+        api = ApiFinta()
+        verifica("account degli agenti con ACCOUNT_AGENTI: la usa, senza chiedere a gh", sg.account_degli_agenti(api, "aiBR3") == "agente" and not api.chiamate)
+        for valore, nome in (("nome con spazi", "un nome non valido"), ("AIBR3", "il nome del proprietario"), ("github-actions[bot]", "il nome del bot")):
+            os.environ["ACCOUNT_AGENTI"] = valore
+            errore = errore_di(sg.account_degli_agenti, ApiFinta(), "aiBR3")
+            verifica(f"account degli agenti con {nome}: errore che non ripete il nome", errore != "" and valore not in errore)
+    finally:
+        os.environ.pop("ACCOUNT_AGENTI", None)
+        if salvato is not None:
+            os.environ["ACCOUNT_AGENTI"] = salvato
+    verifica("e_l_agente: non distingue maiuscole e minuscole, e un nome vuoto non è l'agente", sg.e_l_agente("AGENTE", "agente") and not sg.e_l_agente("", "agente") and not sg.e_l_agente(None, "agente"))
 
 
 def prove_segnala() -> None:
@@ -325,10 +358,20 @@ def prove_controlla() -> None:
     guasti, _ = controlla(api)
     verifica("PR di raccolta senza commenti dell'agente dopo martedì: guasto dell'arricchimento", [(g.tipo, g.chiave) for g in guasti] == [("arricchimento", "arricchimento-pr41-2026-12-08")], [(g.tipo, g.chiave) for g in guasti])
 
-    del_proprietario = dict(commento_agente, author_association="OWNER")
+    del_proprietario = dict(commento_agente, user=dict(PROPRIETARIO), author_association="OWNER")
     api = ApiFinta(commenti={41: [del_proprietario]}, **normale)
     guasti, _ = controlla(api)
     verifica("solo un commento del proprietario: non conta come lavoro dell'agente", [g.tipo for g in guasti] == ["arricchimento"], [g.tipo for g in guasti])
+
+    di_una_persona = dict(commento_agente, user=dict(PERSONA))
+    api = ApiFinta(commenti={41: [di_una_persona]}, **normale)
+    guasti, _ = controlla(api)
+    verifica("solo un commento di un'altra persona che ha accesso al repository: non conta come lavoro dell'agente", [g.tipo for g in guasti] == ["arricchimento"], [g.tipo for g in guasti])
+
+    con_altre_maiuscole = dict(commento_agente, user={"login": "AGENTE", "type": "User"})
+    api = ApiFinta(commenti={41: [con_altre_maiuscole]}, **normale)
+    guasti, _ = controlla(api)
+    verifica("commento dell'agente con il nome scritto con altre maiuscole: conta", guasti == [], [g.tipo for g in guasti])
 
     vecchio = dict(commento_agente, created_at="2026-12-01T05:12:00Z")
     api = ApiFinta(commenti={41: [vecchio]}, **normale)
@@ -365,7 +408,7 @@ SERA = datetime(2026, 12, 10, 14, 0, tzinfo=timezone.utc)  # giovedì 10: rilett
 
 def attivita(api, adesso=SERA):
     esito = sg.Esito(stampa=False)
-    guasti = sg.guasti_delle_attivita(api, REPO, adesso, esito)
+    guasti = sg.guasti_delle_attivita(api, REPO, adesso, esito, AGENTE["login"])
     return guasti, esito
 
 
@@ -407,7 +450,7 @@ def prove_esiti() -> None:
 
     altri = [
         esito_registrato(10, "rilettura", "2026-12-10", autore=ESTERNO, associazione="NONE"),
-        esito_registrato(11, "rilettura", "2026-12-10", associazione="CONTRIBUTOR"),
+        esito_registrato(11, "rilettura", "2026-12-10", autore=PERSONA, associazione="CONTRIBUTOR"),
         esito_registrato(12, "rilettura", "2026-12-03"),
         esito_registrato(13, "arricchimento", "2026-12-10"),
         esito_registrato(14, "rilettura", "2026-12-10", testo="rilettura del 2026-12-10: completata"),
@@ -419,9 +462,13 @@ def prove_esiti() -> None:
     guasti, _ = attivita(api)
     verifica("esiti di chi viene da fuori, di un altro giorno o di un'altra attività, scritti prima del giorno, senza testo o in un'altra forma: non contano", [g.tipo for g in guasti] == ["rilettura"], [g.cose for g in guasti])
 
-    api = ApiFinta(issue_esiti=[ESITI_ATTIVI], esiti=[esito_registrato(18, "arricchimento", "2026-12-08", autore=PROPRIETARIO, associazione="OWNER"), esito_registrato(19, "rilettura", "2026-12-10", autore=BOT, associazione="NONE"), completi[2]])
+    api = ApiFinta(issue_esiti=[ESITI_ATTIVI], esiti=[esito_registrato(18, "arricchimento", "2026-12-08", autore=PROPRIETARIO, associazione="OWNER"), completi[1], completi[2]])
     guasti, _ = attivita(api)
-    verifica("esiti scritti dal proprietario o dal bot di Actions: contano", guasti == [], [g.cose for g in guasti])
+    verifica("esito scritto a mano dal proprietario: conta", guasti == [], [g.cose for g in guasti])
+
+    api = ApiFinta(issue_esiti=[ESITI_ATTIVI], esiti=[completi[0], esito_registrato(19, "rilettura", "2026-12-10", autore=BOT, associazione="NONE"), esito_registrato(20, "rilettura", "2026-12-10", autore=PERSONA, associazione="COLLABORATOR"), completi[2]])
+    guasti, _ = attivita(api)
+    verifica("esiti scritti dal bot di Actions o da un'altra persona che ha accesso al repository: non contano", [g.tipo for g in guasti] == ["rilettura"], [g.cose for g in guasti])
 
     api = ApiFinta(issue_esiti=[issue_degli_esiti("2026-12-10T09:00:00Z")])
     guasti, _ = attivita(api)
@@ -452,7 +499,7 @@ def prove_esiti() -> None:
     senza_data = issue_degli_esiti()
     del senza_data["created_at"]
     api = ApiFinta(issue_esiti=[senza_data])
-    verifica("issue degli esiti senza data di apertura: errore", "data mancante" in errore_di(sg.guasti_delle_attivita, api, REPO, SERA, sg.Esito(stampa=False)))
+    verifica("issue degli esiti senza data di apertura: errore", "data mancante" in errore_di(sg.guasti_delle_attivita, api, REPO, SERA, sg.Esito(stampa=False), AGENTE["login"]))
 
     class ApiConCommentiStrani(ApiFinta):
         def chiama(self, metodo, percorso, dati=None):
@@ -460,7 +507,7 @@ def prove_esiti() -> None:
             return {"commenti": "nessuno"} if "/comments" in percorso else risposta
 
     api = ApiConCommentiStrani(issue_esiti=[ESITI_ATTIVI])
-    verifica("elenco dei commenti nella forma sbagliata: errore", "forma" in errore_di(sg.guasti_delle_attivita, api, REPO, SERA, sg.Esito(stampa=False)))
+    verifica("elenco dei commenti nella forma sbagliata: errore", "forma" in errore_di(sg.guasti_delle_attivita, api, REPO, SERA, sg.Esito(stampa=False), AGENTE["login"]))
 
     raccolta = [esecuzione(900, "2026-12-06T17:00:00Z")]
     pr41 = [pr_di_raccolta(41, "2026-12-06T17:10:00Z")]
@@ -503,6 +550,7 @@ def prove_comando_esito() -> None:
     verifica("esito: dice dove ha scritto e che cosa", any(riga.startswith("registrato l'esito nella issue #3: «scoperta del 2026-12-10 — completata: 3 voci nuove") for riga in esito.righe), esito.righe)
 
     api = ApiFinta(issue_esiti=[ESITI_ATTIVI], esiti=[esito_registrato(1, "arricchimento", "2026-12-08")])
+    api.autore_dei_commenti = (dict(AGENTE), "COLLABORATOR")
     sg.registra_esito(api, REPO, "rilettura", "nessun giro", "Nessun giro previsto oggi", SERA, True, sg.Esito(stampa=False))
     sg.registra_esito(api, REPO, "scoperta", "completata", "nessuna novità: nessuna PR", SERA, True, sg.Esito(stampa=False))
     guasti, _ = attivita(api)
@@ -539,7 +587,7 @@ GH_FINTO = r'''#!/usr/bin/env python3
 import json, os, sys
 argomenti = sys.argv[1:]
 metodo = argomenti[argomenti.index("--method") + 1]
-percorso = next(a for a in argomenti if a.startswith("repos/"))
+percorso = next(a for a in argomenti if a.startswith("repos/") or a == "user")
 corpo = json.loads(sys.stdin.read()) if "--input" in argomenti else None
 with open(os.environ["REGISTRO_GH_FINTO"], "a", encoding="utf-8") as registro:
     registro.write(json.dumps({"metodo": metodo, "percorso": percorso, "corpo": corpo, "argomenti": argomenti}) + "\n")
@@ -567,6 +615,7 @@ def prove_riga_di_comando() -> None:
         (cartella / "gh").chmod(0o755)
         registro = cartella / "chiamate.jsonl"
         ambiente = dict(os.environ, PATH=f"{cartella}{os.pathsep}{os.environ.get('PATH', '')}", REGISTRO_GH_FINTO=str(registro))
+        ambiente.pop("ACCOUNT_AGENTI", None)
 
         def esegui(argomenti: list[str], altro: dict | None = None) -> subprocess.CompletedProcess:
             if registro.exists():
@@ -605,12 +654,15 @@ def prove_riga_di_comando() -> None:
         verifica("riga di comando, esito non ammesso: esce con 1 senza chiamare gh", esito.returncode == 1 and not chiamate(), (esito.returncode, chiamate()))
         esito = esegui(["esito", "--tipo", "rilettura", "--esito", "completata", "--riga", "x", "--scrivi"], dict(con_la_issue, GH_FINTO_FALLISCE="1"))
         verifica("riga di comando, esito rifiutato da gh: esce con 1 e riporta l'errore", esito.returncode == 1 and "403" in esito.stderr, esito.stderr)
+        esito = esegui(["controlla"])
+        verifica("riga di comando, controlla senza ACCOUNT_AGENTI e senza l'utente di gh: esce con 1 e dice di passare la variabile", esito.returncode == 1 and "ACCOUNT_AGENTI" in esito.stderr and [c["percorso"] for c in chiamate()] == ["user"], (esito.returncode, esito.stderr, chiamate()))
         esito = esegui(["riassumi-esito", "--tipo", "rilettura", "--data", "2026-12-17", "--esito", "completata", "--riga", "x"])
         verifica("riga di comando: riassumi-esito non esiste più", esito.returncode != 0 and not chiamate(), (esito.returncode, chiamate()))
 
 
 def principale() -> int:
     prove_ingressi()
+    prove_account_degli_agenti()
     prove_segnala()
     prove_controlla()
     prove_esiti()
