@@ -2,6 +2,7 @@
 #
 # Quando: ogni giorno alle 19:07 ora italiana (Europe/Rome), dopo gli agenti del mattino e il controllo giornaliero; oppure a mano da "Actions → Run workflow", anche per una sola PR.
 # Cosa: esegue `python3 script/valuta_fusione.py valuta --scrivi`. Gira da main e non esegue mai codice delle PR: unisce ogni PR a main con git, ne legge i dati e rifà i controlli di script/verifica.py con gli script di main. Criteri e perché: script/LEGGIMI.md, "Valutazione della fusione".
+# Requisito: la variabile del repository ACCOUNT_AGENTI (Settings → Secrets and variables → Actions → Variables), con il nome utente dell'account degli agenti; senza, la valutazione si ferma e apre la issue `Guasto: fusione`.
 # Lo tiene attivo il job `mantieni_attivo` di raccolta.yml.
 
 name: Fusione automatica delle PR automatiche
@@ -53,6 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NUMERO_PR: ${{ inputs.numero_pr }}
+          ACCOUNT_AGENTI: ${{ vars.ACCOUNT_AGENTI }}
         run: |
           set -euo pipefail
           python3 script/valuta_fusione.py valuta --scrivi --pr "${NUMERO_PR:-}" | tee valutazione.txt

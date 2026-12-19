@@ -3,11 +3,11 @@
 prove_valuta_fusione.py — prove automatiche di valuta_fusione.py su casi costruiti.
 
 Non usa la rete e non tocca GitHub: le funzioni dello script ricevono un'API finta che tiene in memoria PR, commenti, revisioni e push, e un repository git costruito in una cartella temporanea, con un `script/verifica.py` finto. Protegge queste regole (script/LEGGIMI.md, "Valutazione della fusione"):
-  - solo i rami delle automazioni con la data (raccolta, società, arricchimento, rilettura, scoperta), aperti da chi li apre davvero: una PR di chat con un ramo `societa/…` non passa;
+  - solo i rami delle automazioni con la data (raccolta, società, arricchimento, rilettura, scoperta), aperti da chi li apre davvero: una PR di chat con un ramo `societa/…` non passa, e nemmeno una PR di un'altra persona con un ramo `scoperta/…`; l'account degli agenti si riconosce dal nome (--account-agenti o ACCOUNT_AGENTI), senza il quale lo script si ferma;
   - solo i file delle eccezioni di CODEOWNERS, letti da main;
   - nessuna voce toccata `da_verificare` o tolta, nessun segno da decidere nelle voci toccate (le voci non toccate non contano);
   - la sezione dei dubbi di ogni testo dell'agente dice soltanto «Nessuno.», e l'ultimo testo è dopo l'ultimo push;
-  - un commento, una revisione o un push del proprietario, o un commento dell'account di Claude che non è un rapporto, bastano a dire no; i commenti di chi viene da fuori non contano;
+  - un commento, una revisione o un push del proprietario o di un'altra persona che ha accesso al repository, un commento dell'account di Claude che non è un rapporto, o un push di chi su quel ramo non scrive, bastano a dire no; i commenti di chi viene da fuori non contano;
   - basta a dire no anche il testo della PR o un rapporto dell'agente modificato dopo essere stato scritto (domanda GraphQL); se la domanda non riesce o la risposta non torna, il criterio non è provato e la risposta è no;
   - i controlli si rifanno con gli script di main, sui soli file di dati dell'unione; quando non si rifanno, il commento nomina il criterio che non è passato;
   - un commento per PR, aggiornato solo quando cambia; senza --scrivi nulla viene scritto; nel commento non passano menzioni né marcatori HTML.
@@ -20,7 +20,10 @@ Esce con 0 se tutte le prove passano, con 1 altrimenti.
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
+import os
 import subprocess
 import sys
 import tempfile
@@ -45,6 +48,8 @@ BOT = {"login": "github-actions[bot]", "type": "Bot"}
 PROPRIETARIO = {"login": "aiBR3", "type": "User"}
 AGENTE = {"login": "account-di-claude", "type": "User"}
 ESTERNO = {"login": "qualcuno", "type": "User"}
+PERSONA = {"login": "una-persona", "type": "User"}  # un altro collaboratore del repository
+NOME_AGENTE = AGENTE["login"]
 
 ESITI: list[tuple[str, bool]] = []
 
@@ -112,9 +117,11 @@ def prove_ramo_e_autore() -> None:
         ("PR verso un altro ramo", pr("raccolta/2026-12-06", base={"ref": "prova"}), False),
         ("ramo di un fork", pr("raccolta/2026-12-06", head={"ref": "raccolta/2026-12-06", "sha": "a" * 40, "repo": {"full_name": "altri/copia"}}), False),
         ("ramo di chat societa/siti-dal-proprietario", pr("societa/siti-dal-proprietario", AGENTE, "COLLABORATOR"), False),
+        ("scoperta aperta da un'altra persona che ha accesso al repository", pr("scoperta/2026-12-10", PERSONA, "COLLABORATOR"), False),
+        ("rilettura aperta dall'account di Claude, con il nome scritto con altre maiuscole", pr("rilettura/2026-12-17", {"login": NOME_AGENTE.upper(), "type": "User"}, "COLLABORATOR"), True),
     ]
     for nome, richiesta, atteso in casi:
-        verifica(f"ramo e autore, {nome}: {'sì' if atteso else 'no'}", vf.criterio_ramo_e_autore(richiesta, REPO).riuscito is atteso)
+        verifica(f"ramo e autore, {nome}: {'sì' if atteso else 'no'}", vf.criterio_ramo_e_autore(richiesta, REPO, NOME_AGENTE).riuscito is atteso)
 
 
 def prove_dubbi_e_tempi() -> None:
@@ -125,7 +132,7 @@ def prove_dubbi_e_tempi() -> None:
     verifica("sezione: doppia", vf.sezione("## Da decidere\nNessuno.\n## Da decidere\nNessuno.", "Da decidere")[0] == 2)
 
     def dubbi(automazione, richiesta, commenti):
-        rapporti, _ = vf.classifica_commenti(commenti, automazione, "aiBR3")
+        rapporti, _ = vf.classifica_commenti(commenti, automazione, "aiBR3", NOME_AGENTE)
         return vf.criterio_dubbi(vf.testi_dell_agente(richiesta, rapporti, automazione), automazione).riuscito
 
     verifica("dubbi, raccolta senza il rapporto dell'arricchimento: no", dubbi(raccolta, pr("raccolta/2026-12-06"), []) is False)
@@ -153,9 +160,10 @@ def prove_dubbi_e_tempi() -> None:
 def prove_interventi() -> None:
     raccolta = vf.AUTOMAZIONI["raccolta"]
 
-    def interventi(commenti=(), revisioni=(), commenti_revisione=(), elenco_push=()):
-        _, da_commenti = vf.classifica_commenti(list(commenti), raccolta, "aiBR3")
-        return vf.criterio_interventi(da_commenti, list(revisioni), list(commenti_revisione), vf.push_del_ramo(list(elenco_push)), "aiBR3", [], "", 1).riuscito
+    def interventi(commenti=(), revisioni=(), commenti_revisione=(), elenco_push=(), automazione=raccolta):
+        _, da_commenti = vf.classifica_commenti(list(commenti), automazione, "aiBR3", NOME_AGENTE)
+        da_push = vf.interventi_nei_push(vf.push_del_ramo(list(elenco_push)), automazione, "aiBR3", NOME_AGENTE)
+        return vf.criterio_interventi(da_commenti, list(revisioni), list(commenti_revisione), da_push, "aiBR3", [], "", 1).riuscito
 
     verifica("interventi, solo il rapporto dell'agente e il commento del bot: sì", interventi([commento(RAPPORTO_PULITO), commento("## Fusione automatica: no\n" + vf.SEGNO_COMMENTO, BOT, "NONE")]) is True)
     verifica("interventi, un commento del proprietario: no", interventi([commento(RAPPORTO_PULITO), commento("aspetta", PROPRIETARIO, "OWNER")]) is False)
@@ -164,6 +172,16 @@ def prove_interventi() -> None:
     verifica("interventi, una revisione del proprietario: no", interventi(revisioni=[{"user": PROPRIETARIO, "author_association": "OWNER", "state": "APPROVED"}]) is False)
     verifica("interventi, un commento su una riga del proprietario: no", interventi(commenti_revisione=[{"user": PROPRIETARIO, "author_association": "OWNER"}]) is False)
     verifica("interventi, un push del proprietario: no", interventi(elenco_push=[push("2026-12-08T09:00:00Z", PROPRIETARIO)]) is False)
+    verifica("interventi, un commento di un'altra persona che ha accesso al repository: no", interventi([commento(RAPPORTO_PULITO), commento("questa la guardo io", PERSONA, "COLLABORATOR")]) is False)
+    verifica("interventi, un «rapporto» scritto da un'altra persona non è un rapporto e vale no", interventi([commento(RAPPORTO_PULITO, PERSONA, "COLLABORATOR")]) is False)
+    verifica("interventi, raccolta con la creazione del bot e il push dell'agente: sì", interventi(elenco_push=[push("2026-12-06T14:35:48Z", BOT, tipo="branch_creation"), push("2026-12-08T05:09:34Z")]) is True)
+    verifica("interventi, raccolta con un push di un'altra persona: no", interventi(elenco_push=[push("2026-12-06T14:35:48Z", BOT, tipo="branch_creation"), push("2026-12-08T05:09:34Z", PERSONA)]) is False)
+    verifica("interventi, push senza account: no", interventi(elenco_push=[push("2026-12-08T05:09:34Z", {})]) is False)
+    verifica("interventi, società con un push dell'account di Claude (una chat): no", interventi(elenco_push=[push("2026-12-08T14:33:27Z", BOT, tipo="branch_creation"), push("2026-12-08T15:00:00Z")], automazione=vf.AUTOMAZIONI["societa"]) is False)
+    verifica("interventi, scoperta con un push del bot di Actions: no", interventi(elenco_push=[push("2026-12-10T05:00:00Z"), push("2026-12-10T06:00:00Z", BOT)], automazione=vf.AUTOMAZIONI["scoperta"]) is False)
+    verifica("interventi, scoperta con i soli push dell'account di Claude: sì", interventi(elenco_push=[push("2026-12-10T05:00:00Z", tipo="branch_creation"), push("2026-12-10T06:00:00Z")], automazione=vf.AUTOMAZIONI["scoperta"]) is True)
+    motivi = vf.interventi_nei_push(vf.push_del_ramo([push("2026-12-08T05:09:34Z", PERSONA)]), raccolta, "aiBR3", NOME_AGENTE)
+    verifica("interventi, il motivo di un push di un'altra persona non scrive il suo nome", motivi == ["un push di un altro account (2026-12-08)"])
 
 
 class ApiGraphql:
@@ -195,7 +213,7 @@ def prove_testi_modificati() -> None:
         api = ApiGraphql(risposta, errore)
         da_controllare = vf.testi_da_controllare(pr_usata, rapporti)
         modifiche, non_provati = vf.modifiche_dei_testi(api, da_controllare)
-        interventi_testi = vf.interventi_nei_testi(da_controllare, modifiche, "aiBR3") if modifiche is not None else []
+        interventi_testi = vf.interventi_nei_testi(da_controllare, modifiche, "aiBR3", NOME_AGENTE) if modifiche is not None else []
         return vf.criterio_interventi(list(altri_interventi), [], [], [], "aiBR3", interventi_testi, non_provati, len(da_controllare)), api
 
     criterio, api = esito(scoperta, lambda ids: risposta_graphql(ids))
@@ -205,7 +223,9 @@ def prove_testi_modificati() -> None:
     criterio, _ = esito(scoperta, lambda ids: risposta_graphql(ids, {"IC_kwDOprova2": ("2026-12-15T09:00:00Z", "account-di-claude")}))
     verifica("testi, un rapporto modificato dall'account di Claude: no, ed è una chat", criterio.riuscito is False and "il rapporto del 2026-12-15 modificato il 2026-12-15 dall'account di Claude, cioè da una chat" in criterio.motivo)
     criterio, _ = esito(raccolta, lambda ids: risposta_graphql(ids, {"PR_kwDOprova7": ("2026-12-13T10:00:00Z", "account-di-claude")}))
-    verifica("testi, il testo del bot modificato da un altro account: no", criterio.riuscito is False and "il testo della PR modificato il 2026-12-13 da un altro account" in criterio.motivo)
+    verifica("testi, il testo del bot modificato dall'account di Claude: no, ed è una chat", criterio.riuscito is False and "il testo della PR modificato il 2026-12-13 dall'account di Claude, cioè da una chat" in criterio.motivo)
+    criterio, _ = esito(scoperta, lambda ids: risposta_graphql(ids, {"IC_kwDOprova1": ("2026-12-14T09:00:00Z", PERSONA["login"])}))
+    verifica("testi, un rapporto modificato da un'altra persona: no, senza il suo nome", criterio.riuscito is False and "il rapporto del 2026-12-08 modificato il 2026-12-14 da un altro account" in criterio.motivo and PERSONA["login"] not in criterio.motivo)
     criterio, _ = esito(scoperta, lambda ids: risposta_graphql(ids, {"PR_kwDOprova7": ("2026-12-10T22:57:38Z", None)}))
     verifica("testi, modificato da un account cancellato (editor vuoto): no", criterio.riuscito is False and "da un altro account" in criterio.motivo)
     criterio, _ = esito(scoperta, errore="gh api POST graphql non è riuscito: HTTP 403")
@@ -404,14 +424,14 @@ def prove_con_git() -> None:
         elenco_push = [push("2026-12-13T05:19:00Z", BOT, sha_pr, "branch_creation")]
         api = ApiFinta(sha_main, richiesta, commenti, elenco_push)
         esito = sg.Esito(stampa=False)
-        risultati = vf.valuta(api, oggetto_git, REPO, None, False, esito)
+        risultati = vf.valuta(api, oggetto_git, REPO, None, False, esito, NOME_AGENTE)
         verifica("git, a secco: la raccolta pulita si fonderebbe da sola, e nulla viene scritto", risultati == {7: True} and api.scritture == [])
         verifica("git, i controlli girano con lo script di main sui dati dell'unione", any("si fonderebbe da sola: sì" in riga for riga in esito.righe))
         verifica("git, la cartella di lavoro e i rami non cambiano", git(cartella, "rev-parse", "HEAD") == sha_main and git(cartella, "status", "--porcelain") == "" and len(git(cartella, "worktree", "list").splitlines()) == 1)
 
-        risultati = vf.valuta(api, oggetto_git, REPO, None, True, sg.Esito(stampa=False))
+        risultati = vf.valuta(api, oggetto_git, REPO, None, True, sg.Esito(stampa=False), NOME_AGENTE)
         verifica("git, con --scrivi: un commento nuovo", [metodo for metodo, _ in api.scritture] == ["POST"] and api.commenti[-1]["body"].startswith("## Fusione automatica: sì"))
-        vf.valuta(api, oggetto_git, REPO, None, True, sg.Esito(stampa=False))
+        vf.valuta(api, oggetto_git, REPO, None, True, sg.Esito(stampa=False), NOME_AGENTE)
         verifica("git, seconda esecuzione senza cambiamenti: nessuna scrittura", [metodo for metodo, _ in api.scritture] == ["POST"])
 
         def stessa_raccolta() -> ApiFinta:
@@ -419,13 +439,13 @@ def prove_con_git() -> None:
 
         api_modificata = stessa_raccolta()
         api_modificata.modificati["IC_kwDOprova1"] = ("2026-12-15T09:30:00Z", AGENTE["login"])
-        risultati = vf.valuta(api_modificata, oggetto_git, REPO, None, True, sg.Esito(stampa=False))
+        risultati = vf.valuta(api_modificata, oggetto_git, REPO, None, True, sg.Esito(stampa=False), NOME_AGENTE)
         verifica("git, la stessa raccolta con il rapporto modificato da una chat: no, e il commento lo dice", risultati == {7: False} and "il rapporto del 2026-12-15 modificato il 2026-12-15 dall'account di Claude" in api_modificata.commenti[-1]["body"])
         api_senza_graphql = stessa_raccolta()
         api_senza_graphql.errore_graphql = "gh api POST graphql non è riuscito: HTTP 403"
         esito = sg.Esito(stampa=False)
-        risultati = vf.valuta(api_senza_graphql, oggetto_git, REPO, None, False, esito)
-        verifica("git, la stessa raccolta senza risposta GraphQL: no per gli interventi non provati, e lo script finisce", risultati == {7: False} and any("(Nessun intervento del proprietario o di una chat)" in riga for riga in esito.righe) and any(riga.startswith("Valutazione finita") for riga in esito.righe))
+        risultati = vf.valuta(api_senza_graphql, oggetto_git, REPO, None, False, esito, NOME_AGENTE)
+        verifica("git, la stessa raccolta senza risposta GraphQL: no per gli interventi non provati, e lo script finisce", risultati == {7: False} and any("(Nessun intervento del proprietario, di una chat o di un'altra persona)" in riga for riga in esito.righe) and any(riga.startswith("Valutazione finita") for riga in esito.righe))
 
         git(cartella, "checkout", "--quiet", "raccolta/2026-12-13")
         scrivi(cartella, "dati/eventi.yaml", EVENTI_MAIN + '- id: 2027-04-10-pescara-trofeo\n  nome: "Trofeo ROMPI"\n  stato: confermato\n  note_interne: ""\n')
@@ -434,7 +454,7 @@ def prove_con_git() -> None:
         git(cartella, "checkout", "--quiet", "main")
         richiesta["head"]["sha"] = sha_rotto
         elenco_push.append(push("2026-12-15T05:09:00Z", AGENTE, sha_rotto))
-        risultati = vf.valuta(api, oggetto_git, REPO, None, True, sg.Esito(stampa=False))
+        risultati = vf.valuta(api, oggetto_git, REPO, None, True, sg.Esito(stampa=False), NOME_AGENTE)
         verifica("git, dati che non passano i controlli: no, e il commento si aggiorna", risultati == {7: False} and [metodo for metodo, _ in api.scritture] == ["POST", "PATCH"] and "Verifica fallita" in api.commenti[-1]["body"])
 
         git(cartella, "checkout", "--quiet", "-b", "raccolta/2026-12-20", sha_base)
@@ -444,7 +464,7 @@ def prove_con_git() -> None:
         sha_script = git(cartella, "rev-parse", "HEAD")
         git(cartella, "checkout", "--quiet", "main")
         api_script = ApiFinta(sha_main, pr("raccolta/2026-12-20", sha=sha_script, aperta="2026-12-20T05:20:00Z"), [commento(RAPPORTO_PULITO, quando="2026-12-22T05:10:00Z")], [push("2026-12-20T05:19:00Z", BOT, sha_script, "branch_creation")])
-        criteri, _ = vf.valuta_pr(api_script, oggetto_git, REPO, 7, sha_main, ["dati/eventi.yaml", "dati/fisr_raccolta.json"])
+        criteri, _ = vf.valuta_pr(api_script, oggetto_git, REPO, 7, sha_main, ["dati/eventi.yaml", "dati/fisr_raccolta.json"], NOME_AGENTE)
         per_nome = {criterio.nome: criterio for criterio in criteri}
         verifica("git, una PR che tocca anche uno script: no, e i controlli non girano", per_nome["Solo file di dati delle eccezioni di CODEOWNERS"].riuscito is False and criteri[-1].riuscito is None)
         verifica("git, una PR che tocca anche uno script: il motivo dei controlli non rifatti nomina il criterio dei file", criteri[-1].motivo == "non rifatti: non riuscito «Solo file di dati delle eccezioni di CODEOWNERS»")
@@ -458,13 +478,36 @@ def prove_con_git() -> None:
         unione = oggetto_git.unisci(sha_main, sha_conflitto)
         verifica("git, una PR in conflitto con main: nessun albero e il file in conflitto nominato", unione.albero == "" and unione.conflitti == ["README.md"])
         api_conflitto = ApiFinta(sha_main, pr("raccolta/2026-12-27", sha=sha_conflitto, aperta="2026-12-27T05:20:00Z"), [commento(RAPPORTO_PULITO, quando="2026-12-29T05:10:00Z")], [push("2026-12-27T05:19:00Z", BOT, sha_conflitto, "branch_creation")])
-        criteri, _ = vf.valuta_pr(api_conflitto, oggetto_git, REPO, 7, sha_main, ["dati/eventi.yaml", "dati/fisr_raccolta.json"])
+        criteri, _ = vf.valuta_pr(api_conflitto, oggetto_git, REPO, 7, sha_main, ["dati/eventi.yaml", "dati/fisr_raccolta.json"], NOME_AGENTE)
         verifica("git, una PR in conflitto: il motivo dei controlli non rifatti nomina solo il conflitto, non i file non provati", criteri[-1].riuscito is None and criteri[-1].motivo == "non rifatti: non riuscito «Si unisce a main senza conflitti»")
 
 
 def prove_riga_di_comando() -> None:
-    risultato = vf.principale(["valuta", "--pr", "12; rm -rf /"], api=object(), git=vf.Git(Path(".")))
+    risultato = vf.principale(["valuta", "--pr", "12; rm -rf /", "--account-agenti", NOME_AGENTE], api=object(), git=vf.Git(Path(".")))
     verifica("riga di comando: --pr che non è un numero ferma lo script con 1", risultato == 1)
+    salvato = os.environ.pop("ACCOUNT_AGENTI", None)
+    try:
+        for nome, argomenti in (("senza l'account degli agenti", []), ("con un nome utente non valido", ["--account-agenti", "nome con spazi"]), ("con il nome del proprietario", ["--account-agenti", "AIBR3"]), ("con il nome del bot di Actions", ["--account-agenti", "github-actions[bot]"])):
+            uscita = io.StringIO()
+            with contextlib.redirect_stderr(uscita):
+                risultato = vf.principale(["valuta", *argomenti], api=ApiChiamataVietata(), git=vf.Git(Path(".")))
+            verifica(f"riga di comando, {nome}: si ferma con 1 prima di chiamare GitHub, senza ripetere il nome", risultato == 1 and "ERRORE" in uscita.getvalue() and "nome con spazi" not in uscita.getvalue())
+        os.environ["ACCOUNT_AGENTI"] = "AIBR3"
+        uscita = io.StringIO()
+        with contextlib.redirect_stderr(uscita):
+            risultato = vf.principale(["valuta"], api=ApiChiamataVietata(), git=vf.Git(Path(".")))
+        verifica("riga di comando: il nome lo prende anche dalla variabile ACCOUNT_AGENTI (qui quello del proprietario, che lo ferma)", risultato == 1 and "proprietario" in uscita.getvalue())
+    finally:
+        os.environ.pop("ACCOUNT_AGENTI", None)
+        if salvato is not None:
+            os.environ["ACCOUNT_AGENTI"] = salvato
+
+
+class ApiChiamataVietata:
+    """Un'API che non deve mai essere chiamata: lo script deve fermarsi prima."""
+
+    def chiama(self, metodo: str, percorso: str, dati: dict | None = None) -> object:
+        raise AssertionError(f"chiamata inattesa: {metodo} {percorso}")
 
 
 def main() -> int:
