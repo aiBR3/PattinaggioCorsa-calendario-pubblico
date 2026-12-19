@@ -4,7 +4,7 @@ prove_valuta_fusione.py — prove automatiche di valuta_fusione.py su casi costr
 
 Non usa la rete e non tocca GitHub: le funzioni dello script ricevono un'API finta che tiene in memoria PR, commenti, revisioni e push, e un repository git costruito in una cartella temporanea, con un `script/verifica.py` finto. Protegge queste regole (script/LEGGIMI.md, "Valutazione della fusione"):
   - solo i rami delle automazioni con la data (raccolta, società, arricchimento, rilettura, scoperta), aperti da chi li apre davvero: una PR di chat con un ramo `societa/…` non passa, e nemmeno una PR di un'altra persona con un ramo `scoperta/…`; l'account degli agenti si riconosce dal nome (--account-agenti o ACCOUNT_AGENTI), senza il quale lo script si ferma;
-  - solo i file delle eccezioni di CODEOWNERS, letti da main;
+  - solo i file di dati delle PR automatiche (FILE_DI_DATI dello script), mentre in CODEOWNERS tutti i file sono del proprietario;
   - nessuna voce toccata `da_verificare` o tolta, nessun segno da decidere nelle voci toccate (le voci non toccate non contano);
   - la sezione dei dubbi di ogni testo dell'agente dice soltanto «Nessuno.», e l'ultimo testo è dopo l'ultimo push;
   - un commento, una revisione o un push del proprietario o di un'altra persona che ha accesso al repository, un commento dell'account di Claude che non è un rapporto, o un push di chi su quel ramo non scrive, bastano a dire no; i commenti di chi viene da fuori non contano;
@@ -90,15 +90,10 @@ RAPPORTO_CON_DUBBI = "## Arricchimento del 2026-12-08\n\n## Dubbi per il proprie
 # ---------- prove sulle funzioni ----------
 
 def prove_eccezioni_e_rami() -> None:
-    vere = vf.leggi_eccezioni((CARTELLA.parent / "CODEOWNERS").read_text(encoding="utf-8"))
-    verifica("CODEOWNERS del repository: le eccezioni comprendono dati/eventi.yaml e dati/fisr_raccolta.json", "dati/eventi.yaml" in vere and "dati/fisr_raccolta.json" in vere)
-    verifica("CODEOWNERS del repository: lo script sa leggere ogni file delle eccezioni", all(percorso in vf.FILE_DI_DATI for percorso in vere))
-    for testo, nome in (("* @aiBR3\n/dati/*.yaml\n", "un'eccezione con un asterisco"), ("* @aiBR3\n", "nessuna eccezione"), (None, "CODEOWNERS assente")):
-        try:
-            vf.leggi_eccezioni(testo)
-            verifica(f"CODEOWNERS con {nome}: lo script si ferma", False)
-        except vf.ErroreFusione:
-            verifica(f"CODEOWNERS con {nome}: lo script si ferma", True)
+    righe = [riga.split("#", 1)[0].split() for riga in (CARTELLA.parent / "CODEOWNERS").read_text(encoding="utf-8").splitlines()]
+    righe = [riga for riga in righe if riga]
+    verifica("CODEOWNERS del repository: tutti i file sono del proprietario, senza file_ammessi", righe == [["*", "@aiBR3"]])
+    verifica("file delle PR automatiche: dati/eventi.yaml e dati/fisr_raccolta.json, e nessuno fuori da dati/", "dati/eventi.yaml" in vf.FILE_DI_DATI and "dati/fisr_raccolta.json" in vf.FILE_DI_DATI and all(percorso.startswith("dati/") for percorso in vf.FILE_DI_DATI))
     verifica("ramo raccolta/2026-12-06 riconosciuto", vf.tipo_del_ramo("raccolta/2026-12-06") == "raccolta")
     verifica("ramo di chat societa/siti-dal-proprietario non riconosciuto", vf.tipo_del_ramo("societa/siti-dal-proprietario") is None)
     verifica("ramo appunti/qualcosa non riconosciuto", vf.tipo_del_ramo("appunti/qualcosa") is None)
@@ -265,8 +260,8 @@ EVENTI_MAIN = """\
 def prove_dati() -> None:
     def criteri(file, main, unito):
         unione = vf.Unione("t" * 40, [], file)
-        eccezioni = ["dati/eventi.yaml", "dati/fisr_comunicati.yaml", "dati/segnalazioni.yaml", "dati/societa.yaml", "dati/fisr_raccolta.json", "dati/nuovo.yaml"]
-        return vf.criteri_dei_dati(unione, eccezioni, lambda percorso: main.get(percorso), lambda percorso: unito.get(percorso))
+        file_ammessi = ["dati/eventi.yaml", "dati/fisr_comunicati.yaml", "dati/segnalazioni.yaml", "dati/societa.yaml", "dati/fisr_raccolta.json", "dati/nuovo.yaml"]
+        return vf.criteri_dei_dati(unione, file_ammessi, lambda percorso: main.get(percorso), lambda percorso: unito.get(percorso))
 
     voce_nuova = '- id: 2027-04-10-pescara-trofeo\n  nome: "Trofeo"\n  stato: confermato\n  note_interne: ""\n'
     voci, segni = criteri([("M", "dati/eventi.yaml")], {"dati/eventi.yaml": EVENTI_MAIN}, {"dati/eventi.yaml": EVENTI_MAIN + voce_nuova})
@@ -304,7 +299,7 @@ def prove_dati() -> None:
     voci, segni = criteri([("M", "dati/societa.yaml")], {"dati/societa.yaml": societa_main}, {"dati/societa.yaml": societa_main.replace('note: ""', 'note: "sito nuovo"', 1)})
     verifica("dati, registro delle società con una voce senza codice FISR: letto con nome_fisr come riserva, sì", voci.riuscito is True and segni.riuscito is True)
     voci, _ = criteri([("M", "registro/rapporto.md"), ("M", "dati/eventi.yaml")], {"dati/eventi.yaml": EVENTI_MAIN}, {"dati/eventi.yaml": EVENTI_MAIN})
-    verifica("dati, un file fuori dalle eccezioni lo ferma solo il criterio dei file: qui sì", voci.riuscito is True)
+    verifica("dati, un file fuori da quelli delle PR automatiche lo ferma solo il criterio dei file: qui sì", voci.riuscito is True)
 
 
 def prove_commento() -> None:
@@ -400,7 +395,7 @@ def prove_con_git() -> None:
     with tempfile.TemporaryDirectory(prefix="prove_valuta_fusione_") as temporanea:
         cartella = Path(temporanea)
         git(cartella, "init", "--quiet", "--initial-branch=main")
-        scrivi(cartella, "CODEOWNERS", "* @aiBR3\n/dati/eventi.yaml\n/dati/fisr_raccolta.json\n")
+        scrivi(cartella, "CODEOWNERS", "* @aiBR3\n")
         scrivi(cartella, "dati/eventi.yaml", EVENTI_MAIN)
         scrivi(cartella, "dati/fisr_raccolta.json", "{}\n")
         scrivi(cartella, "script/verifica.py", VERIFICA_FINTA)
@@ -466,8 +461,8 @@ def prove_con_git() -> None:
         api_script = ApiFinta(sha_main, pr("raccolta/2026-12-20", sha=sha_script, aperta="2026-12-20T05:20:00Z"), [commento(RAPPORTO_PULITO, quando="2026-12-22T05:10:00Z")], [push("2026-12-20T05:19:00Z", BOT, sha_script, "branch_creation")])
         criteri, _ = vf.valuta_pr(api_script, oggetto_git, REPO, 7, sha_main, ["dati/eventi.yaml", "dati/fisr_raccolta.json"], NOME_AGENTE)
         per_nome = {criterio.nome: criterio for criterio in criteri}
-        verifica("git, una PR che tocca anche uno script: no, e i controlli non girano", per_nome["Solo file di dati delle eccezioni di CODEOWNERS"].riuscito is False and criteri[-1].riuscito is None)
-        verifica("git, una PR che tocca anche uno script: il motivo dei controlli non rifatti nomina il criterio dei file", criteri[-1].motivo == "non rifatti: non riuscito «Solo file di dati delle eccezioni di CODEOWNERS»")
+        verifica("git, una PR che tocca anche uno script: no, e i controlli non girano", per_nome["Solo file di dati delle PR automatiche"].riuscito is False and criteri[-1].riuscito is None)
+        verifica("git, una PR che tocca anche uno script: il motivo dei controlli non rifatti nomina il criterio dei file", criteri[-1].motivo == "non rifatti: non riuscito «Solo file di dati delle PR automatiche»")
 
         git(cartella, "checkout", "--quiet", "-b", "raccolta/2026-12-27", sha_base)
         scrivi(cartella, "README.md", "testo diverso\n")
