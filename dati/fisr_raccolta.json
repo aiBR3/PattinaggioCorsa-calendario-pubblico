@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-13T20:06:04+00:00",
+ "generato_il": "2026-12-20T05:28:24+00:00",
  "fonte": "https://www.fisr.info/attivita/corsa_calendario.php",
  "richieste": [
   "stagione corrente"
@@ -7,7 +7,7 @@
  "stagioni": [
   "2026/27"
  ],
- "filtro_da": "2026-11-29",
+ "filtro_da": "2026-12-06",
  "anomalie_globali": [],
  "righe": [
   {
@@ -113,6 +113,26 @@
   {
    "stagione": "2026/27",
    "mese_tabella": "2027-05",
+   "data_grezza": "02/05",
+   "data_inizio": "2027-05-02",
+   "data_fine": "2027-05-02",
+   "evento_grezzo": "41. Memorial Arturo Ponzetti Attivita' non ancora autorizzata",
+   "evento": "41. Memorial Arturo Ponzetti Attivita' non ancora autorizzata",
+   "localita": "Rovigo",
+   "organizzatore": "SKATING C.ROVIGO",
+   "scadenza_iscrizioni_grezza": "26/04",
+   "scadenza_iscrizioni": "2027-04-26",
+   "termine_depennamenti_grezzo": "27/04",
+   "non_autorizzata": true,
+   "formato": "7_celle",
+   "id_manif": "",
+   "url_modulo": "",
+   "anomalie": [],
+   "regolamento": null
+  },
+  {
+   "stagione": "2026/27",
+   "mese_tabella": "2027-05",
    "data_grezza": "16/05",
    "data_inizio": "2027-05-16",
    "data_fine": "2027-05-16",
@@ -133,6 +153,26 @@
   {
    "stagione": "2026/27",
    "mese_tabella": "2027-06",
+   "data_grezza": "02/06",
+   "data_inizio": "2027-06-02",
+   "data_fine": "2027-06-02",
+   "evento_grezzo": "XVIII TROFEO CITTÀ DI SIENA - 8° MEMORIAL FABIO BELOTTI Attivita' non ancora autorizzata",
+   "evento": "XVIII TROFEO CITTÀ DI SIENA - 8° MEMORIAL FABIO BELOTTI Attivita' non ancora autorizzata",
+   "localita": "SIENA",
+   "organizzatore": "A.S.D.MENS SANA 1871",
+   "scadenza_iscrizioni_grezza": "",
+   "scadenza_iscrizioni": "",
+   "termine_depennamenti_grezzo": "",
+   "non_autorizzata": true,
+   "formato": "7_celle",
+   "id_manif": "",
+   "url_modulo": "",
+   "anomalie": [],
+   "regolamento": null
+  },
+  {
+   "stagione": "2026/27",
+   "mese_tabella": "2027-06",
    "data_grezza": "06/06",
    "data_inizio": "2027-06-06",
    "data_fine": "2027-06-06",
@@ -140,6 +180,26 @@
    "evento": "I° Memorial Alfonso Zenga . Tappa RSC Attivita' non ancora autorizzata",
    "localita": "Terni",
    "organizzatore": "EURO S.CLUB",
+   "scadenza_iscrizioni_grezza": "02/06",
+   "scadenza_iscrizioni": "2027-06-02",
+   "termine_depennamenti_grezzo": "04/06",
+   "non_autorizzata": true,
+   "formato": "7_celle",
+   "id_manif": "",
+   "url_modulo": "",
+   "anomalie": [],
+   "regolamento": null
+  },
+  {
+   "stagione": "2026/27",
+   "mese_tabella": "2027-06",
+   "data_grezza": "06/06",
+   "data_inizio": "2027-06-06",
+   "data_fine": "2027-06-06",
+   "evento_grezzo": "XXVI TROFEO LA TORR Attivita' non ancora autorizzata",
+   "evento": "XXVI TROFEO LA TORR Attivita' non ancora autorizzata",
+   "localita": "MERATE",
+   "organizzatore": "ROTELL.ROSEDA MERATE",
    "scadenza_iscrizioni_grezza": "02/06",
    "scadenza_iscrizioni": "2027-06-02",
    "termine_depennamenti_grezzo": "04/06",
@@ -183,6 +243,26 @@
    "scadenza_iscrizioni_grezza": "30/06",
    "scadenza_iscrizioni": "2027-06-30",
    "termine_depennamenti_grezzo": "01/07",
+   "non_autorizzata": true,
+   "formato": "7_celle",
+   "id_manif": "",
+   "url_modulo": "",
+   "anomalie": [],
+   "regolamento": null
+  },
+  {
+   "stagione": "2026/27",
+   "mese_tabella": "2027-07",
+   "data_grezza": "17-18/07",
+   "data_inizio": "2027-07-17",
+   "data_fine": "2027-07-18",
+   "evento_grezzo": "XX Trofeo Per la vita con l'AVIS Attivita' non ancora autorizzata",
+   "evento": "XX Trofeo Per la vita con l'AVIS Attivita' non ancora autorizzata",
+   "localita": "SAN GIORGIO DELLE PERTICHE",
+   "organizzatore": "SKATING C.PERTICHESE",
+   "scadenza_iscrizioni_grezza": "14/07",
+   "scadenza_iscrizioni": "2027-07-14",
+   "termine_depennamenti_grezzo": "15/07",
    "non_autorizzata": true,
    "formato": "7_celle",
    "id_manif": "",
@@ -273,143 +353,18 @@
  ],
  "scansione_regolamenti": {
   "intervallo": [
-   7054,
-   7403
+   7065,
+   7414
   ],
-  "scartate": 339,
+  "scartate": 340,
   "riletti": [
    7046,
-   7047
+   7047,
+   7059
   ],
   "riletti_non_tenuti": []
  },
  "regolamenti_scansione": [
-  {
-   "id_manif": "7059",
-   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7059",
-   "scaricata": true,
-   "codifica": "utf-8",
-   "denominazione": "Trofeo Internazionale 6 GIORNI INTERNATIONAL 2027 - Circuito RSC",
-   "dal": "2027-08-03",
-   "al": "2027-08-07",
-   "dal_grezzo": "03/08/27 - 07/08/27",
-   "categoria_manifestazione": "A",
-   "disciplina": "pista",
-   "societa": "S.MARIA NUOVA",
-   "campo_gara": "Pista piana interna riverniciata con materiale resinoso 20x40 mt. Pista esterna riverniciata con materiale resinoso con curve sopraelevate a pendenza crescente lunga 165 mt. Pista omologata secondo le direttive Skate Italia., via Ravagli 5. CAP della localit 60030.",
-   "orario_inizio": "16:00",
-   "iscrizioni_entro": "2027-07-29",
-   "righe_programma": [
-    {
-     "categoria": "SENIORES",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "SENIORES",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "JUNIORES",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "ALLIEVI",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "RAGAZZI",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "RAGAZZI 12",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "ESORDIENTI",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "GIOVANISSIMI",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "PRIMI PASSI",
-     "sesso": "F",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    },
-    {
-     "categoria": "PRIMI PASSI",
-     "sesso": "M",
-     "distanza": "0 m",
-     "tipo": "In linea"
-    }
-   ],
-   "categorie_programma": [
-    "SENIORES",
-    "JUNIORES",
-    "ALLIEVI",
-    "RAGAZZI",
-    "RAGAZZI 12",
-    "ESORDIENTI",
-    "GIOVANISSIMI",
-    "PRIMI PASSI"
-   ],
-   "righe_master_amatori": [],
-   "anomalie": []
-  },
   {
    "id_manif": "7073",
    "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7073",
@@ -422,7 +377,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "pista",
    "societa": "C.P.G.A. ASD",
-   "campo_gara": "Pista di pattinaggio con curve soprelevate pendenza costante mt 150 alla corda larghezza mt 5.50 con rivestimento VESMACO Tutte le gare si effettueranno esclusivamente in pista soprelevata. Il sabato mattina sarà possibile provare la pista. Le disposizioni e orari saranno pubblicati sul sito https://cpga.net/iio che vi preghiamo di consultare costantemente, Viale Ovidio snc - Pattinodromo coperto E. De Felice-di fianco Piscina Comunale.. CAP della localit 67100.",
+   "campo_gara": "Pista di pattinaggio con curve soprelevate pendenza costante mt 150 alla corda larghezza mt 5.50 con rivestimento VESMACO Tutte le gare si effettueranno esclusivamente in pista soprelevata. Il sabato mattina sarà possibile provare la pista. Le disposizioni e orari saranno pubblicati sul sito https://cpga.net/iio che vi preghiamo di consultare costantemente",
+   "indirizzo_campo_gara": "Viale Ovidio snc - Pattinodromo coperto E. De Felice-di fianco Piscina Comunale.",
    "orario_inizio": "16:00",
    "iscrizioni_entro": "2027-04-13",
    "righe_programma": [
@@ -933,7 +889,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "pista",
    "societa": "PATT. SAMBENEDETTESI",
-   "campo_gara": "Pista di pattinaggio a curve sopraelevate paraboliche della lunghezza di metri 175 e larghezza metri 5.80.Fondo in resina ATP, Via delle Tamerici. CAP della localit 63074.",
+   "campo_gara": "Pista di pattinaggio a curve sopraelevate paraboliche della lunghezza di metri 175 e larghezza metri 5.80.Fondo in resina ATP",
+   "indirizzo_campo_gara": "Via delle Tamerici",
    "orario_inizio": "16.00",
    "iscrizioni_entro": "2027-07-27",
    "righe_programma": [
@@ -1104,7 +1061,8 @@
    "categoria_manifestazione": "A",
    "disciplina": "strada",
    "societa": "G.P.MOBILI CANTU'",
-   "campo_gara": "Circuito stradale TOTO CAIMI lunghezza 380 metri larghezza minima 6 00 metri avente pavimentazione asfalto a grana fine, Via Baracca 54 e Via della Selva snc. CAP della localit 22063.",
+   "campo_gara": "Circuito stradale TOTO CAIMI lunghezza 380 metri larghezza minima 6 00 metri avente pavimentazione asfalto a grana fine",
+   "indirizzo_campo_gara": "Via Baracca 54 e Via della Selva snc",
    "orario_inizio": "14:00",
    "iscrizioni_entro": "2027-06-30",
    "righe_programma": [
@@ -1477,7 +1435,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "strada",
    "societa": "EURO S.CLUB",
-   "campo_gara": "Circuito stadale sviluppo mt 450, piazzale Senio Terni. CAP della localit 05100.",
+   "campo_gara": "Circuito stadale sviluppo mt 450",
+   "indirizzo_campo_gara": "piazzale Senio Terni",
    "orario_inizio": "9 00",
    "iscrizioni_entro": "2027-05-11",
    "righe_programma": [
@@ -1660,7 +1619,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "pista",
    "societa": "C.SP.P.PESCARA",
-   "campo_gara": "Pista mt 175 con curve sopraelevate e fondo vesmaco, Via Maestri del Lavoro. CAP della localit 65125.",
+   "campo_gara": "Pista mt 175 con curve sopraelevate e fondo vesmaco",
+   "indirizzo_campo_gara": "Via Maestri del Lavoro",
    "orario_inizio": "9:00",
    "iscrizioni_entro": "2026-12-31",
    "righe_programma": [
@@ -1807,7 +1767,8 @@
    "categoria_manifestazione": "A",
    "disciplina": "strada",
    "societa": "S.CLUB COMINA",
-   "campo_gara": "Circuito stradale chiuso al traffico di 42 km con partenza da Pordenone passaggio per Cordenons San Quirino Aviano. Roveredo in Piano e arrivo a Pordenone. Manto stradale in grana fine nuovo nell'80% del percorso., Via San Valentino. CAP della localit 33170.",
+   "campo_gara": "Circuito stradale chiuso al traffico di 42 km con partenza da Pordenone passaggio per Cordenons San Quirino Aviano. Roveredo in Piano e arrivo a Pordenone. Manto stradale in grana fine nuovo nell'80% del percorso.",
+   "indirizzo_campo_gara": "Via San Valentino",
    "orario_inizio": "9.00",
    "iscrizioni_entro": "2027-09-08",
    "righe_programma": [
@@ -2130,7 +2091,8 @@
    "categoria_manifestazione": "A",
    "disciplina": "pista",
    "societa": "SKATING C.ROVIGO",
-   "campo_gara": "Pattinodromo delle Rose - Pista sopraelevata metri 200 x 6 metri; pista piana 20x40. Resinatura Atp Roller, Rovigo - Via Muratori. CAP della localit 45100.",
+   "campo_gara": "Pattinodromo delle Rose - Pista sopraelevata metri 200 x 6 metri; pista piana 20x40. Resinatura Atp Roller",
+   "indirizzo_campo_gara": "Rovigo - Via Muratori",
    "orario_inizio": "9.30",
    "iscrizioni_entro": "2027-04-26",
    "righe_programma": [
@@ -2277,7 +2239,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "strada",
    "societa": "A.S.DIL.PADERNESE",
-   "campo_gara": "Circuito stradale in mescola di asfalto extrafine. Lunghezza 290m - Larghezza 7.50m. Illuminazione a giorno. Sito in via Airoldi 22 - Paderno d'Adda - (LC). CAP della localita' 23877. Centro Sportivo Comunale \"E. Bearzot\", via Airoldi 22 - Paderno d'Adda - (LC). CAP della localit 23877.",
+   "campo_gara": "Circuito stradale in mescola di asfalto extrafine. Lunghezza 290m - Larghezza 7.50m. Illuminazione a giorno. Sito in via Airoldi 22 - Paderno d'Adda - (LC). CAP della localita' 23877. Centro Sportivo Comunale \"E. Bearzot\"",
+   "indirizzo_campo_gara": "via Airoldi 22 - Paderno d'Adda - (LC)",
    "orario_inizio": "8.30",
    "iscrizioni_entro": "2027-03-25",
    "righe_programma": [
@@ -2424,7 +2387,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "strada",
    "societa": "ROTELL.ROSEDA MERATE",
-   "campo_gara": "Anello mt. 250x7 con curve simmetriche fondo Mapei, Via Matteotti 65 - Merate. CAP della localit 23807.",
+   "campo_gara": "Anello mt. 250x7 con curve simmetriche fondo Mapei",
+   "indirizzo_campo_gara": "Via Matteotti 65 - Merate",
    "orario_inizio": "9.00",
    "iscrizioni_entro": "2027-06-02",
    "righe_programma": [
@@ -2595,7 +2559,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "pista",
    "societa": "SKATING C.PERTICHESE",
-   "campo_gara": "pista con curve sopraelevate mt . 200 pista piana mt 25X50 resina Vesmaco, Pattinodromo comunale Via Zuanon San Giorgio delle Pertiche. CAP della localit 35010.",
+   "campo_gara": "pista con curve sopraelevate mt . 200 pista piana mt 25X50 resina Vesmaco",
+   "indirizzo_campo_gara": "Pattinodromo comunale Via Zuanon San Giorgio delle Pertiche",
    "orario_inizio": "16.30",
    "iscrizioni_entro": "2027-07-14",
    "righe_programma": [
@@ -2643,7 +2608,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "pista",
    "societa": "GRUPPO IMOLESE P.",
-   "campo_gara": "Pista Piana in cemento sviluppo: per le cat. G-E 90mt per le cat. R12-R-A-J-S-M 100mt, via B. Croce Imola.. CAP della localit 40026.",
+   "campo_gara": "Pista Piana in cemento sviluppo: per le cat. G-E 90mt per le cat. R12-R-A-J-S-M 100mt",
+   "indirizzo_campo_gara": "via B. Croce Imola.",
    "orario_inizio": "9 30",
    "iscrizioni_entro": "2026-12-02",
    "righe_programma": [
@@ -3157,7 +3123,8 @@
    "categoria_manifestazione": "B",
    "disciplina": "pista",
    "societa": "C.P.G.A. ASD",
-   "campo_gara": "Pista di pattinaggio con curve soprelevate pendenza costante mt 150 alla corda larghezza mt 5.50 con rivestimento VESMACO Tutte le gare si effettueranno salvo conferma del ST corsa esclusivamente in pista soprelevata. Il sabato pomeriggio dalle ore 16:00 alle ore 19:00 sarà possibile provare la pista. Le disposizioni variazioni al presente programma e orari saranno pubblicati sul sito https://cpga.net/iio, Viale Ovidio snc - Pattinodromo coperto E. De Felice-c/o Stadio Comunale di fianco piscina comunale.. CAP della localit 67100.",
+   "campo_gara": "Pista di pattinaggio con curve soprelevate pendenza costante mt 150 alla corda larghezza mt 5.50 con rivestimento VESMACO Tutte le gare si effettueranno salvo conferma del ST corsa esclusivamente in pista soprelevata. Il sabato pomeriggio dalle ore 16:00 alle ore 19:00 sarà possibile provare la pista. Le disposizioni variazioni al presente programma e orari saranno pubblicati sul sito https://cpga.net/iio",
+   "indirizzo_campo_gara": "Viale Ovidio snc - Pattinodromo coperto E. De Felice-c/o Stadio Comunale di fianco piscina comunale.",
    "orario_inizio": "09:00",
    "iscrizioni_entro": "2027-01-26",
    "righe_programma": [
@@ -3585,6 +3552,133 @@
     "MASTER OVER 30 | M | 3000 m | In linea |",
     "I numeri gara potranno essere ritirati nel pomeriggio del 30 gennaioo e la mattina del 31. Il costo di iscrizione va assolto tramite bonifico bancario istantaneo. Dovrà essere accreditato in conto entro il 26 gennaio inviando ricevuta di pagamento tramite email a cpgaaq@virgilio.it- Conto corrente 1"
    ],
+   "anomalie": []
+  },
+  {
+   "id_manif": "7059",
+   "url": "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7059",
+   "scaricata": true,
+   "codifica": "utf-8",
+   "denominazione": "Trofeo Internazionale 6 GIORNI INTERNATIONAL 2027 - Circuito RSC",
+   "dal": "2027-08-03",
+   "al": "2027-08-07",
+   "dal_grezzo": "03/08/27 - 07/08/27",
+   "categoria_manifestazione": "A",
+   "disciplina": "pista",
+   "societa": "S.MARIA NUOVA",
+   "campo_gara": "Pista piana interna riverniciata con materiale resinoso 20x40 mt. Pista esterna riverniciata con materiale resinoso con curve sopraelevate a pendenza crescente lunga 165 mt. Pista omologata secondo le direttive Skate Italia.",
+   "indirizzo_campo_gara": "via Ravagli 5",
+   "orario_inizio": "16:00",
+   "iscrizioni_entro": "2027-07-29",
+   "righe_programma": [
+    {
+     "categoria": "SENIORES",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "SENIORES",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "JUNIORES",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "JUNIORES",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ALLIEVI",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "RAGAZZI 12",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "ESORDIENTI",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "GIOVANISSIMI",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "PRIMI PASSI",
+     "sesso": "F",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    },
+    {
+     "categoria": "PRIMI PASSI",
+     "sesso": "M",
+     "distanza": "0 m",
+     "tipo": "In linea"
+    }
+   ],
+   "categorie_programma": [
+    "SENIORES",
+    "JUNIORES",
+    "ALLIEVI",
+    "RAGAZZI",
+    "RAGAZZI 12",
+    "ESORDIENTI",
+    "GIOVANISSIMI",
+    "PRIMI PASSI"
+   ],
+   "righe_master_amatori": [],
    "anomalie": []
   }
  ]

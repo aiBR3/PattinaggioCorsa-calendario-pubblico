@@ -2022,6 +2022,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nell'ultima parte del titolo ci sono solo nomi di persone: organizzatore lasciato vuoto (regola 9)."
 
+- id: 2027-05-02-rovigo-memorial-arturo-ponzetti
+  nome: "41° Memorial Arturo Ponzetti"
+  nome_fonte: "41. Memorial Arturo Ponzetti"
+  data_inizio: 2027-05-02
+  data_fine: 2027-05-02
+  luogo: "Rovigo"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "Skating C.ROVIGO"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7110"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-04-26
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7110
+      letto_il: 2026-12-20
+  verificato_il: 2026-12-20
+  prova: "Regolamento di gara id_manif 7110, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria A su pista. Campo di gara: Pattinodromo delle Rose - Pista sopraelevata metri 200 x 6 metri; pista piana 20x40. Resinatura Atp Roller. Indirizzo: Rovigo - Via Muratori."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
 - id: 2027-05-08-klettwitz-lausitz-marathon-skate-marathon
   nome: "Lausitz-Marathon – Skate-Marathon"
   nome_fonte: ""
@@ -2239,6 +2264,29 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-06-02-siena-trofeo-siena-memorial-fabio
+  nome: "XVIII Trofeo Città di Siena - 8° Memorial Fabio Belotti"
+  nome_fonte: "XVIII TROFEO CITTÀ DI SIENA - 8° MEMORIAL FABIO BELOTTI"
+  data_inizio: 2027-06-02
+  data_fine: 2027-06-02
+  luogo: "Siena"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "A.S.D.MENS Sana 1871"
+  url_ufficiale: ""
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: non_autorizzato
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+  verificato_il: ""
+  prova: ""
+  note: ""
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'."
+
 - id: 2027-06-03-pattinata-pescara-dintorni
   nome: "Pattinata – Pescara e dintorni"
   nome_fonte: "Pescara e dintorni"
@@ -2261,6 +2309,31 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo non c'è un gruppo: organizzatore lasciato vuoto."
+
+- id: 2027-06-06-merate-trofeo-torr
+  nome: "XXVI Trofeo la Torr"
+  nome_fonte: "XXVI TROFEO LA TORR"
+  data_inizio: 2027-06-06
+  data_fine: 2027-06-06
+  luogo: "Merate"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "Rotell.ROSEDA Merate"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7113"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-06-02
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7113
+      letto_il: 2026-12-20
+  verificato_il: 2026-12-20
+  prova: "Regolamento di gara id_manif 7113, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria B su strada. Campo di gara: Anello mt. 250x7 con curve simmetriche fondo Mapei. Indirizzo: Via Matteotti 65 - Merate."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
 
 - id: 2027-06-06-terni-memorial-alfonso-zenga
   nome: "I Memorial Alfonso Zenga . Tappa RSC"
@@ -2572,6 +2645,31 @@
   prova: "Fuori perimetro: Budapest (Ungheria). Uscita del calendario di Pattiniamo l'Italia, letto il 2026-11-22."
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
+
+- id: 2027-07-17-san-giorgio-delle-pertiche-trofeo-vita-lavis
+  nome: "XX Trofeo Per la vita con l'AVIS"
+  nome_fonte: "XX Trofeo Per la vita con l'AVIS"
+  data_inizio: 2027-07-17
+  data_fine: 2027-07-18
+  luogo: "San Giorgio delle Pertiche"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "Skating C.PERTICHESE"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7114"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-07-14
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7114
+      letto_il: 2026-12-20
+  verificato_il: 2026-12-20
+  prova: "Regolamento di gara id_manif 7114, art. 10 'Programma gare': categorie elencate ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria B su pista. Campo di gara: pista con curve sopraelevate mt . 200 pista piana mt 25X50 resina Vesmaco. Indirizzo: Pattinodromo comunale Via Zuanon San Giorgio delle Pertiche."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
 
 - id: 2027-07-25-pattinata-riva-garda-tn
   nome: "Pattinata – Riva del Garda"
