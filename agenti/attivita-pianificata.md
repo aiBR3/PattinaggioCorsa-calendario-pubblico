@@ -25,7 +25,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | un ambiente dedicato (nome suggerito `Calendario pattinaggio`) con Network access = **Full** | L'ambiente `Default` ha accesso di rete `Trusted`: solo registri di pacchetti e GitHub. L'agente deve raggiungere dalla shell fisr.info, attivita.rollergames.it, web.archive.org e i siti degli organizzatori, che non si conoscono in anticipo: con `Trusted` ogni `curl` fallisce e l'arricchimento non trova nulla. In alternativa a `Full`: `Custom` con `fisr.info`, `www.fisr.info`, `attivita.rollergames.it`, `web.archive.org` e la casella "Also include default list of common package managers"; ma i siti degli organizzatori resterebbero fuori |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |
-| Modello | Opus 5.5 | Scelta del proprietario |
+| Modello | Opus 5.6 | Scelta del proprietario |
 | Effort | Medium (Medio) | Scelta del proprietario |
 | Connettori | nessuno (togliere tutti quelli proposti) | GitHub non serve come connettore: le chiamate `gh api` passano dal proxy git della sessione. Meno connettori, meno cose che l'agente può toccare |
 | Approvazione | automatica (modalità predefinita delle esecuzioni pianificate: un classificatore approva o blocca le azioni) | Senza, l'esecuzione si fermerebbe alla prima richiesta di permesso, di notte |
@@ -64,7 +64,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | lo stesso ambiente dell'arricchimento, con Network access = **Full** | L'agente apre dalla shell i siti degli organizzatori, che cambiano con le gare: con `Trusted` ogni `curl` fallisce |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |
-| Modello | Opus 5.5 | Scelta del proprietario. Anche Sonnet fa il lavoro, più in fretta e spendendo meno; Opus non ha dato falsi allarmi |
+| Modello | Opus 5.6 | Scelta del proprietario. Anche Sonnet fa il lavoro, più in fretta e spendendo meno; Opus non ha dato falsi allarmi |
 | Effort | Medium (Medio) | Come per l'arricchimento. Dalla sessione l'impegno di un'attività non si legge: fa fede la pagina dell'attività |
 | Connettori | nessuno (togliere tutti quelli proposti) | Come per l'arricchimento: `gh api` passa dal proxy git della sessione |
 | Approvazione | automatica | Senza, l'esecuzione si fermerebbe alla prima richiesta di permesso, di notte |
@@ -105,7 +105,7 @@ Il repository GitHub `aiBR3/PattinaggioCorsa-calendario-pubblico` è già clonat
 | Repository | `aiBR3/PattinaggioCorsa-calendario-pubblico` | Viene clonato all'avvio di ogni esecuzione |
 | Cloud environment | lo stesso ambiente dell'arricchimento, con Network access = **Full** | L'agente apre dalla shell i siti degli organizzatori, che non si conoscono in anticipo |
 | Variabili d'ambiente, setup script | nessuno | `pip install` lo fa il Passo 0 del prompt |
-| Modello | Opus 5.5 | Come le altre due attività: la scoperta decide che cosa è una gara del perimetro e cita la prova |
+| Modello | Opus 5.6 | Come le altre due attività: la scoperta decide che cosa è una gara del perimetro e cita la prova |
 | Effort | Medium (Medio) | Come le altre due attività; dalla sessione l'impegno non si legge: fa fede la pagina dell'attività |
 | Connettori | nessuno (togliere tutti quelli proposti) | Come per l'arricchimento: `gh api` passa dal proxy git della sessione |
 | Approvazione | automatica | Senza, l'esecuzione si fermerebbe alla prima richiesta di permesso |
