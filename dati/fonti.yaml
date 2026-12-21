@@ -50,18 +50,6 @@
   note: "Valutata il 2026-12-12 su richiesta del proprietario e scartata: è una piattaforma generalista di biglietti e iscrizioni, non dello sport, e vale per tutti i suoi domini nazionali. Nessuna lettura automatica: l'API non ha più una ricerca degli eventi (chiusa nel 2020: restano solo le chiamate per un evento o un luogo già noti) e i termini d'uso (sezione 13, versione del 2025-08-20) vietano di estrarre dati dai siti con scraping, crawling o altri mezzi automatici; il robots.txt invece non blocca né le ricerche (/d/) né le pagine degli eventi (/e/). Prova del 2026-12-12, da una chat, cinque pagine di ricerca aperte una volta sola, 20 risultati ciascuna: 'pattinata', 'pattini' e 'roller blade' in Italia, 'roller' su eventbrite.fr, 'inline skating' su eventbrite.de; pertinente solo la pattinata dei Babbi Natale di Udine, già nel calendario dalla fonte rollerevolution, il resto eventi di altro genere (cene, concerti, yoga, roller disco). Dicembre è fuori stagione, ma la ricerca riempie la pagina con eventi qualsiasi. La scelta riguarda Eventbrite come elenco di eventi, non le pagine d'iscrizione su Eventbrite indicate da un organizzatore, come quella di Udine."
   ultimo_controllo: 2026-12-12
 
-- id: federazioni-estere
-  nome: "Federazioni di CH, ES, PT, FR, AT, DE, SI"
-  url: ""
-  paese: ""
-  metodo: agente
-  frequenza: mensile
-  copre: [gare, pattinate]
-  affidabilita: ufficiale
-  stato: da_verificare
-  note: "Censite il 2026-11-17: Francia (ffrs-calendario), Spagna (rfep-velocidad), Portogallo (fpp-velocidade), Austria (rollsport-austria) e Germania (driv-speedskating) hanno ora una voce propria; la Svizzera (swiss-speedskating) e la Slovenia (zkss-kotalkanje, scartata perché senza calendario della velocità) dal 2026-12-12: il censimento è finito. A livello europeo: worldskate-europe-calendario."
-  ultimo_controllo: 2026-12-12
-
 - id: ffrs-calendario
   nome: "FFRS (Francia) — calendario delle competizioni"
   url: https://ffroller-skateboard.fr/calendrier-des-competitions/
