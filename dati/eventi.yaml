@@ -2022,6 +2022,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nell'ultima parte del titolo ci sono solo nomi di persone: organizzatore lasciato vuoto (regola 9)."
 
+- id: 2027-05-02-rovigo-memorial-arturo-ponzetti
+  nome: "41° Memorial Arturo Ponzetti"
+  nome_fonte: "41. Memorial Arturo Ponzetti"
+  data_inizio: 2027-05-02
+  data_fine: 2027-05-02
+  luogo: "Rovigo"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "Skating C.ROVIGO"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7110"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-04-26
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7110
+      letto_il: 2026-12-20
+  verificato_il: 2026-12-20
+  prova: "Regolamento di gara id_manif 7110, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria A su pista. Campo di gara: Pattinodromo delle Rose - Pista sopraelevata metri 200 x 6 metri; pista piana 20x40. Resinatura Atp Roller. Indirizzo: Rovigo - Via Muratori."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
 - id: 2027-05-08-klettwitz-lausitz-marathon-skate-marathon
   nome: "Lausitz-Marathon – Skate-Marathon"
   nome_fonte: ""
@@ -2187,11 +2212,11 @@
   stato: annunciato
   fonti:
     - url: https://rennessurroulettes.com/
-      letto_il: 2026-12-08
+      letto_il: 2026-12-22
   verificato_il: ""
   prova: ""
   note: "45ª edizione, annunciata per il 22 e 23 maggio 2027 all'Esplanade Général de Gaulle. Programma e iscrizioni dell'edizione 2027 non sono ancora pubblicati."
-  note_interne: "Pista da Skate Terminal (aggregatore, mai fonte); la gara era già stata vista nel censimento del 2026-11-17. Date, luogo e organizzatore dalla home del sito ufficiale. Le pagine di dettaglio hanno il 2027 nel titolo ma linkano ancora i documenti del 2026 (modulo di iscrizione e programma delle gare): edizione precedente, dati non copiati. Nel 2026 c'erano una maratona Vétérans aperta anche ai non tesserati, la maratona internazionale della World Inline Cup per soli tesserati e due pattinate gratuite: quando escono i documenti 2027, verificare e passare a confermato con la prova. Le pagine dicono iscrizioni online dal 1° febbraio, senza anno: rileggere a febbraio 2027. Arricchimento 2026-12-08: sito trovato, pagina dell'edizione precedente (sito già nella voce; la home annuncia ancora la 45ª edizione del 22/23 maggio 2027, le pagine Marathon Vétérans e Inscriptions linkano ancora i documenti e le iscrizioni online del 2026); ricerche: nessuna; pagine: https://rennessurroulettes.com/, https://rennessurroulettes.com/marathon-veterans/, https://rennessurroulettes.com/inscriptions/."
+  note_interne: "Pista da Skate Terminal (aggregatore, mai fonte); la gara era già stata vista nel censimento del 2026-11-17. Date, luogo e organizzatore dalla home del sito ufficiale. Le pagine di dettaglio hanno il 2027 nel titolo ma linkano ancora i documenti del 2026 (modulo di iscrizione e programma delle gare): edizione precedente, dati non copiati. Nel 2026 c'erano una maratona Vétérans aperta anche ai non tesserati, la maratona internazionale della World Inline Cup per soli tesserati e due pattinate gratuite: quando escono i documenti 2027, verificare e passare a confermato con la prova. Le pagine dicono iscrizioni online dal 1° febbraio, senza anno: rileggere a febbraio 2027. Arricchimento 2026-12-22: sito trovato, pagina dell'edizione precedente (sito già nella voce; la home annuncia ancora la 45ª edizione del 22/23 maggio 2027, le pagine Marathon Vétérans e Inscriptions linkano ancora i documenti e le iscrizioni online del 2026); ricerche: nessuna; pagine: https://rennessurroulettes.com/, https://rennessurroulettes.com/marathon-veterans/, https://rennessurroulettes.com/inscriptions/."
 
 - id: 2027-05-23-salisburgo-salzburg-marathon
   nome: "Salzburg Marathon"
@@ -2239,6 +2264,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-06-02-siena-trofeo-siena-memorial-fabio
+  nome: "XVIII Trofeo Città di Siena - 8° Memorial Fabio Belotti"
+  nome_fonte: "XVIII TROFEO CITTÀ DI SIENA - 8° MEMORIAL FABIO BELOTTI"
+  data_inizio: 2027-06-02
+  data_fine: 2027-06-02
+  luogo: "Siena"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "A.S.D.MENS Sana 1871"
+  url_ufficiale: "https://www.pattinaggiocorsasiena.it"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: non_autorizzato
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+    - url: https://www.pattinaggiocorsasiena.it
+      letto_il: 2026-12-22
+  verificato_il: ""
+  prova: ""
+  note: ""
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. Arricchimento 2026-12-22: sito trovato, pagina dell'edizione precedente (registro; la pagina Eventi si ferma alle attività 2026 e di questa gara elenca solo la XVII edizione del 7 maggio 2026; la gara non ha ancora un regolamento di gara nella lista federale; nessun segno di compromissione); ricerche: nessuna; pagine: https://www.pattinaggiocorsasiena.it, https://www.pattinaggiocorsasiena.it/eventi/index.html."
+
 - id: 2027-06-03-pattinata-pescara-dintorni
   nome: "Pattinata – Pescara e dintorni"
   nome_fonte: "Pescara e dintorni"
@@ -2261,6 +2311,31 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. Nel titolo non c'è un gruppo: organizzatore lasciato vuoto."
+
+- id: 2027-06-06-merate-trofeo-torr
+  nome: "XXVI Trofeo la Torr"
+  nome_fonte: "XXVI TROFEO LA TORR"
+  data_inizio: 2027-06-06
+  data_fine: 2027-06-06
+  luogo: "Merate"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "Rotell.ROSEDA Merate"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7113"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-06-02
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7113
+      letto_il: 2026-12-20
+  verificato_il: 2026-12-20
+  prova: "Regolamento di gara id_manif 7113, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria B su strada. Campo di gara: Anello mt. 250x7 con curve simmetriche fondo Mapei. Indirizzo: Via Matteotti 65 - Merate."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
 
 - id: 2027-06-06-terni-memorial-alfonso-zenga
   nome: "I Memorial Alfonso Zenga . Tappa RSC"
@@ -2341,20 +2416,24 @@
   luogo: "Seyssel (Alta Savoia)"
   paese: FR
   tipo: gara
-  categorie: []
-  distanze: []
+  categorie: [master, amatori]
+  distanze: ["103 km (cronometrata)", "55, 78, 100 o 103 km (pattinata non cronometrata)"]
   organizzatore: ""
   url_ufficiale: "https://rollathlon100.com/"
-  url_iscrizione: ""
-  scadenza_iscrizione: ""
-  stato: annunciato
+  url_iscrizione: "https://rollathlon100.com/inscription-2027/"
+  scadenza_iscrizione: 2027-06-14
+  stato: confermato
   fonti:
     - url: https://rollathlon100.com/
-      letto_il: 2026-12-08
-  verificato_il: ""
-  prova: ""
-  note: "12ª edizione, annunciata per domenica 20 giugno 2027. Formule, distanze e iscrizioni dell'edizione 2027 non sono ancora pubblicate."
-  note_interne: "Pista da Skate Terminal (aggregatore, mai fonte), che nella scheda dà il 19/06: la data viene dall'annuncio nella home del sito ufficiale, che dice domenica 20 giugno 2027. Le altre pagine del sito sono ancora dell'edizione 2025 (103 km lungo il Rodano con partenza da Motz e arrivo a Seyssel, più una formula per chi non gareggia): dati non copiati. Il luogo viene dalla pagina di accesso, anch'essa del 2025 (villaggio e arrivo a Seyssel): da ricontrollare quando escono le pagine 2027. Organizzatore non letto. Nel 2025 le iscrizioni aprivano il 1° febbraio: rileggere a febbraio 2027. Arricchimento 2026-12-08: sito trovato, pagina dell'edizione precedente (sito già nella voce; la home conferma domenica 20 giugno 2027, 12ª edizione, ma il menu ha ancora Parcours, Inscriptions e Programme 2025); ricerche: nessuna; pagine: https://rollathlon100.com/."
+      letto_il: 2026-12-22
+    - url: https://rollathlon100.com/inscription-2027/
+      letto_il: 2026-12-22
+    - url: https://rollathlon100.com/parcours-distances/
+      letto_il: 2026-12-22
+  verificato_il: 2026-12-22
+  prova: "Pagina ufficiale 'Inscriptions 2027' (rollathlon100.com), sotto 'Tarifs': 'Toutes les distances sont ouvertes aux participants nés en 2010 ou avant (17 ans dans l’année, catégorie FFRS Junior)'. Chi può iscriversi, stessa pagina: 'Les non-licenciés doivent présenter un certificat médical (daté de 12 mois maximum)' e 'un supplément de 5€ sera demandé aux non-licenciés qui souhaitent faire le Roll’Athlon 100 Roller': gara aperta per anno di nascita, senza licenza federale obbligatoria."
+  note: "12ª edizione, annunciata per domenica 20 giugno 2027. Partenza alle 7:30 da Motz, arrivo a Seyssel; barriere orarie per tutti, anche per la pattinata. Aperta ai nati nel 2010 o prima; chi non ha una licenza presenta un certificato medico di non più di 12 mesi. Nella gara cronometrata i veterani (vétérans) sono classificati tra i senior. Iscrizioni dal 1° febbraio 2027. Quote: gara cronometrata 55 € fino al 10 maggio, 65 € fino al 14 giugno, 80 € sul posto (più 5 € per chi non ha una licenza); pattinata (randonnée) 37 €, 50 € sul posto; pattinata con partenza spostata al km 8 (départ décalé) 39 €, solo in anticipo. Ritiro pettorali all'Office de Tourisme di Seyssel sabato 19 giugno dalle 16 alle 22 e domenica dalle 5:30 alle 6:30. Il regolamento 2027 non è ancora pubblicato."
+  note_interne: "Pista da Skate Terminal (aggregatore, mai fonte), che nella scheda dà il 19/06: la data viene dall'annuncio nella home del sito ufficiale, che dice domenica 20 giugno 2027. Fino all'8 dicembre 2026 le altre pagine del sito erano ancora dell'edizione 2025 (103 km lungo il Rodano con partenza da Motz e arrivo a Seyssel, più una formula per chi non gareggia): dati non copiati. Il luogo viene dalla pagina di accesso, anch'essa del 2025 (villaggio e arrivo a Seyssel): da ricontrollare quando escono le pagine 2027. Organizzatore non letto. Quote e orari letti dalle tabelle in immagine della pagina delle iscrizioni (Tarifs2027 e Horaires2027). La lunghezza è 103 km nel testo e nelle quote, 100 km nella tabella degli orari. Il regolamento generale linkato è ancora quello del 2025 ('Règlement 2027 à venir'): non usato. Arricchimento 2026-12-22: sito trovato, pagina dell'edizione giusta (sito già nella voce; la pagina delle iscrizioni è del 2027, con sabato 19 e domenica 20 giugno); ricerche: nessuna; pagine: https://rollathlon100.com/, https://rollathlon100.com/inscription-2027/, https://rollathlon100.com/parcours-distances/, https://rollathlon100.com/acces-plan-de-situation/."
 
 - id: 2027-06-26-pattinata-san-candido-lienz
   nome: "Pattinata – San Candido-Lienz"
@@ -2423,11 +2502,11 @@
     - url: https://www.fisr.info/attivita/corsa_calendario.php
       letto_il: 2026-11-05
     - url: https://www.rollerspeedcentro.it
-      letto_il: 2026-12-08
+      letto_il: 2026-12-22
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. Il cognome 'Boero' manca nel titolo della lista: preso dall'edizione 2026. Arricchimento 2026-12-08: sito trovato, pagina dell'evento assente (registro: sito del circuito Roller Speed Centro); home e pagina delle gare elencano ancora solo le gare 2026 (Fabriano 4/5 luglio, 46° Trofeo dell'Amicizia); nessun segno di compromissione; ricerche: nessuna (precedenti del 2026-11-06: 'Fortitudo Fabriano pattinaggio corsa' | 'Trofeo dell'Amicizia Memorial Donatella Boero Fabriano pattinaggio' | 'Fortitudo Pattinaggio Fabriano inline sito ufficiale'); pagine: https://www.rollerspeedcentro.it, https://www.rollerspeedcentro.it/le-gare/."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. Il cognome 'Boero' manca nel titolo della lista: preso dall'edizione 2026. Arricchimento 2026-12-22: sito trovato, pagina dell'evento assente (registro: sito del circuito Roller Speed Centro); la home elenca ancora solo le gare 2026 (Fabriano 4/5 luglio, 46° Trofeo dell'Amicizia), la pagina delle gare non ha novità; nessun segno di compromissione; ricerche: nessuna (precedenti del 2026-11-06: 'Fortitudo Fabriano pattinaggio corsa' | 'Trofeo dell'Amicizia Memorial Donatella Boero Fabriano pattinaggio' | 'Fortitudo Pattinaggio Fabriano inline sito ufficiale'); pagine: https://www.rollerspeedcentro.it, https://www.rollerspeedcentro.it/le-gare/."
 
 - id: 2027-07-03-grossraschen-lausitzer-seenland-100
   nome: "Lausitzer Seenland 100"
@@ -2573,6 +2652,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-07-17-san-giorgio-delle-pertiche-trofeo-vita-lavis
+  nome: "XX Trofeo Per la vita con l'AVIS"
+  nome_fonte: "XX Trofeo Per la vita con l'AVIS"
+  data_inizio: 2027-07-17
+  data_fine: 2027-07-18
+  luogo: "San Giorgio delle Pertiche"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "Skating C.PERTICHESE"
+  url_ufficiale: "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7114"
+  url_iscrizione: ""
+  scadenza_iscrizione: 2027-07-14
+  stato: escluso
+  fonti:
+    - url: https://www.fisr.info/attivita/corsa_calendario.php
+      letto_il: 2026-12-20
+    - url: https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7114
+      letto_il: 2026-12-20
+  verificato_il: 2026-12-20
+  prova: "Regolamento di gara id_manif 7114, art. 10 'Programma gare': categorie elencate ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
+  note: "Manifestazione di categoria B su pista. Campo di gara: pista con curve sopraelevate mt . 200 pista piana mt 25X50 resina Vesmaco. Indirizzo: Pattinodromo comunale Via Zuanon San Giorgio delle Pertiche."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
 - id: 2027-07-25-pattinata-riva-garda-tn
   nome: "Pattinata – Riva del Garda"
   nome_fonte: "Riva del Garda TN"
@@ -2615,11 +2719,11 @@
     - url: https://www.scc-events.com/en/events/calendar
       letto_il: 2026-12-08
     - url: https://www.berlin-citynight.de/en/registration/10k-inline-skating
-      letto_il: 2026-12-08
+      letto_il: 2026-12-22
   verificato_il: ""
   prova: ""
-  note: "Gara serale di 10 km sul Kurfürstendamm, dentro la adidas Runners City Night (con le corse di 5 e 10 km). Le condizioni dell'edizione 2027 non sono ancora pubblicate. Secondo l'organizzatore, se il pattinaggio in linea sarà nel programma della City Night 2027 si deciderà a gennaio."
-  note_interne: "Data dal calendario SCC Events (31/07/2027, 10k, Inline skating). La pagina di iscrizione mostra ancora l'edizione 2026: partenza ore 18:00, classifiche 'Speed' e 'Fitness', ammissione 'according to DRIV WKO from YOB 2014', quote 35-45 €. Rileggere all'apertura delle iscrizioni 2027 e passare a confermato con la prova. Arricchimento 2026-12-08: sito trovato, pagina dell'edizione giusta (registro; la pagina 10K Inline Skating non mostra più le condizioni 2026 e dice: 'Whether inline skating will be offered as a discipline at the adidas Runners City Night 2027 is still being determined and is expected to be decided in January.'; il calendario SCC Events elenca ancora 'adidas Runners City Night Inlineskating', July 31, 2027, 10k; stato lasciato annunciato, da rileggere a gennaio); ricerche: nessuna (pagine già note); pagine: https://www.berlin-citynight.de/en/registration/10k-inline-skating, https://www.scc-events.com/en/events/calendar."
+  note: "Gara serale di 10 km sul Kurfürstendamm, dentro la adidas Runners City Night (con le corse di 5 e 10 km). Le condizioni dell'edizione 2027 non sono ancora pubblicate. Secondo l'organizzatore, se il pattinaggio in linea sarà nel programma della City Night 2027 si deciderà a gennaio. Al 22 dicembre 2026 la pagina dell'evento rimanda a febbraio 2027 per le informazioni sulla gara di pattinaggio."
+  note_interne: "Data dal calendario SCC Events (31/07/2027, 10k, Inline skating). La pagina di iscrizione mostra ancora l'edizione 2026: partenza ore 18:00, classifiche 'Speed' e 'Fitness', ammissione 'according to DRIV WKO from YOB 2014', quote 35-45 €. Rileggere all'apertura delle iscrizioni 2027 e passare a confermato con la prova. Arricchimento 2026-12-22: sito trovato, pagina dell'edizione giusta (registro; la pagina 10K Inline Skating ora dice solo: 'More information about the adidas Runners City Night Inline Skating event will be available in February 2027.'; il calendario SCC Events non elenca più la gara di pattinaggio: per il 31 luglio 2027 resta 'adidas Runners City Night', 5k e 10k, disciplina Running, mentre l'8 dicembre la elencava; stato lasciato annunciato, decide il proprietario, da rileggere a febbraio); ricerche: nessuna (pagine già note); pagine: https://www.berlin-citynight.de/en/registration/10k-inline-skating, https://www.scc-events.com/en/events/calendar."
 
 - id: 2027-07-31-pattinata-alpe-adria-2027-ud
   nome: "Pattinata – Alpe Adria 2027"
@@ -2930,7 +3034,7 @@
   verificato_il: ""
   prova: ""
   note: ""
-  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. I giornali locali chiamano la società 'Polisportiva Juvenilia Pollenza' e inseriscono la gara nel Circuito Centro Marche: da confermare su una fonte ufficiale. Arricchimento 2026-12-08: solo social (Fase 4) (registro: la società è ancora 'solo_social'; la gara non ha ancora un regolamento di gara nella lista federale); ricerche: nessuna (precedenti del 2026-11-06: 'A.P.D. Juvenilia Pollenza pattinaggio' | 'Memorial Gilda Leoperdi Trofeo Città di Pollenza pattinaggio' | 'Polisportiva Juvenilia Pollenza pattinaggio corsa sito'); pagine: nessuna."
+  note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'. I giornali locali chiamano la società 'Polisportiva Juvenilia Pollenza' e inseriscono la gara nel Circuito Centro Marche: da confermare su una fonte ufficiale. Arricchimento 2026-12-22: solo social (registro: la società è ancora 'solo_social'; la gara non ha ancora un regolamento di gara nella lista federale); ricerche: nessuna (precedenti del 2026-11-06: 'A.P.D. Juvenilia Pollenza pattinaggio' | 'Memorial Gilda Leoperdi Trofeo Città di Pollenza pattinaggio' | 'Polisportiva Juvenilia Pollenza pattinaggio corsa sito'); pagine: nessuna."
 
 - id: 2027-10-02-pattinata-nice-antibes
   nome: "Pattinata – Nice Antibes"

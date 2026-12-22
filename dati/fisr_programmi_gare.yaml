@@ -146,6 +146,15 @@ programmi:
       - "AMATORI 2 | M | 21000 m | In linea"
       - "AMATORI 1 | F | 3000 m | In linea"
       - "AMATORI 1 | M | 3000 m | In linea"
+  - id_manif: "7110"
+    letto_il: 2026-12-20
+    righe: []
   - id_manif: "7111"
     letto_il: 2026-12-13
+    righe: []
+  - id_manif: "7113"
+    letto_il: 2026-12-20
+    righe: []
+  - id_manif: "7114"
+    letto_il: 2026-12-20
     righe: []
