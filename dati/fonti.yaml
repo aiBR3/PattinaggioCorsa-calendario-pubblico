@@ -206,6 +206,18 @@
   note: "Scartata il 2026-12-15 su decisione del proprietario: la pagina non nomina mai i pattini e alle sei manifestazioni dell'organizzatore aggiunge un calendario regionale di gare di corsa di altri organizzatori. Le due gare sui pattini sono già in calendario e la rilettura riapre le loro pagine; le edizioni successive le elenca il feed di speedskating-events (Spreewald dal 2025 al 2027, Lausitz nel 2025 e nel 2026, letto il 2026-12-15). Da attiva la scoperta la aprirebbe a ogni giro, perché nessuna voce usa il suo dominio. Il 2026-12-15 dalla shell rispondeva 200 e non aveva un robots.txt (404). Trovata dalla scoperta il 2026-12-08. Calendario dell'organizzatore dello Spreewaldmarathon (Burg) e del Lausitz-Marathon (Klettwitz), che hanno le gare sui pattini già nel calendario (2027-04-24-burg-spreewaldmarathon-skate-marathon, 2027-05-08-klettwitz-lausitz-marathon-skate-marathon). La pagina 'Unsere Höhepunkte 2027' elenca date e luoghi delle sei manifestazioni dell'anno (Frostwiesen-Lauf 23-24/01, Schneeglöckchenlauf 19-21/03, Spreewaldmarathon 22-25/04, Lausitz-Marathon 08/05, Weinlauf 12/06, Lausitzer Seenland 100 03-04/07) e linka le pagine di iscrizione (anmeldung/anm.php?N=…), ma non dice quali hanno la gara sui pattini: quello sta sui siti dei singoli eventi. Dalla shell si legge (200). Serve ad accorgersi di una data che cambia; Seenland 100 2027 non ha gare sui pattini (voce escluso)."
   ultimo_controllo: 2026-12-15
 
+- id: liga-patinaje-madrid
+  nome: "Liga de Maratones de Patinaje de Madrid — sito dell'organizzatore"
+  url: https://ligapatinajemadrid.es/reglamentos/
+  paese: ES
+  metodo: agente
+  frequenza: mensile
+  copre: [gare]
+  affidabilita: organizzatore
+  stato: da_verificare
+  note: "Trovata dalla scoperta il 2026-12-25 (piste da speedskating-events e dalla frase 'maratón patinaje 2027'). Sito della lega di maratone su pattini di Madrid, organizzata dalla Federación Madrileña de Patinaje e dal Club Deportivo Inline Madrid: più gare all'anno, ognuna con 42, 21 e 10 km. La pagina del regolamento (url) dà il calendario della stagione (art. 2.1), gli orari, le categorie (art. 7: Master da 30 a 60 e non tesserati) e chi può iscriversi (art. 9: tesserati spagnoli o stranieri e non tesserati); la home linka l'iscrizione alla prossima gara, su sportmaniacs.com. Si legge dalla shell (200) con l'identificativo onesto. Letta il 2026-12-25: edizione 2027 con Barajas il 07/02, Retiro il 13/06 e San Blas-Canillejas il 31/10; la pagina 'Actualidad' è ferma al 2024. Proposta: mensile e non stagionale, perché le gare sono più d'una e le iscrizioni si aprono una alla volta."
+  ultimo_controllo: 2026-12-25
+
 - id: madroller-madeira
   nome: "Madeira Roller Skate (MadRoller) — programma del torneo"
   url: https://www.madroller.pt/torneio/programa/
