@@ -214,8 +214,8 @@
   frequenza: mensile
   copre: [gare]
   affidabilita: organizzatore
-  stato: da_verificare
-  note: "Trovata dalla scoperta il 2026-12-25 (piste da speedskating-events e dalla frase 'maratón patinaje 2027'). Sito della lega di maratone su pattini di Madrid, organizzata dalla Federación Madrileña de Patinaje e dal Club Deportivo Inline Madrid: più gare all'anno, ognuna con 42, 21 e 10 km. La pagina del regolamento (url) dà il calendario della stagione (art. 2.1), gli orari, le categorie (art. 7: Master da 30 a 60 e non tesserati) e chi può iscriversi (art. 9: tesserati spagnoli o stranieri e non tesserati); la home linka l'iscrizione alla prossima gara, su sportmaniacs.com. Si legge dalla shell (200) con l'identificativo onesto. Letta il 2026-12-25: edizione 2027 con Barajas il 07/02, Retiro il 13/06 e San Blas-Canillejas il 31/10; la pagina 'Actualidad' è ferma al 2024. Proposta: mensile e non stagionale, perché le gare sono più d'una e le iscrizioni si aprono una alla volta."
+  stato: attiva
+  note: "Attivata il 2026-12-25 su decisione del proprietario. Trovata dalla scoperta il 2026-12-25 (piste da speedskating-events e dalla frase 'maratón patinaje 2027'). Sito della lega di maratone su pattini di Madrid, organizzata dalla Federación Madrileña de Patinaje e dal Club Deportivo Inline Madrid: più gare all'anno, ognuna con 42, 21 e 10 km. La pagina del regolamento (url) dà il calendario della stagione (art. 2.1), gli orari, le categorie (art. 7: Master da 30 a 60 e non tesserati) e chi può iscriversi (art. 9: tesserati spagnoli o stranieri e non tesserati); la home linka l'iscrizione alla prossima gara, su sportmaniacs.com. Si legge dalla shell (200) con l'identificativo onesto. Letta il 2026-12-25: edizione 2027 con Barajas il 07/02, Retiro il 13/06 e San Blas-Canillejas il 31/10; la pagina 'Actualidad' è ferma al 2024. Mensile e non stagionale, perché le gare sono più d'una e le iscrizioni si aprono una alla volta."
   ultimo_controllo: 2026-12-25
 
 - id: madroller-madeira
