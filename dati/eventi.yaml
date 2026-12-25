@@ -1509,6 +1509,35 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo. In questo titolo il gruppo è scritto 'RolleMO'; negli altri titoli della fonte 'RollerMo'."
 
+- id: 2027-01-24-alcaniz-la-invernal-de-motorland-patinaje
+  nome: "La Invernal de MotorLand – Patinaje"
+  nome_fonte: ""
+  data_inizio: 2027-01-24
+  data_fine: 2027-01-24
+  luogo: "Alcañiz (Teruel), circuito di velocità MotorLand Aragón"
+  paese: ES
+  tipo: gara
+  categorie: ["amatori"]
+  distanze: ["2 ore e 30 minuti di resistenza", "pattinata a distanza libera (Patines Popular)"]
+  organizzatore: "Ciudad del Motor de Aragón, S.A."
+  url_ufficiale: "https://www.lainvernal.motorlandaragon.com/inw-patinaje"
+  url_iscrizione: "https://www.lainvernal.motorlandaragon.com/inw-evento"
+  scadenza_iscrizione: 2027-01-18
+  stato: confermato
+  fonti:
+    - url: https://www.lainvernal.motorlandaragon.com/inw-patinaje
+      letto_il: 2026-12-25
+    - url: https://www.motorlandaragon.com/es/eventos/la-invernal-2027-xvi-edicion-la-carrera-solidaria-de-motorland-aragon
+      letto_il: 2026-12-25
+    - url: https://www.motorlandaragon.com/sites/default/files/2026-12/Reglamento%20General%20La%20Invernal%202027.pdf
+      letto_il: 2026-12-25
+    - url: https://www.lainvernal.motorlandaragon.com/inw-evento
+      letto_il: 2026-12-25
+  verificato_il: 2026-12-25
+  prova: "Regolamento generale de La Invernal 2027 (https://www.motorlandaragon.com/sites/default/files/2026-12/Reglamento%20General%20La%20Invernal%202027.pdf), art. 2.4: 'PATINES (NO FEDERADA)', con la prova di resistenza e la 'PATINES POPULAR', dove 'la distancia a recorrer es libre, no contando con clasificación'. Chi può iscriversi: l'art. 5 elenca le categorie in cui 'el participante deberá estar en posesión de licencia federativa' (ciclismo, atletica e marcia nordica) e il pattinaggio non c'è: gara non federale, senza licenza."
+  note: "Pattini dentro La Invernal, manifestazione solidale di più sport sul circuito di velocità (giro da 5.344 m). Domenica 24 gennaio dalle 9:30: prova di resistenza di 2 ore e 30 minuti, oppure pattinata libera senza classifica (Patines Popular), con ingresso in pista dalle 9:30 alle 11:30 e fine alle 12:00. Non serve una licenza. Casco obbligatorio; sotto i 14 anni si pattina accompagnati da un adulto. La pista è condivisa con le gare di corsa a piedi. Quota 6 €. Iscrizioni online entro il 18 gennaio 2027; per le categorie non competitive fino al 21 gennaio, e per la Popular anche sul posto. Pettorali dalle 8:00 ai box 1-2-3."
+  note_interne: "La manifestazione dura due giorni (23-24/01), i pattini sono solo domenica 24. La tabella degli orari del regolamento dà 9:30-13:30 per i pattini, l'art. 2.4.1 dice 2 ore e 30 minuti: nelle note la durata dell'articolo. Senza 'www' lo stesso sito mostra ancora le pagine dell'edizione 2026 (18 gennaio): si legge solo https://www.lainvernal.motorlandaragon.com/. Scadenza: il regolamento dà il 18/01 alle categorie federate e il 21/01 a quelle non competitive, la notizia del sito dà il 18/01 a tutte le competitive: scritta la più vicina. Scoperta 2026-12-25: pista da speedskating-events; ricerche: 'La Invernal de MotorLand 2027 patinaje reglamento 24 enero Alcañiz'; pagine: https://www.lainvernal.motorlandaragon.com/inw-patinaje, https://www.motorlandaragon.com/es/eventos/la-invernal-2027-xvi-edicion-la-carrera-solidaria-de-motorland-aragon, https://www.motorlandaragon.com/sites/default/files/2026-12/Reglamento%20General%20La%20Invernal%202027.pdf, https://www.lainvernal.motorlandaragon.com/inw-evento."
+
 - id: 2027-01-31-laquila-internazionali-open-indoor-master-race
   nome: "Master Race - Internazionali d'Italia Open Indoor - Vesmaco Race VII Memorial Romano Maria Cacciani"
   nome_fonte: "MASTER RACE - INTERNAZIONALI D'ITALIA OPEN INDOOR - Vesmaco Race VII Memorial Romano Maria Cacciani"
@@ -1533,6 +1562,35 @@
   prova: "Regolamento di gara id_manif 7047 (edizione del 31/01/27), art. 10 'Programma gare': righe 'MASTER OVER 65 | F | 7 g | In linea'; 'MASTER OVER 65 | F | 3000 m | In linea' e seguenti, da MASTER OVER 65 a MASTER OVER 30, F e M."
   note: ""
   note_interne: "Nel calendario fisr.info compare come 'Attività non ancora autorizzata' e senza link, ma il regolamento di gara (id_manif 7047, manifestazione di categoria B su pista) esiste già e prevede le categorie Master: da ricontrollare quando arriva l'autorizzazione. Aggiornata il 2026-11-23 da converti_fisr.py, il regolamento di gara id_manif 7047 è cambiato: date 2026-12-06–2026-12-06 → 2027-02-14–2027-02-14; id 2026-12-06-laquila-internazionali-open-indoor-master-race → 2027-02-14-laquila-internazionali-open-indoor-master-race; scadenza iscrizioni 2026-11-30 → 2027-02-09. Nome aggiornato il 2026-11-23 da converti_fisr.py perché la lista federale ha cambiato il titolo: da «INTERNAZIONALI D'ITALIA OPEN INDOOR - MASTER RACE - Vesmaco Race VI Memorial Romano Maria Cacciani» a «MASTER RACE - INTERNAZIONALI D'ITALIA OPEN INDOOR - Vesmaco Race VII Memorial Romano Maria Cacciani»; il nome della voce era «Internazionali d'Italia Open Indoor — Master Race — Vesmaco Race, VI Memorial Romano Maria Cacciani». Aggiornata il 2026-11-30 da converti_fisr.py, il regolamento di gara id_manif 7047 è cambiato: date 2027-02-14–2027-02-14 → 2027-01-31–2027-01-31; id 2027-02-14-laquila-internazionali-open-indoor-master-race → 2027-01-31-laquila-internazionali-open-indoor-master-race; scadenza iscrizioni 2027-02-09 → 2027-01-26. Prova riletta il 2026-12-01 sul regolamento 7047: citava l'edizione del 14/02/27 e le righe da MASTER OVER 60 a MASTER OVER 30; ora l'edizione è del 31/01/27 e le righe Master vanno da MASTER OVER 65 a MASTER OVER 30 (distanze invariate: 7 giri e 3000 m in linea). Arricchimento 2026-12-15: sito non raggiungibile (registro); cpga.net, cpga.net/iio/ e cpga.net/iio/memorial-cacciani/ con connessione interrotta (Connection reset) a tre tentativi a 4 secondi l'uno dall'altro, e nel browser errore 502; all'ultima lettura (2026-12-01) la pagina del Memorial Cacciani era ancora quella del 6° Memorial (5-6/12/2026); dal regolamento 7047 letto il 2026-12-01: iscrizioni entro il 26/01/27, conferme entro il 27/01/27, quota 25 euro, rimanda a https://cpga.net/iio per orari e variazioni (programma invariato nella raccolta del 2026-12-13); ricerche: nessuna; pagine: https://cpga.net/, https://cpga.net/iio/, https://cpga.net/iio/memorial-cacciani/."
+
+- id: 2027-02-07-madrid-roller-maraton-barajas
+  nome: "I Roller Maratón Barajas Ifema – Liga de Maratones de Patinaje de Madrid"
+  nome_fonte: ""
+  data_inizio: 2027-02-07
+  data_fine: 2027-02-07
+  luogo: "Madrid, Avenida de la Capital de España, all'altezza del Palacio Municipal (IFEMA)"
+  paese: ES
+  tipo: gara
+  categorie: ["master", "amatori"]
+  distanze: ["maratona", "mezza maratona", "10 km"]
+  organizzatore: "Club Deportivo Inline Madrid"
+  url_ufficiale: "https://ligapatinajemadrid.es/"
+  url_iscrizione: "https://sportmaniacs.com/es/services/inscription/liga-de-maratones-de-patinaje-de-madrid-2027---primera-carrera-roller-maraton-barajas"
+  scadenza_iscrizione: ""
+  stato: confermato
+  fonti:
+    - url: https://ligapatinajemadrid.es/
+      letto_il: 2026-12-25
+    - url: https://ligapatinajemadrid.es/reglamentos/
+      letto_il: 2026-12-25
+    - url: https://s3-eu-west-1.amazonaws.com/sm-fotos.sportmaniacs.com/back/6b13168a-6c0c-4485-93f4-4f74ac1f0694-IVLiga%20de%20Maratones%20de%20Madrid%202027%20-%20REGLAMENTO-v2.pdf
+      letto_il: 2026-12-25
+    - url: https://sportmaniacs.com/es/services/inscription/liga-de-maratones-de-patinaje-de-madrid-2027---primera-carrera-roller-maraton-barajas
+      letto_il: 2026-12-25
+  verificato_il: 2026-12-25
+  prova: "Regolamento della IV Liga de Maratones de Patinaje de Madrid 2027 (https://ligapatinajemadrid.es/reglamentos/), art. 7, categorie della 21K e della 42K: 'MASTER 30', 'MASTER 40', 'MASTER 50', 'MASTER 60' e 'NO FEDERADO', quest'ultima '2009 y mayores' e ammessa anche alla 10K. Chi può iscriversi, art. 9: 'Podrán participar tanto patinadores federados, nacionales o extranjeros, como no federados, que se encuentren capacitados para su práctica'."
+  note: "Prima delle tre gare della IV Liga de Maratones de Patinaje de Madrid 2027. Partenza alle 9:00, controllo dei giri chiuso alle 11:30; percorso chiuso al traffico. Aperta ai tesserati, spagnoli o stranieri, e a chi non ha una licenza (no federados) dai 18 anni. Categorie Master 30, 40, 50 e 60 sulla 21K e sulla 42K per i tesserati; chi non è tesserato corre 10K, 21K o 42K con una classifica a parte. Ammessi pattini in linea e tradizionali; casco obbligatorio. Quote per i tesserati: 43 € (42K) o 38 € (21K); per chi non è tesserato 53 €, 48 € o 43 € (10K), assicurazione compresa; 10 € in più nell'ultimo mese di iscrizioni. Pettorali il sabato nel negozio indicato nel regolamento o la domenica in zona arrivo dalle 7:00 alle 8:30, con un documento."
+  note_interne: "Organizzata dalla Federación Madrileña de Patinaje e dal Club Deportivo Inline Madrid. La pagina delle iscrizioni dà la partenza della 42K alle 9:30, il regolamento alle 9:00 per tutte: nelle note l'orario del regolamento, da ricontrollare. La scadenza delle iscrizioni non è scritta. Scoperta 2026-12-25: pista da speedskating-events e la frase 'maratón patinaje 2027'; ricerche: nessuna; pagine: https://ligapatinajemadrid.es/, https://ligapatinajemadrid.es/reglamentos/, https://s3-eu-west-1.amazonaws.com/sm-fotos.sportmaniacs.com/back/6b13168a-6c0c-4485-93f4-4f74ac1f0694-IVLiga%20de%20Maratones%20de%20Madrid%202027%20-%20REGLAMENTO-v2.pdf, https://sportmaniacs.com/es/services/inscription/liga-de-maratones-de-patinaje-de-madrid-2027---primera-carrera-roller-maraton-barajas."
 
 - id: 2027-02-13-pattinata-weissensee-austria
   nome: "Pattinata – Weissensee"
@@ -1899,6 +1957,31 @@
   note: "Manifestazione di categoria B su pista. Campo di gara: Pista di pattinaggio con curve soprelevate pendenza costante mt 150 alla corda larghezza mt 5.50 con rivestimento VESMACO Tutte le gare si effettueranno esclusivamente in pista soprelevata. Il sabato mattina sarà… Indirizzo: Viale Ovidio snc - Pattinodromo coperto E. De Felice-di fianco Piscina Comunale."
   note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata' (il regolamento esiste già). Sostituisce la voce 2027-05-29-laquila-internazionali-ditalia-open-indoor, esclusa il 2026-11-05: allora il regolamento 7073 era di un solo giorno (29/05), con iscrizioni entro il 26/05 e le sole categorie Allievi, Ragazzi, Ragazzi 12, Esordienti, Giovanissimi. Tra il 2026-11-09 e il 2026-11-16 l'organizzatore ha cambiato il regolamento: 28-29/05, iscrizioni entro il 24/05, aggiunte le righe Master Over 30-75 (5000 m in linea); la lista federale riporta le stesse date. La vecchia voce non era mai stata pubblicata (esclusa): nella revisione a mano della PR #55 (2026-11-16) è stata tolta e resta questa, con l'id della nuova data d'inizio. Il regolamento rimanda a https://cpga.net/iio per disposizioni e orari. Il sito dell'organizzatore (cpga.net, sito_verificato nel registro) al 2026-11-17 elenca solo le edizioni 2026 (Internazionali corsa 25-27/09/2026, Memorial Cacciani 5-6/12/2026): nessuna pagina dell'edizione di maggio 2027, nessun dato copiato; url_ufficiale resta il regolamento FISR (non sostituito con la home: decide il proprietario). Aggiornata il 2026-11-30 da converti_fisr.py, il regolamento di gara id_manif 7073 è cambiato: date 2027-05-28–2027-05-29 → 2027-04-17–2027-04-18; id 2027-05-28-laquila-internazionali-ditalia-open-indoor → 2027-04-17-laquila-internazionali-ditalia-open-indoor; scadenza iscrizioni 2027-05-24 → 2027-04-13. Prova riletta il 2026-12-01 sul regolamento 7073: la citazione descrive ancora l'art. 10 (righe MASTER OVER 75 5000 m, categorie da MASTER OVER 75 a MASTER OVER 30), ma ora ogni categoria Master ha anche '7 g | In linea' oltre a '5000 m | In linea': distanze non corrette, decide il proprietario. Note pubbliche riviste dopo lo spostamento di data: nulla da togliere (la frase sul sabato mattina sta anche nel regolamento dell'edizione del 17-18/04/2027). Revisione a mano della PR #111 (2026-12-01), su decisione del proprietario: aggiunto '7 giri in linea' a distanze, come nel regolamento 7073 riletto quel giorno; corretto il motivo della frase precedente, che diceva «il 17/04/2027 è ancora un sabato». Revisione a mano del 2026-12-15, su decisione del proprietario: la frase sul campo di gara nelle note era tagliata a 220 caratteri insieme all'indirizzo; riscritta dal regolamento 7073 riletto oggi, con la descrizione accorciata a fine parola e l'indirizzo intero. Verifica a mano del 2026-12-15, su decisione del proprietario: il Campionato Nazionale CSEN di pattinaggio velocità non è una gara a sé del perimetro. Nel 2026 si è corso il 27/09 dentro gli Internazionali del 25-27/09 (id_manif 6752, voce 2026-09-25-laquila-internazionali-ditalia-open-indoor, esclusa): la pagina dell'evento sul sito nazionale del CSEN (https://www.csen.it/eventi/Evento/4020-campionato-nazionale-di-pattinaggio-velocit%C3%A0.html) allega programma e iscrizioni degli Internazionali, con categorie da Giovanissimi a Senior, nessuna Master o Amatori, e iscrizioni degli atleti italiani dal portale FISR; https://cpga.net/iio/ dà la stessa data (letta con WebFetch dopo una ricerca web, perché dalla shell non risponde). Al 2026-12-15 né il CSEN né l'organizzatore avevano pubblicato nulla del 2027. Arricchimento 2026-12-15: sito non raggiungibile (registro); cpga.net e cpga.net/iio/ con connessione interrotta (Connection reset) a tre tentativi a 4 secondi l'uno dall'altro, e nel browser errore 502; cpga.net/iio/iio-corsa/ si è aperta una volta ma senza testo leggibile; all'ultima lettura (2026-12-01) il sito elencava solo le edizioni 2026; programma del regolamento 7073 invariato nella raccolta del 2026-12-13; ricerche: nessuna; pagine: https://cpga.net/, https://cpga.net/iio/, https://cpga.net/iio/iio-corsa/."
 
+- id: 2027-04-18-talavera-de-la-reina-maraton-patinaje-rio-tajo
+  nome: "IX Maratón de Patinaje Río Tajo"
+  nome_fonte: ""
+  data_inizio: 2027-04-18
+  data_fine: 2027-04-18
+  luogo: "Talavera de la Reina (Toledo), Avenida Fundidores"
+  paese: ES
+  tipo: gara
+  categorie: ["master", "amatori"]
+  distanze: ["42 km", "21 km", "10 km"]
+  organizzatore: "CD Talavera Patina"
+  url_ufficiale: ""
+  url_iscrizione: "https://inscripciones.runrunsports.com/eventos/ix-maraton-de-patinaje-rio-tajo"
+  scadenza_iscrizione: 2027-04-11
+  stato: da_verificare
+  fonti:
+    - url: https://inscripciones.runrunsports.com/eventos/ix-maraton-de-patinaje-rio-tajo
+      letto_il: 2026-12-25
+    - url: https://apiv2.runrunsports.com/api/v1/ficheros/814/descargar-publico
+      letto_il: 2026-12-25
+  verificato_il: ""
+  prova: "Regolamento dell'organizzatore, 'IX Maratón de Patinaje Río Tajo' (https://apiv2.runrunsports.com/api/v1/ficheros/814/descargar-publico), sezione 'Distancias y categorías' e art. 10. Per la 42 km: 'FEDERADOS: Juveniles*, junior, senior y master' e 'POPULARES: Senior y master'; per la 21 km e la 10 km anche i 'POPULARES' hanno 'senior y master'. Chi può iscriversi: accanto ai tesserati (federados) c'è la categoria 'POPULARES', per chi non è tesserato; all'art. 4 ci si identifica con 'DNI, PASAPORTE o NIE y tarjeta de federación'."
+  note: "Gara su un circuito chiuso al traffico di 5,2 km, con dislivelli sul ponte. Partenza alle 10:00. Per i tesserati (federados) e per chi non lo è (populares), con categorie senior e master su tutte le distanze. Ammessi pattini in linea e tradizionali; casco rigido obbligatorio; freno non ammesso nelle categorie dei tesserati. Quote per 42, 21 e 10 km: 45, 35 e 25 € fino al 31 gennaio; 50, 40 e 30 € fino al 28 febbraio; 55, 45 e 35 € fino all'11 aprile 2027, quando le iscrizioni chiudono. Pettorali sabato 17 aprile dalle 17:00 alle 20:00 al pattinodromo o domenica dalle 8:00 alle 9:30 alla partenza, con una cauzione di 20 € o un documento."
+  note_interne: "L'organizzatore non ha un sito trovato con due ricerche: il regolamento è un suo documento, pubblicato sulla pagina delle iscrizioni (che dalla shell è vuota: si legge con il browser). Il regolamento manda per le iscrizioni a evedeport.com, ma quelle aperte sono su runrunsports.com. Che i 'populares' siano i non tesserati si legge dal confronto con 'federados': il regolamento non dice in modo esplicito che può iscriversi anche chi viene dall'estero, quindi la voce non è confermata (CLAUDE.md, Scopo). Scoperta 2026-12-25: pista da speedskating-events; ricerche: 'Maratón de Patinaje Río Tajo Talavera de la Reina 2027 club organizador' | 'CD Talavera Patina club patinaje velocidad web oficial Maratón Río Tajo reglamento inscripciones'; pagine: https://inscripciones.runrunsports.com/eventos/ix-maraton-de-patinaje-rio-tajo, https://apiv2.runrunsports.com/api/v1/ficheros/814/descargar-publico."
+
 - id: 2027-04-23-pattinata-varsavia
   nome: "Pattinata – Varsavia"
   nome_fonte: "Varsavia"
@@ -2264,6 +2347,35 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-05-30-parigi-6-heures-roller-de-paris
+  nome: "6 Heures Roller de Paris"
+  nome_fonte: ""
+  data_inizio: 2027-05-30
+  data_fine: 2027-05-30
+  luogo: "Parigi, Bois de Boulogne"
+  paese: FR
+  tipo: gara
+  categorie: ["master", "amatori"]
+  distanze: ["6 ore individuale", "6 ore a coppie", "6 ore a squadre"]
+  organizzatore: "I Skate Paris"
+  url_ufficiale: "https://www.6hdeparis.fr/"
+  url_iscrizione: "https://enduroller.fr/6hdeparis2027/"
+  scadenza_iscrizione: 2027-05-23
+  stato: confermato
+  fonti:
+    - url: https://www.6hdeparis.fr/
+      letto_il: 2026-12-25
+    - url: https://www.6hdeparis.fr/reglement-2027/
+      letto_il: 2026-12-25
+    - url: https://www.6hdeparis.fr/parcours/
+      letto_il: 2026-12-25
+    - url: https://enduroller.fr/6hdeparis2027/categories/
+      letto_il: 2026-12-25
+  verificato_il: 2026-12-25
+  prova: "Regolamento 2027 (https://www.6hdeparis.fr/reglement-2027/), sezione 'Catégories': 'Individuel Homme – Plus de 18 ans', 'Individuel Femme – Plus de 18 ans, femme', 'Vétéran Mixte – 3 à 6 personnes, plus de 35 ans'. Chi può iscriversi, sezione 'Documents à fournir': 'licence FFRS en cours de validité avec la mention Certificat médical : compétition ou un certificat médical édité moins d’un an avant l’épreuve': gara aperta per età, senza licenza obbligatoria. Pagina 'Présentation': il circuito permette 'à tous les patineurs, élites comme loisirs, de se faire plaisir'."
+  note: "Gara di resistenza di 6 ore su un circuito di 2,36 km chiuso al traffico, dalle 10:00 alle 16:00, da soli, in due o in squadra con il cambio. Individuali e coppie dai 18 anni; nelle squadre si corre dai 14 anni con almeno un maggiorenne; c'è una categoria veterani (Vétéran Mixte) per squadre oltre i 35 anni. Chi non ha la licenza francese presenta un certificato medico per il pattinaggio agonistico rilasciato dopo il 30 maggio 2026. Casco obbligatorio. Quote fino al 14 aprile: 40 € individuale, 50 € coppia, 75 € squadra; poi aumentano. Posti limitati per individuali (65) e coppie (80). Documenti completi entro il 23 maggio 2027, nessuna iscrizione il giorno della gara. Pettorali dalle 8:00."
+  note_interne: "Il regolamento si contraddice sulla squadra (3-5 o 3-6 persone) e dà la terza fascia di prezzo fino al 12 maggio, la pagina delle iscrizioni fino al 9 maggio: nelle note solo le quote di oggi. Scoperta 2026-12-25: pista da speedskating-events; ricerche: nessuna; pagine: https://www.6hdeparis.fr/, https://www.6hdeparis.fr/reglement-2027/, https://www.6hdeparis.fr/parcours/, https://enduroller.fr/6hdeparis2027/categories/."
+
 - id: 2027-06-02-siena-trofeo-siena-memorial-fabio
   nome: "XVIII Trofeo Città di Siena - 8° Memorial Fabio Belotti"
   nome_fonte: "XVIII TROFEO CITTÀ DI SIENA - 8° MEMORIAL FABIO BELOTTI"
@@ -2384,6 +2496,33 @@
   prova: ""
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
+
+- id: 2027-06-13-madrid-roller-maraton-retiro
+  nome: "III Roller Maratón Retiro – Liga de Maratones de Patinaje de Madrid"
+  nome_fonte: ""
+  data_inizio: 2027-06-13
+  data_fine: 2027-06-13
+  luogo: "Madrid, distretto di Retiro"
+  paese: ES
+  tipo: gara
+  categorie: ["master", "amatori"]
+  distanze: ["maratona", "mezza maratona", "10 km"]
+  organizzatore: "Club Deportivo Inline Madrid"
+  url_ufficiale: "https://ligapatinajemadrid.es/"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: confermato
+  fonti:
+    - url: https://ligapatinajemadrid.es/
+      letto_il: 2026-12-25
+    - url: https://ligapatinajemadrid.es/reglamentos/
+      letto_il: 2026-12-25
+    - url: https://s3-eu-west-1.amazonaws.com/sm-fotos.sportmaniacs.com/back/6b13168a-6c0c-4485-93f4-4f74ac1f0694-IVLiga%20de%20Maratones%20de%20Madrid%202027%20-%20REGLAMENTO-v2.pdf
+      letto_il: 2026-12-25
+  verificato_il: 2026-12-25
+  prova: "Regolamento della IV Liga de Maratones de Patinaje de Madrid 2027 (https://ligapatinajemadrid.es/reglamentos/), art. 7, categorie della 21K e della 42K: 'MASTER 30', 'MASTER 40', 'MASTER 50', 'MASTER 60' e 'NO FEDERADO', quest'ultima '2009 y mayores' e ammessa anche alla 10K. Chi può iscriversi, art. 9: 'Podrán participar tanto patinadores federados, nacionales o extranjeros, como no federados, que se encuentren capacitados para su práctica'."
+  note: "Seconda delle tre gare della IV Liga de Maratones de Patinaje de Madrid 2027. Partenza alle 8:30, mezz'ora prima delle altre due; percorso chiuso al traffico. Aperta ai tesserati, spagnoli o stranieri, e a chi non ha una licenza (no federados) dai 18 anni. Categorie Master 30, 40, 50 e 60 sulla 21K e sulla 42K per i tesserati; chi non è tesserato corre 10K, 21K o 42K con una classifica a parte. Ammessi pattini in linea e tradizionali; casco obbligatorio. Quote per i tesserati: 43 € (42K) o 38 € (21K); per chi non è tesserato 53 €, 48 € o 43 € (10K), assicurazione compresa; 10 € in più nell'ultimo mese di iscrizioni. Iscrizioni dal sito della Liga."
+  note_interne: "Organizzata dalla Federación Madrileña de Patinaje e dal Club Deportivo Inline Madrid. Il 2026-12-25 erano aperte solo le iscrizioni della gara di Barajas: da ricontrollare indirizzo e scadenza. La home del sito chiama il Retiro 'gran final', il regolamento mette la finale a San Blas-Canillejas il 31/10/2027. Scoperta 2026-12-25: pista da speedskating-events e la frase 'maratón patinaje 2027'; ricerche: nessuna; pagine: https://ligapatinajemadrid.es/, https://ligapatinajemadrid.es/reglamentos/, https://s3-eu-west-1.amazonaws.com/sm-fotos.sportmaniacs.com/back/6b13168a-6c0c-4485-93f4-4f74ac1f0694-IVLiga%20de%20Maratones%20de%20Madrid%202027%20-%20REGLAMENTO-v2.pdf."
 
 - id: 2027-06-20-pattinata-imperia-sanremo-ospedaletti-ge
   nome: "Pattinata – Imperia a Sanremo-Ospedaletti"
