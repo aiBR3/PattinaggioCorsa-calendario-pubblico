@@ -2555,7 +2555,7 @@
   luogo: "Seyssel (Alta Savoia)"
   paese: FR
   tipo: gara
-  categorie: [master, amatori]
+  categorie: ["master", "amatori"]
   distanze: ["103 km (cronometrata)", "55, 78, 100 o 103 km (pattinata non cronometrata)"]
   organizzatore: ""
   url_ufficiale: "https://rollathlon100.com/"
