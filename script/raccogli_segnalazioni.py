@@ -76,6 +76,8 @@ PAROLE_SOSPETTE = re.compile(
     r"comand\w*|command\w*|token|password|segret\w*|secret\w*|credenzial\w*|api|merge|commit|push|workflow|script\w*|repository|github|curl|http\w*|www)\b", re.I)
 PAROLE_SOSPETTE_NEL_LINK = re.compile(
     r"\b(ignor\w*|istruzion\w*|instruction\w*|prompt\w*|assistant|assistente|claude|chatgpt|esegui\w*|execut\w*|password|segret\w*|secret\w*|token|credenzial\w*)\b", re.I)
+# Un indirizzo scritto senza "https://" ("www.sito.it/gara"): comincia con un dominio, seguito da un percorso o da niente. Restano fuori gli altri schemi ("mailto:…"), le porte e gli indirizzi email.
+INDIRIZZO_SENZA_PREFISSO = re.compile(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?:[/?#].*)?")
 ESPRESSIONE_ID_SEGNALAZIONE = re.compile(r"[A-Za-z0-9_-]{1,40}")
 ESPRESSIONE_ID_VOCE = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*")
 ESPRESSIONE_ISTANTE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z")
@@ -109,8 +111,10 @@ def ripulisci_testo(valore, massimo: int) -> str:
 
 
 def ripulisci_link(valore) -> str:
-    """L'indirizzo ricostruito pezzo per pezzo, oppure stringa vuota se non è un indirizzo https ben formato. Niente credenziali, niente porte strane, niente frammento, solo caratteri d'indirizzo nel percorso."""
+    """L'indirizzo ricostruito pezzo per pezzo, oppure stringa vuota se non è un indirizzo https ben formato. Niente credenziali, niente porte strane, niente frammento, solo caratteri d'indirizzo nel percorso. Se manca solo il prefisso ("www.sito.it/gara") lo aggiunge, poi valgono gli stessi controlli."""
     testo = str(valore if valore is not None else "").strip()
+    if INDIRIZZO_SENZA_PREFISSO.fullmatch(testo):
+        testo = "https://" + testo
     if not testo or len(testo) > MAX_LINK or re.search(r"\s", testo):
         return ""
     try:

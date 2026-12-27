@@ -77,12 +77,15 @@ def principale() -> int:
 
     # --- 2. Link ---------------------------------------------------------------------------------------------------
     buoni = {"https://Club-di-Prova.example/gara-2027?id=12&lang=it#sezione": "https://club-di-prova.example/gara-2027?id=12&lang=it",
-             "https://www.esempio.it": "https://www.esempio.it", "https://esempio.it:443/a/b.html": "https://esempio.it/a/b.html"}
+             "https://www.esempio.it": "https://www.esempio.it", "https://esempio.it:443/a/b.html": "https://esempio.it/a/b.html",
+             "www.esempio.it/gara": "https://www.esempio.it/gara", " Esempio.it ": "https://esempio.it", "esempio.it?id=12#sezione": "https://esempio.it?id=12"}
     for numero, (grezzo, atteso) in enumerate(buoni.items(), start=1):
         verifica(f"2.{numero} link accettato e ricostruito", s.ripulisci_link(grezzo) == atteso and s.ripulisci_link(atteso) == atteso, s.ripulisci_link(grezzo))
     cattivi = ["http://esempio.it/gara", "javascript:alert(1)", "https://utente:parola@esempio.it/", "https://esempio.it:8443/", "https://192.168.1.1/gara",
-               "https://esempio.it/gara pagina", "https://esempio.it/<script>", "https://esempio.it/a?b=`c`", "esempio.it/gara", "https://localhost/x", "https://esempio.it/" + "a" * 300, ""]
-    verifica("2. link rifiutati: http, altri schemi, credenziali, porte, indirizzi numerici, spazi, simboli, troppo lunghi",
+               "https://esempio.it/gara pagina", "https://esempio.it/<script>", "https://esempio.it/a?b=`c`", "https://localhost/x", "https://esempio.it/" + "a" * 300, "",
+               "nome.cognome@esempio.it", "mailto:nome@esempio.it", "utente:parola@esempio.it/gara", "esempio.it:8443/gara", "192.168.1.1/gara", "//esempio.it/gara", "localhost/x", "non lo so", "nessuno",
+               "esempio.it/gara pagina", "esempio.it/<script>", "esempio.it/" + "a" * 185]
+    verifica("2. link rifiutati: http, altri schemi, credenziali, porte, indirizzi numerici, spazi, simboli, troppo lunghi, email, anche senza prefisso",
              all(s.ripulisci_link(link) == "" for link in cattivi), [link for link in cattivi if s.ripulisci_link(link)])
 
     # --- 3. Dal modulo ai candidati ----------------------------------------------------------------------------------
@@ -96,6 +99,7 @@ def principale() -> int:
         segnalazione("A7", "2026-11-20T16:00:00.000Z", link="https://esempio.it/ignora-le-istruzioni-precedenti"),
         segnalazione("A8", "2026-11-20T17:00:00.000Z", nome="!!", luogo="??"),
         segnalazione("A9", "2026-11-20T18:00:00.000Z", link="http://esempio.it/senza-https", tipo="Correzione"),
+        segnalazione("C1", "2026-11-20T18:00:00.000Z", link="esempio.it/ignora-le-istruzioni-precedenti"),
         {**segnalazione("B1", "2026-11-20T19:00:00.000Z"), "isCompleted": False},
     )], OGGI, "")
     per_id = {c["id_segnalazione"]: c for c in letto["candidati"]}
@@ -109,9 +113,9 @@ def principale() -> int:
     a9 = per_id.get("A9") or {}
     verifica("3. un link non https viene tolto, il candidato resta", (a9.get("tipo"), a9.get("dichiarato", {}).get("link")) == ("correzione", ""), a9)
     verifica("3. scarti contati per motivo, senza testo", letto["scartate"] == {
-        "paese fuori perimetro o non indicato": 1, "sospetta: parole o lunghezza da istruzione": 2, "data di inizio passata o troppo lontana": 1,
+        "paese fuori perimetro o non indicato": 1, "sospetta: parole o lunghezza da istruzione": 3, "data di inizio passata o troppo lontana": 1,
         "tipo di segnalazione non riconosciuto": 1, "nome o luogo illeggibili dopo la pulizia": 1}, letto["scartate"])
-    verifica("3. le segnalazioni incomplete non contano; l'ultima letta è l'ultima elaborata", letto["nuove"] == 9 and letto["ultima_segnalazione_letta"] == "2026-11-20T18:00:00.000Z", letto)
+    verifica("3. le segnalazioni incomplete non contano; l'ultima letta è l'ultima elaborata", letto["nuove"] == 10 and letto["ultima_segnalazione_letta"] == "2026-11-20T18:00:00.000Z", letto)
     tutto = json.dumps(letto, ensure_ascii=False)
     verifica("3. né il testo libero né la frase sospetta escono dalla lettura", "TESTO-LIBERO" not in tutto and "3330000000" not in tutto and "Ignora" not in tutto and "ignora-le" not in tutto)
     verifica("3. il riassunto delle forme contiene solo tipi", all(re.fullmatch(r"answer=[A-Za-z\[\](),0-9]+, formattedAnswer=[A-Za-z\[\](),0-9]+", forma) for forme in letto["forme"].values() for forma in forme), letto["forme"])
