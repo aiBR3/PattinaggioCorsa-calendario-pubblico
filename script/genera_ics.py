@@ -3,11 +3,11 @@
 genera_ics.py — genera calendario.ics e index.html a partire da dati/eventi.yaml.
 
 Uso:
-    python3 script/genera_ics.py --ingresso dati/eventi.yaml --uscita uscita [--url-base https://aibr3.github.io/PattinaggioCorsa-calendario-pubblico]
+    python3 script/genera_ics.py --ingresso dati/eventi.yaml --uscita uscita [--url-base https://aibr3.github.io/PattinaggioCorsa-calendario-pubblico] [--oggi AAAA-MM-GG]
 
 Cosa fa, nell'ordine:
   1. legge il file YAML e lo valida campo per campo; al primo gruppo di errori si ferma e li elenca tutti, con l'id dell'evento e il campo sbagliato;
-  2. costruisce il calendario: gli eventi con stato "escluso" non vengono pubblicati, tutti gli altri sì (con un prefisso nel titolo se lo stato non è "confermato" o "annunciato");
+  2. costruisce il calendario: non vengono pubblicati gli eventi con stato "escluso" e quelli finiti da più di MESI_DI_PERMANENZA mesi (restano in eventi.yaml), tutti gli altri sì (con un prefisso nel titolo se lo stato non è "confermato" o "annunciato");
   3. scrive calendario.ics e index.html nella cartella di uscita (il testo della pagina viene da pagina_web/modello_index.html) e vi copia gli altri file di pagina_web/ (stile.css…);
   4. rilegge il file .ics appena scritto e verifica che contenga esattamente gli eventi attesi, con le proprietà obbligatorie, righe conformi e la descrizione e i link calcolati dai dati.
 
@@ -19,6 +19,7 @@ Esce con codice 0 solo se tutto è andato bene; altrimenti 1 (errori nei dati o 
 from __future__ import annotations
 
 import argparse
+import calendar
 import html
 import re
 import sys
@@ -50,6 +51,7 @@ STATI_AMMESSI = {
     "escluso",
 }
 STATI_NON_PUBBLICATI = {"escluso"}
+MESI_DI_PERMANENZA = 16   # per quanti mesi dopo data_fine un evento resta nel calendario e nella pagina; in eventi.yaml resta sempre
 # Prefisso nel titolo per gli stati che il lettore deve notare subito.
 PREFISSO_TITOLO = {
     "da_verificare": "[da verificare] ",
@@ -490,6 +492,23 @@ def descrizione_evento(evento: Evento) -> str:
     return "\n".join(righe)
 
 
+def sottrai_mesi(giorno: date, mesi: int) -> date:
+    """Lo stesso giorno di `mesi` mesi prima; se quel mese è più corto, il suo ultimo giorno (31/05 meno 3 mesi → 28/02 o 29/02)."""
+    if mesi < 0:
+        raise ValueError(f"i mesi da sottrarre non possono essere negativi (trovato {mesi})")
+    anno, mese_da_zero = divmod(giorno.year * 12 + giorno.month - 1 - mesi, 12)
+    mese = mese_da_zero + 1
+    return date(anno, mese, min(giorno.day, calendar.monthrange(anno, mese)[1]))
+
+
+def separa_per_permanenza(eventi: list[Evento], oggi: date) -> tuple[list[Evento], list[Evento]]:
+    """Divide gli eventi in due liste: quelli ancora da mostrare e quelli finiti da più di MESI_DI_PERMANENZA mesi. Conta data_fine; nel giorno esatto in cui i mesi si compiono l'evento c'è ancora."""
+    primo_giorno = sottrai_mesi(oggi, MESI_DI_PERMANENZA)
+    da_mostrare = [evento for evento in eventi if evento.data_fine >= primo_giorno]
+    troppo_vecchi = [evento for evento in eventi if evento.data_fine < primo_giorno]
+    return da_mostrare, troppo_vecchi
+
+
 def costruisci_calendario(eventi: list[Evento], url_base: str) -> Calendar:
     calendario = Calendar()
     calendario.add("prodid", "-//PattinaggioCorsa-calendario-pubblico//genera_ics//IT")
@@ -693,14 +712,16 @@ def verifica_html(percorso_html: Path, eventi: list[Evento], copiati: list[Path]
 # Programma principale
 # ---------------------------------------------------------------------------
 
-def stampa_rapporto(eventi: list[Evento], esito: Esito, percorso_ics: Path | None) -> None:
-    pubblicati = [e for e in eventi if e.pubblicato]
+def stampa_rapporto(eventi: list[Evento], troppo_vecchi: list[Evento], esito: Esito, percorso_ics: Path | None) -> None:
+    tolti = [e for e in troppo_vecchi if e.pubblicato]   # gli esclusi non erano pubblicati comunque
+    numero_pubblicati = sum(e.pubblicato for e in eventi) - len(tolti)
     per_stato: dict[str, int] = {}
     for evento in eventi:
         per_stato[evento.stato] = per_stato.get(evento.stato, 0) + 1
     print("Rapporto genera_ics")
     print(f"  eventi letti:      {len(eventi)}")
-    print(f"  eventi pubblicati: {len(pubblicati)}")
+    print(f"  eventi pubblicati: {numero_pubblicati}")
+    print(f"  non pubblicati perché finiti da più di {MESI_DI_PERMANENZA} mesi: {len(tolti)}")
     for stato in sorted(per_stato):
         print(f"    - {stato}: {per_stato[stato]}")
     if percorso_ics is not None and percorso_ics.exists():
@@ -717,7 +738,14 @@ def principale(argomenti: list[str] | None = None) -> int:
     analizzatore.add_argument("--ingresso", type=Path, default=Path("dati/eventi.yaml"), help="file YAML degli eventi")
     analizzatore.add_argument("--uscita", type=Path, default=Path("uscita"), help="cartella dove scrivere calendario.ics e index.html")
     analizzatore.add_argument("--url-base", default="", help="URL pubblico della cartella (es. https://aibr3.github.io/PattinaggioCorsa-calendario-pubblico); senza, i collegamenti sono relativi")
+    analizzatore.add_argument("--oggi", default=None, help="AAAA-MM-GG (predefinito: oggi in UTC); da questa data si contano i mesi di permanenza degli eventi passati")
     opzioni = analizzatore.parse_args(argomenti)
+
+    try:
+        oggi = datetime.strptime(opzioni.oggi, "%Y-%m-%d").date() if opzioni.oggi is not None else datetime.now(timezone.utc).date()
+    except ValueError:
+        print(f"ERRORE: --oggi deve essere una data AAAA-MM-GG (trovato {opzioni.oggi!r})", file=sys.stderr)
+        return 2
 
     url_base = opzioni.url_base.strip().rstrip("/")
     if url_base and not url_base.startswith("https://"):
@@ -727,18 +755,19 @@ def principale(argomenti: list[str] | None = None) -> int:
     esito = Esito()
     eventi = carica_eventi(opzioni.ingresso, esito)
     if esito.errori:
-        stampa_rapporto(eventi, esito, None)
+        stampa_rapporto(eventi, [], esito, None)
         return 1
     if not url_base:
         esito.avviso("nessun --url-base: la pagina avrà collegamenti relativi e nessun link webcal://")
 
-    calendario = costruisci_calendario(eventi, url_base)
-    pagina = genera_indice_html(eventi, url_base, datetime.now(timezone.utc))
+    da_mostrare, troppo_vecchi = separa_per_permanenza(eventi, oggi)
+    calendario = costruisci_calendario(da_mostrare, url_base)
+    pagina = genera_indice_html(da_mostrare, url_base, datetime.now(timezone.utc))
     percorso_ics, percorso_html, copiati = scrivi_uscita(opzioni.uscita, calendario, pagina)
 
-    verifica_ics(percorso_ics, eventi, esito)
-    verifica_html(percorso_html, eventi, copiati, esito)
-    stampa_rapporto(eventi, esito, percorso_ics)
+    verifica_ics(percorso_ics, da_mostrare, esito)
+    verifica_html(percorso_html, da_mostrare, copiati, esito)
+    stampa_rapporto(eventi, troppo_vecchi, esito, percorso_ics)
     return 1 if esito.errori else 0
 
 

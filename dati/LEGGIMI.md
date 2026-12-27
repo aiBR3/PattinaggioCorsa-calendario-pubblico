@@ -29,7 +29,7 @@ Lo script rifiuta chiavi sconosciute, chiavi mancanti e valori incoerenti.
 | `note` | testo | **pubbliche**: vanno nella descrizione dell'evento; solo cose utili a chi pattina; in italiano, con il termine originale tra parentesi accanto alla traduzione quando serve a ritrovarlo sulla pagina dell'organizzatore o nel modulo d'iscrizione, cioè per nomi di formule e di categorie ("classe d'età (Jahrgang)"); i nomi propri di gare, luoghi e impianti restano come sono |
 | `note_interne` | testo | dati di lavoro: dubbi, doppioni nella fonte, anomalie, cosa ricontrollare; mai pubblicate |
 
-Stati:
+Stati (quelli con "sì" si vedono finché l'evento non è finito da troppo tempo: `script/LEGGIMI.md`, "Cosa vede chi consulta il calendario"):
 
 | `stato` | Significato | Nel calendario |
 |---|---|---|
