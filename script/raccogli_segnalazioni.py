@@ -55,7 +55,7 @@ NOME_VARIABILE_CANDIDATI = "CANDIDATI"
 # I titoli delle domande del modulo: lo script riconosce i campi da qui. Se nel modulo un titolo cambia, la lettura si ferma con un errore chiaro invece di leggere il campo sbagliato.
 TITOLI = {
     "tipo": "Che cosa vuoi segnalare?", "nome": "Nome dell'evento", "data_inizio": "Data di inizio", "data_fine": "Data di fine",
-    "paese": "Paese", "luogo": "Città o zona", "link": "Link alla pagina ufficiale", "testo": "Testo dell'annuncio", "note": "Note",
+    "paese": "Paese", "luogo": "Città o zona", "link": "Link alla pagina ufficiale", "testo": "Testo dell'annuncio", "note": "Note per chi cura il calendario (non verranno pubblicate)",
 }
 TIPI = {"gara nuova": "gara", "pattinata nuova": "pattinata", "correzione": "correzione"}
 PAESI = {"italia": "IT", "svizzera": "CH", "spagna": "ES", "portogallo": "PT", "francia": "FR", "austria": "AT", "germania": "DE", "slovenia": "SI"}
