@@ -8,6 +8,7 @@ Non legge la rete e non tocca il repository: costruisce voci finte, le fa passar
   - la proprietà URL dell'evento resta un solo link, quello principale.
 E le decisioni del 2026-11-22 sulle pattinate: un paese fuori perimetro è ammesso solo per una voce esclusa; una pattinata di cui si conosce solo la data è valida come 'annunciato', senza categorie né prova.
 E la decisione del 2026-12-09 sulla bandiera del paese nel titolo degli eventi fuori dall'Italia.
+E la decisione del 2026-12-27 sugli eventi passati: dopo 16 mesi dalla data di fine escono dal calendario e dalla pagina.
 
 Uso:
     python3 script/prove_genera_ics.py
@@ -20,6 +21,7 @@ from __future__ import annotations
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 CARTELLA_SCRIPT = Path(__file__).resolve().parent
@@ -230,7 +232,7 @@ def prova_file_ics_per_intero() -> None:
         uscita = Path(cartella) / "uscita"
         ingresso.write_text("".join(testo_yaml(voce) for voce in voci), encoding="utf-8")
         esecuzione = subprocess.run([sys.executable, str(PERCORSO_SCRIPT), "--ingresso", str(ingresso), "--uscita", str(uscita),
-                                     "--url-base", "https://prova.example/calendario"], capture_output=True, text=True, timeout=120)
+                                     "--url-base", "https://prova.example/calendario", "--oggi", "2027-01-01"], capture_output=True, text=True, timeout=120)
         if esecuzione.returncode != 0:
             raise AssertionError(f"genera_ics.py è uscito con {esecuzione.returncode}:\n{esecuzione.stdout}\n{esecuzione.stderr}")
         calendario = Calendar.from_ical((uscita / "calendario.ics").read_bytes())
@@ -314,6 +316,56 @@ def prova_bandiera_nel_titolo() -> None:
         raise AssertionError(f"bandiera_paese({codice!r}) doveva fermarsi")
 
 
+def prova_sottrai_mesi() -> None:
+    casi = {(date(2028, 9, 29), 16): date(2027, 5, 29), (date(2027, 4, 1), 16): date(2025, 12, 1), (date(2027, 12, 31), 12): date(2026, 12, 31),
+            (date(2027, 6, 30), 16): date(2026, 2, 28), (date(2025, 6, 30), 16): date(2024, 2, 29), (date(2027, 5, 28), 0): date(2027, 5, 28)}
+    for (giorno, mesi), atteso in casi.items():
+        uguale(genera_ics.sottrai_mesi(giorno, mesi), atteso, f"{giorno} meno {mesi} mesi")
+    try:
+        genera_ics.sottrai_mesi(date(2027, 5, 28), -1)
+    except ValueError:
+        return
+    raise AssertionError("sottrai_mesi con un numero negativo doveva fermarsi")
+
+
+def prova_eventi_passati_da_oltre_16_mesi() -> None:
+    """Decisione 2026-12-27: un evento resta pubblicato per 16 mesi dalla data di fine, poi esce dal calendario e dalla pagina; il file degli eventi non cambia."""
+    uguale(genera_ics.MESI_DI_PERMANENZA, 16, "mesi di permanenza")
+    voci = [
+        voce_grezza(nome="Gara di due giorni"),                                                                     # finisce il 2027-05-29
+        voce_grezza(id="2027-05-28-prova-un-giorno", nome="Gara di un giorno", data_fine="2027-05-28"),
+        voce_grezza(id="2028-10-01-prova-futura", nome="Gara futura", data_inizio="2028-10-01", data_fine="2028-10-01"),
+        voce_grezza(id="2027-05-01-prova-esclusa", nome="Gara esclusa", data_inizio="2027-05-01", data_fine="2027-05-01", stato="escluso", categorie=[]),
+    ]
+    attesi = {
+        "2028-09-28": (["Gara di due giorni", "Gara di un giorno", "Gara futura"], 0),   # il giorno in cui la gara di un giorno compie 16 mesi: c'è ancora
+        "2028-09-29": (["Gara di due giorni", "Gara futura"], 1),
+        "2028-09-30": (["Gara futura"], 2),
+        "2030-03-01": ([], 3),                                                          # nessun evento da mostrare: l'uscita resta valida
+    }
+    with tempfile.TemporaryDirectory() as cartella:
+        ingresso = Path(cartella) / "eventi.yaml"
+        ingresso.write_text("".join(testo_yaml(voce) for voce in voci), encoding="utf-8")
+        prima = ingresso.read_bytes()
+
+        def esegui(oggi: str) -> subprocess.CompletedProcess:
+            return subprocess.run([sys.executable, str(PERCORSO_SCRIPT), "--ingresso", str(ingresso), "--uscita", str(Path(cartella) / "uscita"), "--oggi", oggi],
+                                  capture_output=True, text=True, timeout=120)
+
+        for oggi, (nomi, tolti) in attesi.items():
+            esecuzione = esegui(oggi)
+            uguale(esecuzione.returncode, 0, f"codice di uscita con --oggi {oggi} ({esecuzione.stdout} {esecuzione.stderr})")
+            calendario = Calendar.from_ical((Path(cartella) / "uscita" / "calendario.ics").read_bytes())
+            pagina = (Path(cartella) / "uscita" / "index.html").read_text(encoding="utf-8")
+            uguale(sorted(str(c.get("summary")) for c in calendario.walk("VEVENT")), nomi, f"eventi nel calendario il {oggi}")
+            uguale(sorted(voce["nome"] for voce in voci if voce["nome"] in pagina), nomi, f"eventi nella pagina il {oggi}")
+            if f"finiti da più di 16 mesi: {tolti}\n" not in esecuzione.stdout or f"eventi pubblicati: {len(nomi)}\n" not in esecuzione.stdout:
+                raise AssertionError(f"i conti del rapporto del {oggi} non tornano: {esecuzione.stdout}")
+        for sbagliata in ("28/09/2028", "2028-02-30", ""):
+            uguale(esegui(sbagliata).returncode, 2, f"codice di uscita con --oggi {sbagliata!r}")
+        uguale(ingresso.read_bytes(), prima, "eventi.yaml dopo le esecuzioni")
+
+
 PROVE = [
     prova_riconosce_il_regolamento,
     prova_solo_regolamento,
@@ -330,6 +382,8 @@ PROVE = [
     prova_paese_fuori_perimetro_solo_per_le_voci_escluse,
     prova_pattinata_annunciata,
     prova_bandiera_nel_titolo,
+    prova_sottrai_mesi,
+    prova_eventi_passati_da_oltre_16_mesi,
 ]
 
 
