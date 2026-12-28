@@ -126,13 +126,13 @@
   nome: "FISR.it — calendario eventi corsa"
   url: https://www.fisr.it/corsa/calendario-eventi.html
   paese: IT
-  metodo: browser
+  metodo: agente
   frequenza: mensile
   copre: [gare]
   affidabilita: ufficiale
-  stato: scartata
-  note: "Letta il 2026-11-17: la pagina risponde 'Nessun risultato per questa ricerca' e non elenca nessun evento; i filtri non sono stati esplorati. In ogni caso riguarda solo campionati e trofei nazionali, che fisr.info copre già con più dettagli. Scartata per questo; i dettagli dei campionati stanno nei comunicati (fisr-it-comunicati)."
-  ultimo_controllo: 2026-11-17
+  stato: attiva
+  note: "Attività nazionali della corsa con date e luogo: campionati, trofei, raduni. Non dice organizzatore, regolamento né categorie, tranne nei titoli dei campionati (cat. A/J/S/M). Serve perché può avere una gara prima della lista di fisr.info (fisr-info-calendario), che resta la fonte delle gare federali. Dalla shell si legge (200): 10 voci per pagina, la seconda con ?start=10; oltre l'ultima pagina il sito ripete l'ultima. Ogni voce ha una scheda, /corsa/calendario-eventi/event/N.html. Sono piste le gare che non stanno né in dati/eventi.yaml né nella lista di fisr.info e che possono ammettere Master o Amatori, prima di tutto i titoli con la M. Non sono piste, e non diventano nemmeno voci escluso: raduni, campionati regionali e provinciali, Giochi Tiezzi, Campionati Europei, e i campionati con 'cat.' senza M nel titolo. Questi li porta la raccolta quando entrano in fisr.info: una voce escluso scritta prima non cambierebbe da sola se la federazione aggiungesse i Master. Scartata il 2026-11-17 perché la pagina era vuota, riattivata il 2026-12-28 su richiesta del proprietario. Lettura del 2026-12-28: 14 voci, da febbraio a luglio 2027; due gare che mancavano, ora in dati/eventi.yaml (Noale 16-18/04, Senigallia 06-09/05); il Campionato Italiano su strada (Sulmona, 23-27/06) è 'cat. R/A/J/S', senza Master; nessuna data per il Campionato Italiano di maratona."
+  ultimo_controllo: 2026-12-28
 
 - id: fisr-it-comunicati
   nome: "FISR.it — comunicati ufficiali corsa"

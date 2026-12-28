@@ -1909,6 +1909,29 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-04-16-noale-trofeo-ranking
+  nome: "Trofeo Ranking"
+  nome_fonte: ""
+  data_inizio: 2027-04-16
+  data_fine: 2027-04-18
+  luogo: "Noale (VE)"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: ""
+  url_ufficiale: ""
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://www.fisr.it/corsa/calendario-eventi/event/2557.html
+      letto_il: 2026-12-28
+  verificato_il: ""
+  prova: ""
+  note: "Data e luogo dal calendario della federazione. Il regolamento di gara non è ancora pubblicato: non è detto che la gara ammetta i Master o gli Amatori."
+  note_interne: "Aggiunta a mano il 2026-12-28 su richiesta del proprietario, dal calendario eventi di fisr.it; quel giorno la lista di fisr.info non la riportava. Indizi contro i Master, da confermare con il regolamento di gara: il regolamento del ranking nazionale 2026 (fisr.it, download 12762) riguarda solo Ragazzi, Allievi e Junior; il Trofeo Città di Noale del 2026 (voce 2026-04-25-noale-trofeo-noale) non aveva righe Master, ma non è detto che sia la stessa gara. Organizzatore non indicato dalla fonte: nel 2026 il trofeo di Noale era della società ADHP Gruppo Cosmo Noale, il cui sito (home letta il 2026-12-28) non annuncia ancora gare del 2027."
+
 - id: 2027-04-16-pattinata-roma
   nome: "Pattinata di Roma"
   nome_fonte: "Pattinata di Roma"
@@ -2129,6 +2152,33 @@
   prova: "Regolamento di gara id_manif 7110, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
   note: "Manifestazione di categoria A su pista. Campo di gara: Pattinodromo delle Rose - Pista sopraelevata metri 200 x 6 metri; pista piana 20x40. Resinatura Atp Roller. Indirizzo: Rovigo - Via Muratori."
   note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
+- id: 2027-05-06-senigallia-speed-track-european-series
+  nome: "Speed Track European Series"
+  nome_fonte: ""
+  data_inizio: 2027-05-06
+  data_fine: 2027-05-09
+  luogo: "Senigallia (AN)"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: ""
+  url_ufficiale: ""
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://www.fisr.it/corsa/calendario-eventi/event/2541.html
+      letto_il: 2026-12-28
+    - url: https://europe.worldskate.org/wp-content/uploads/2027_Europe.pdf
+      letto_il: 2026-12-28
+    - url: https://europe.worldskate.org/wp-content/uploads/WSE_Speed_Track_Series_2026.pdf
+      letto_il: 2026-12-28
+  verificato_il: ""
+  prova: ""
+  note: "Tappa italiana della serie europea su pista. Le categorie della serie vanno da Cadet a Senior: i Master corrono solo se l'organizzatore li aggiunge, e il programma del 2027 non è ancora pubblicato."
+  note_interne: "Aggiunta a mano il 2026-12-28 su richiesta del proprietario, dal calendario eventi di fisr.it; la scoperta del 2026-12-10 e quella del 2026-12-25 l'avevano lasciata tra le piste perché l'organizzatore non ha una pagina del 2027. Stesse date nel calendario 2027 di World Skate Europe (aggiornato al 04/12/2026): 'European Track Series #3', stato CFM. Regolamento della serie 2026, sezione 12: 'Each organizer may decide for any other category (outside of the Speed Track European Series), like Masters or Beginners'; quello del 2027 non è stato trovato. Il 2026-12-28 la lista di fisr.info non la riportava: se la riporterà con un altro giorno d'inizio, la raccolta può creare una seconda voce da unire a questa."
 
 - id: 2027-05-08-klettwitz-lausitz-marathon-skate-marathon
   nome: "Lausitz-Marathon – Skate-Marathon"
