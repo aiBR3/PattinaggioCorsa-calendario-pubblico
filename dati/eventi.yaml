@@ -2624,6 +2624,31 @@
   note: "12ª edizione, annunciata per domenica 20 giugno 2027. Partenza alle 7:30 da Motz, arrivo a Seyssel; barriere orarie per tutti, anche per la pattinata. Aperta ai nati nel 2010 o prima; chi non ha una licenza presenta un certificato medico di non più di 12 mesi. Nella gara cronometrata i veterani (vétérans) sono classificati tra i senior. Iscrizioni dal 1° febbraio 2027. Quote: gara cronometrata 55 € fino al 10 maggio, 65 € fino al 14 giugno, 80 € sul posto (più 5 € per chi non ha una licenza); pattinata (randonnée) 37 €, 50 € sul posto; pattinata con partenza spostata al km 8 (départ décalé) 39 €, solo in anticipo. Ritiro pettorali all'Office de Tourisme di Seyssel sabato 19 giugno dalle 16 alle 22 e domenica dalle 5:30 alle 6:30. Il regolamento 2027 non è ancora pubblicato."
   note_interne: "Pista da Skate Terminal (aggregatore, mai fonte), che nella scheda dà il 19/06: la data viene dall'annuncio nella home del sito ufficiale, che dice domenica 20 giugno 2027. Fino all'8 dicembre 2026 le altre pagine del sito erano ancora dell'edizione 2025 (103 km lungo il Rodano con partenza da Motz e arrivo a Seyssel, più una formula per chi non gareggia): dati non copiati. Il luogo viene dalla pagina di accesso, anch'essa del 2025 (villaggio e arrivo a Seyssel): da ricontrollare quando escono le pagine 2027. Organizzatore non letto. Quote e orari letti dalle tabelle in immagine della pagina delle iscrizioni (Tarifs2027 e Horaires2027). La lunghezza è 103 km nel testo e nelle quote, 100 km nella tabella degli orari. Il regolamento generale linkato è ancora quello del 2025 ('Règlement 2027 à venir'): non usato. Arricchimento 2026-12-22: sito trovato, pagina dell'edizione giusta (sito già nella voce; la pagina delle iscrizioni è del 2027, con sabato 19 e domenica 20 giugno); ricerche: nessuna; pagine: https://rollathlon100.com/, https://rollathlon100.com/inscription-2027/, https://rollathlon100.com/parcours-distances/, https://rollathlon100.com/acces-plan-de-situation/."
 
+- id: 2027-06-23-sulmona-campionato-italiano-strada-r
+  nome: "Campionato Italiano strada cat. R/A/J/S - Trofeo Skate Italia cat. R12"
+  nome_fonte: ""
+  data_inizio: 2027-06-23
+  data_fine: 2027-06-27
+  luogo: "Sulmona (AQ)"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: ""
+  url_ufficiale: ""
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://www.fisr.it/corsa/calendario-eventi/event/2545.html
+      letto_il: 2026-12-28
+    - url: https://www.fisr.it/news/21974-skate-italia-games-abruzzo-2027-l%E2%80%99estate-italiana-corre-sulle-rotelle-2.html
+      letto_il: 2026-12-28
+  verificato_il: ""
+  prova: ""
+  note: "Il titolo federale nomina per ora solo Ragazzi, Allievi, Junior e Senior. Dal 2021 al 2026 i Master hanno sempre corso nella stessa gara, ma per il 2027 manca ancora la conferma. Date provvisorie: il calendario della federazione dice 23-27 giugno, l'annuncio degli Skate Italia Games mette la fine della corsa al 25. Il Campionato Italiano di maratona non ha ancora una data."
+  note_interne: "Aggiunta a mano il 2026-12-28 su indicazione del proprietario: i Master corrono il campionato su strada, e la maratona si corre insieme alla strada, di solito la domenica, oppure a parte. Riscontri nei documenti federali: norme di attività 2025/2026, art. 16.8.2, per i Master 'Campionato italiano strada (può essere effettuato anche su più prove)', m 5000 e m 10000 in linea (la tabella dell'art. 6 invece non nomina i Master per la strada). Master nella stessa gara: 2021 Riccione, 2022 Cassano d'Adda, 2023 San Benedetto del Tronto, 2024 San Benedetto del Tronto, 2025 Cantù, 2026 Vado Ligure; nel 2023 la lista di fisr.info scriveva solo 'J/S', ma il comunicato 9 era 'J/S/M'. Master in una gara a parte: 2015 e 2016 Padova, 2018 e 2019 Ferrara; nel 2017 e nel 2020 i comunicati del campionato 'R/A/J/S' non li nominano. Nel 2021 e nel 2024 la maratona era il giorno dopo la strada, nello stesso posto. Il titolo 2027 senza M quindi non prova che i Master manchino, e gli anni passati non provano che ci siano (regola 4): categorie vuote. Conferma attesa dal comunicato con il programma di massima dei campionati (nel 2025 del 26/02, nel 2026 del 07/04). Il 2026-12-28 la lista di fisr.info non riportava la gara."
+
 - id: 2027-06-26-pattinata-san-candido-lienz
   nome: "Pattinata – San Candido-Lienz"
   nome_fonte: "San Candido - Lienz"
