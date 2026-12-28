@@ -9,6 +9,7 @@ Non legge la rete e non tocca il repository: costruisce voci finte, le fa passar
 E le decisioni del 2026-11-22 sulle pattinate: un paese fuori perimetro è ammesso solo per una voce esclusa; una pattinata di cui si conosce solo la data è valida come 'annunciato', senza categorie né prova.
 E la decisione del 2026-12-09 sulla bandiera del paese nel titolo degli eventi fuori dall'Italia.
 E la decisione del 2026-12-27 sugli eventi passati: dopo 16 mesi dalla data di fine escono dal calendario e dalla pagina.
+E la decisione del 2026-12-28 sugli avvisi: il calendario pubblicato non ne contiene.
 
 Uso:
     python3 script/prove_genera_ics.py
@@ -21,7 +22,7 @@ from __future__ import annotations
 import subprocess
 import sys
 import tempfile
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 CARTELLA_SCRIPT = Path(__file__).resolve().parent
@@ -31,7 +32,7 @@ if not PERCORSO_SCRIPT.is_file():
 sys.path.insert(0, str(CARTELLA_SCRIPT))
 
 import genera_ics  # noqa: E402 — va importato dopo aver aggiunto la cartella degli script al percorso
-from icalendar import Calendar  # noqa: E402 — genera_ics ha già controllato che la dipendenza ci sia
+from icalendar import Alarm, Calendar  # noqa: E402 — genera_ics ha già controllato che la dipendenza ci sia
 
 REGOLAMENTO = "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7047"
 ALTRO_REGOLAMENTO = "https://www.fisr.info/attivita/corsa_trofeo_modulo.php?id_manif=7073"
@@ -366,6 +367,31 @@ def prova_eventi_passati_da_oltre_16_mesi() -> None:
         uguale(ingresso.read_bytes(), prima, "eventi.yaml dopo le esecuzioni")
 
 
+def prova_nessun_avviso_nel_calendario() -> None:
+    """Decisione 2026-12-28: il calendario generato non ha avvisi e, se una modifica ne aggiungesse uno, la verifica dell'uscita lo rifiuterebbe."""
+    evento, _ = evento_valido()
+
+    def errori_della_verifica(con_avviso: bool) -> list[str]:
+        calendario = genera_ics.costruisci_calendario([evento], "")
+        if con_avviso:
+            avviso = Alarm()
+            avviso.add("action", "DISPLAY")
+            avviso.add("description", "Avviso di prova")
+            avviso.add("trigger", timedelta(days=-1))
+            calendario.walk("VEVENT")[0].add_component(avviso)
+        with tempfile.TemporaryDirectory() as cartella:
+            percorso = Path(cartella) / "calendario.ics"
+            percorso.write_bytes(calendario.to_ical())
+            esito_verifica = genera_ics.Esito()
+            genera_ics.verifica_ics(percorso, [evento], esito_verifica)
+        return esito_verifica.errori
+
+    uguale(errori_della_verifica(con_avviso=False), [], "errori della verifica sul calendario generato")
+    errori = errori_della_verifica(con_avviso=True)
+    if len(errori) != 1 or "VALARM: 1" not in errori[0]:
+        raise AssertionError(f"un calendario con un avviso doveva dare un solo errore, sul VALARM; trovati {errori}")
+
+
 PROVE = [
     prova_riconosce_il_regolamento,
     prova_solo_regolamento,
@@ -384,6 +410,7 @@ PROVE = [
     prova_bandiera_nel_titolo,
     prova_sottrai_mesi,
     prova_eventi_passati_da_oltre_16_mesi,
+    prova_nessun_avviso_nel_calendario,
 ]
 
 

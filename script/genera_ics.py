@@ -9,7 +9,7 @@ Cosa fa, nell'ordine:
   1. legge il file YAML e lo valida campo per campo; al primo gruppo di errori si ferma e li elenca tutti, con l'id dell'evento e il campo sbagliato;
   2. costruisce il calendario: non vengono pubblicati gli eventi con stato "escluso" e quelli finiti da più di MESI_DI_PERMANENZA mesi (restano in eventi.yaml), tutti gli altri sì (con un prefisso nel titolo se lo stato non è "confermato" o "annunciato");
   3. scrive calendario.ics e index.html nella cartella di uscita (il testo della pagina viene da pagina_web/modello_index.html) e vi copia gli altri file di pagina_web/ (stile.css…);
-  4. rilegge il file .ics appena scritto e verifica che contenga esattamente gli eventi attesi, con le proprietà obbligatorie, righe conformi e la descrizione e i link calcolati dai dati.
+  4. rilegge il file .ics appena scritto e verifica che contenga esattamente gli eventi attesi, con le proprietà obbligatorie, righe conformi, la descrizione e i link calcolati dai dati e nessun avviso (VALARM).
 
 Le gare federali (lista FISR, regolamento di gara o comunicato tra gli indirizzi) hanno accanto alla scadenza delle iscrizioni la frase "tramite società di appartenenza". I link di un evento: nella descrizione, in fondo, [URL] (la pagina dell'organizzatore) e [Regolamento FISR] (il regolamento di gara su fisr.info, preso da url_ufficiale o dalle fonti), ciascuno solo se c'è; nella proprietà URL e sul nome nella tabella della pagina un solo link, quello principale (url_ufficiale, altrimenti url_iscrizione).
 
@@ -655,6 +655,10 @@ def verifica_ics(percorso_ics: Path, eventi: list[Evento], esito: Esito) -> None
     except Exception as errore:  # noqa: BLE001 — qualunque errore di parsing è un fallimento
         esito.errore(f"{percorso_ics}: non si rilegge come iCalendar ({errore})")
         return
+
+    # Il calendario non manda avvisi: chi si iscrive decide da sé, nella propria app, se e quando essere avvisato.
+    if numero_avvisi := len(calendario.walk("VALARM")):
+        esito.errore(f"{percorso_ics}: contiene avvisi (componenti VALARM: {numero_avvisi}); il calendario pubblicato non deve averne")
 
     attesi = {evento.uid: evento for evento in eventi if evento.pubblicato}
     trovati: dict[str, int] = {}
