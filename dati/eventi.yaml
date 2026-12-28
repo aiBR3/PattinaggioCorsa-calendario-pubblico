@@ -1909,6 +1909,29 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-04-16-noale-trofeo-ranking
+  nome: "Trofeo Ranking"
+  nome_fonte: ""
+  data_inizio: 2027-04-16
+  data_fine: 2027-04-18
+  luogo: "Noale (VE)"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: ""
+  url_ufficiale: ""
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://www.fisr.it/corsa/calendario-eventi/event/2557.html
+      letto_il: 2026-12-28
+  verificato_il: ""
+  prova: ""
+  note: "Data e luogo dal calendario della federazione. Il regolamento di gara non è ancora pubblicato: non è detto che la gara ammetta i Master o gli Amatori."
+  note_interne: "Aggiunta a mano il 2026-12-28 su richiesta del proprietario, dal calendario eventi di fisr.it; quel giorno la lista di fisr.info non la riportava. Indizi contro i Master, da confermare con il regolamento di gara: il regolamento del ranking nazionale 2026 (fisr.it, download 12762) riguarda solo Ragazzi, Allievi e Junior; il Trofeo Città di Noale del 2026 (voce 2026-04-25-noale-trofeo-noale) non aveva righe Master, ma non è detto che sia la stessa gara. Organizzatore non indicato dalla fonte: nel 2026 il trofeo di Noale era della società ADHP Gruppo Cosmo Noale, il cui sito (home letta il 2026-12-28) non annuncia ancora gare del 2027."
+
 - id: 2027-04-16-pattinata-roma
   nome: "Pattinata di Roma"
   nome_fonte: "Pattinata di Roma"
@@ -2129,6 +2152,33 @@
   prova: "Regolamento di gara id_manif 7110, art. 10 'Programma gare': categorie elencate ALLIEVI, RAGAZZI, RAGAZZI 12, ESORDIENTI, GIOVANISSIMI; nessuna riga Master o Amatori."
   note: "Manifestazione di categoria A su pista. Campo di gara: Pattinodromo delle Rose - Pista sopraelevata metri 200 x 6 metri; pista piana 20x40. Resinatura Atp Roller. Indirizzo: Rovigo - Via Muratori."
   note_interne: "Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori."
+
+- id: 2027-05-06-senigallia-speed-track-european-series
+  nome: "Speed Track European Series"
+  nome_fonte: ""
+  data_inizio: 2027-05-06
+  data_fine: 2027-05-09
+  luogo: "Senigallia (AN)"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: ""
+  url_ufficiale: ""
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://www.fisr.it/corsa/calendario-eventi/event/2541.html
+      letto_il: 2026-12-28
+    - url: https://europe.worldskate.org/wp-content/uploads/2027_Europe.pdf
+      letto_il: 2026-12-28
+    - url: https://europe.worldskate.org/wp-content/uploads/WSE_Speed_Track_Series_2026.pdf
+      letto_il: 2026-12-28
+  verificato_il: ""
+  prova: ""
+  note: "Tappa italiana della serie europea su pista. Le categorie della serie vanno da Cadet a Senior: i Master corrono solo se l'organizzatore li aggiunge, e il programma del 2027 non è ancora pubblicato."
+  note_interne: "Aggiunta a mano il 2026-12-28 su richiesta del proprietario, dal calendario eventi di fisr.it; la scoperta del 2026-12-10 e quella del 2026-12-25 l'avevano lasciata tra le piste perché l'organizzatore non ha una pagina del 2027. Stesse date nel calendario 2027 di World Skate Europe (aggiornato al 04/12/2026): 'European Track Series #3', stato CFM. Regolamento della serie 2026, sezione 12: 'Each organizer may decide for any other category (outside of the Speed Track European Series), like Masters or Beginners'; quello del 2027 non è stato trovato. Il 2026-12-28 la lista di fisr.info non la riportava: se la riporterà con un altro giorno d'inizio, la raccolta può creare una seconda voce da unire a questa."
 
 - id: 2027-05-08-klettwitz-lausitz-marathon-skate-marathon
   nome: "Lausitz-Marathon – Skate-Marathon"
@@ -2573,6 +2623,31 @@
   prova: "Pagina ufficiale 'Inscriptions 2027' (rollathlon100.com), sotto 'Tarifs': 'Toutes les distances sont ouvertes aux participants nés en 2010 ou avant (17 ans dans l’année, catégorie FFRS Junior)'. Chi può iscriversi, stessa pagina: 'Les non-licenciés doivent présenter un certificat médical (daté de 12 mois maximum)' e 'un supplément de 5€ sera demandé aux non-licenciés qui souhaitent faire le Roll’Athlon 100 Roller': gara aperta per anno di nascita, senza licenza federale obbligatoria."
   note: "12ª edizione, annunciata per domenica 20 giugno 2027. Partenza alle 7:30 da Motz, arrivo a Seyssel; barriere orarie per tutti, anche per la pattinata. Aperta ai nati nel 2010 o prima; chi non ha una licenza presenta un certificato medico di non più di 12 mesi. Nella gara cronometrata i veterani (vétérans) sono classificati tra i senior. Iscrizioni dal 1° febbraio 2027. Quote: gara cronometrata 55 € fino al 10 maggio, 65 € fino al 14 giugno, 80 € sul posto (più 5 € per chi non ha una licenza); pattinata (randonnée) 37 €, 50 € sul posto; pattinata con partenza spostata al km 8 (départ décalé) 39 €, solo in anticipo. Ritiro pettorali all'Office de Tourisme di Seyssel sabato 19 giugno dalle 16 alle 22 e domenica dalle 5:30 alle 6:30. Il regolamento 2027 non è ancora pubblicato."
   note_interne: "Pista da Skate Terminal (aggregatore, mai fonte), che nella scheda dà il 19/06: la data viene dall'annuncio nella home del sito ufficiale, che dice domenica 20 giugno 2027. Fino all'8 dicembre 2026 le altre pagine del sito erano ancora dell'edizione 2025 (103 km lungo il Rodano con partenza da Motz e arrivo a Seyssel, più una formula per chi non gareggia): dati non copiati. Il luogo viene dalla pagina di accesso, anch'essa del 2025 (villaggio e arrivo a Seyssel): da ricontrollare quando escono le pagine 2027. Organizzatore non letto. Quote e orari letti dalle tabelle in immagine della pagina delle iscrizioni (Tarifs2027 e Horaires2027). La lunghezza è 103 km nel testo e nelle quote, 100 km nella tabella degli orari. Il regolamento generale linkato è ancora quello del 2025 ('Règlement 2027 à venir'): non usato. Arricchimento 2026-12-22: sito trovato, pagina dell'edizione giusta (sito già nella voce; la pagina delle iscrizioni è del 2027, con sabato 19 e domenica 20 giugno); ricerche: nessuna; pagine: https://rollathlon100.com/, https://rollathlon100.com/inscription-2027/, https://rollathlon100.com/parcours-distances/, https://rollathlon100.com/acces-plan-de-situation/."
+
+- id: 2027-06-23-sulmona-campionato-italiano-strada-r
+  nome: "Campionato Italiano strada cat. R/A/J/S - Trofeo Skate Italia cat. R12"
+  nome_fonte: ""
+  data_inizio: 2027-06-23
+  data_fine: 2027-06-27
+  luogo: "Sulmona (AQ)"
+  paese: IT
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: ""
+  url_ufficiale: ""
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: annunciato
+  fonti:
+    - url: https://www.fisr.it/corsa/calendario-eventi/event/2545.html
+      letto_il: 2026-12-28
+    - url: https://www.fisr.it/news/21974-skate-italia-games-abruzzo-2027-l%E2%80%99estate-italiana-corre-sulle-rotelle-2.html
+      letto_il: 2026-12-28
+  verificato_il: ""
+  prova: ""
+  note: "Il titolo federale nomina per ora solo Ragazzi, Allievi, Junior e Senior. Dal 2021 al 2026 i Master hanno sempre corso nella stessa gara, ma per il 2027 manca ancora la conferma. Date provvisorie: il calendario della federazione dice 23-27 giugno, l'annuncio degli Skate Italia Games mette la fine della corsa al 25. Il Campionato Italiano di maratona non ha ancora una data."
+  note_interne: "Aggiunta a mano il 2026-12-28 su indicazione del proprietario: i Master corrono il campionato su strada, e la maratona si corre insieme alla strada, di solito la domenica, oppure a parte. Riscontri nei documenti federali: norme di attività 2025/2026, art. 16.8.2, per i Master 'Campionato italiano strada (può essere effettuato anche su più prove)', m 5000 e m 10000 in linea (la tabella dell'art. 6 invece non nomina i Master per la strada). Master nella stessa gara: 2021 Riccione, 2022 Cassano d'Adda, 2023 San Benedetto del Tronto, 2024 San Benedetto del Tronto, 2025 Cantù, 2026 Vado Ligure; nel 2023 la lista di fisr.info scriveva solo 'J/S', ma il comunicato 9 era 'J/S/M'. Master in una gara a parte: 2015 e 2016 Padova, 2018 e 2019 Ferrara; nel 2017 e nel 2020 i comunicati del campionato 'R/A/J/S' non li nominano. Nel 2021 e nel 2024 la maratona era il giorno dopo la strada, nello stesso posto. Il titolo 2027 senza M quindi non prova che i Master manchino, e gli anni passati non provano che ci siano (regola 4): categorie vuote. Conferma attesa dal comunicato con il programma di massima dei campionati (nel 2025 del 26/02, nel 2026 del 07/04). Il 2026-12-28 la lista di fisr.info non riportava la gara."
 
 - id: 2027-06-26-pattinata-san-candido-lienz
   nome: "Pattinata – San Candido-Lienz"
