@@ -468,20 +468,27 @@ def categorie_dal_titolo(nome: str) -> list[str] | None:
     return sigle or None
 
 
-# I campionati italiani che i Master corrono: su strada e di maratona. La mezza maratona ("mezza", "1/2", "½") è solo per gli Allievi.
-ESPRESSIONE_CAMPIONATO_CON_MASTER = re.compile(r"\bcampionat[oi] italian[oi]\b.*?(?:\bstrada\b|(?<!\bmezza )(?<!1/2 )(?<!½ )\bmaratona\b)", re.I)
+ESPRESSIONE_CAMPIONATO_ITALIANO = re.compile(r"\bcampionat[oi] italian[oi]\b", re.I)
+ESPRESSIONE_STRADA = re.compile(r"\bstrada\b", re.I)
+# Anche "mezza" da sola: la lista del 2025 scriveva "Mezza Matatona".
+ESPRESSIONE_MARATONA = re.compile(r"\b(?:maratona|mezza)\b", re.I)
 ESPRESSIONE_INIZIO_MANIFESTAZIONE = re.compile(r"(?=\b(?:campionat[oi]|trofeo|giochi)\b)", re.I)
 
 
-def titolo_non_esclude_master(titolo: str) -> bool:
-    """True se il titolo è di un campionato italiano su strada o di maratona che arriva ai Seniores, o che scrive "Master" per esteso: lì l'assenza della sigla M non dimostra che i Master non ci siano, perché la federazione a volte la dimentica (2023: 'J/S' nella lista, 'J/S/M' nel comunicato). Un titolo con più manifestazioni si guarda una manifestazione alla volta: i Seniores della pista non contano per la strada."""
+def titolo_non_basta_a_escludere(titolo: str) -> bool:
+    """True se l'assenza della sigla M in questo titolo non dimostra che la gara non ammetta né Master né Amatori. Vale solo per i campionati italiani, in due casi:
+      - strada, se il titolo arriva ai Seniores o scrive "Master" per esteso: i Master la corrono e la federazione a volte dimentica la sigla (2023: 'J/S' nella lista, 'J/S/M' nel comunicato);
+      - maratona e mezza maratona, con qualunque categoria: la gara Fitness non compare nel titolo (2026: la 21 km di Pordenone era 'cat. Allievi' nella lista, aperta anche a Fitness sulla pagina dell'organizzatore).
+    Un titolo con più manifestazioni si guarda una manifestazione alla volta: i Seniores della pista non contano per la strada."""
     if not isinstance(titolo, str):
-        raise ValueError(f"titolo_non_esclude_master: atteso un testo, ricevuto {type(titolo).__name__}")
+        raise ValueError(f"titolo_non_basta_a_escludere: atteso un testo, ricevuto {type(titolo).__name__}")
     for manifestazione in ESPRESSIONE_INIZIO_MANIFESTAZIONE.split(" ".join(titolo.split())):
-        if not ESPRESSIONE_CAMPIONATO_CON_MASTER.search(manifestazione):
+        if not ESPRESSIONE_CAMPIONATO_ITALIANO.search(manifestazione):
             continue
+        if ESPRESSIONE_MARATONA.search(manifestazione):
+            return True
         sigle = categorie_dal_titolo(manifestazione) or []
-        if ESPRESSIONE_MASTER.search(manifestazione) or any(sigla.startswith("S") for sigla in sigle):
+        if ESPRESSIONE_STRADA.search(manifestazione) and (ESPRESSIONE_MASTER.search(manifestazione) or any(sigla.startswith("S") for sigla in sigle)):
             return True
     return False
 
@@ -541,9 +548,9 @@ def costruisci_evento(riga: dict | None, regolamento: dict | None, letto_il: str
         stato = "confermato" if categorie else "escluso"
         if riga is not None and riga["non_autorizzata"]:
             note_interne.append("Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori.")
-    elif categorie_nel_titolo is not None and "M" not in categorie_nel_titolo and titolo_non_esclude_master(riga["evento"]):
+    elif categorie_nel_titolo is not None and "M" not in categorie_nel_titolo and titolo_non_basta_a_escludere(riga["evento"]):
         stato = "da_verificare"
-        note_interne.append(f"Il {letto_il} il titolo ufficiale nel calendario FISR ('{riga['evento']}') non aveva la sigla M: per un campionato italiano su strada o di maratona non basta a escludere i Master. Categorie da leggere nel comunicato della federazione.")
+        note_interne.append(f"Il {letto_il} il titolo ufficiale nel calendario FISR ('{riga['evento']}') non aveva la sigla M: per un campionato italiano su strada, di maratona o di mezza maratona non basta a escludere Master e Amatori. Categorie da leggere nel comunicato della federazione e sulla pagina dell'organizzatore.")
     elif categorie_nel_titolo is not None:
         # Campionati e attività nazionale: la lista FISR non ha il regolamento, ma il titolo ufficiale dice le categorie.
         sigle = categorie_nel_titolo
