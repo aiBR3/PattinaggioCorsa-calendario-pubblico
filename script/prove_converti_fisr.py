@@ -33,7 +33,7 @@ specifica.loader.exec_module(convertitore)
 FUNZIONI_ATTESE = ("costruisci_evento", "corrisponde_esistente", "promuovi", "aggiorna_dal_regolamento",
                    "segnala_possibili_doppioni", "emetti_evento", "numeri_regolamento", "aggiorna_nome", "normalizza_nome",
                    "aggiungi_a_note_interne", "coda_arricchimento", "righe_del_programma", "descrivi_cambio_programma",
-                   "carica_programmi", "emetti_programmi", "verifica_programmi", "principale")
+                   "carica_programmi", "emetti_programmi", "verifica_programmi", "titolo_non_basta_a_escludere", "principale")
 mancanti = [nome for nome in FUNZIONI_ATTESE if not callable(getattr(convertitore, nome, None))]
 if mancanti:
     sys.exit(f"converti_fisr.py non ha più le funzioni {mancanti}: le prove vanno aggiornate insieme allo script")
@@ -330,6 +330,47 @@ def principale() -> int:
     con_indirizzo = dict(regolamento_finto("9103", ["MASTER OVER 30"]), campo_gara="Pista di prova", indirizzo_campo_gara="Via della Prova 3")
     voce = c.costruisci_evento(riga_finta(), con_indirizzo, "2026-12-15")
     verifica("24. la voce nuova ha descrizione e indirizzo nelle note", "Campo di gara: Pista di prova. Indirizzo: Via della Prova 3." in voce["note"], voce["note"])
+
+    # 25. campionati italiani su strada, di maratona e di mezza maratona: un titolo senza la M non basta a escludere Master e Amatori
+    stati_attesi = {
+        "Campionato Italiano strada cat. R/A/J/S - Trofeo Skate Italia cat. R12": "da_verificare",      # Sulmona 2027
+        "Campionati Italiani su strada - cat. R/A/J/S": "da_verificare",
+        "Campionato Italiano Maratona cat. J/S": "da_verificare",
+        "Campionato Italiano Maratona cat.J/S Campionato Italiano Mezza Maratona cat. Allievi": "da_verificare",
+        "Campionati Italiani su strada cat. MASTER": "da_verificare",
+        "Campionato Italiano su strada cat. A/J/S/M": "confermato",
+        "Campionati Italiani su strada cat. Master - Ferrara": "confermato",
+        "Campionato Italiano 1/2 maratona cat. Allievi - Campionato Italiano maratona cat. J/S/M": "confermato",
+        "Campionato Italiano Strada cat. R - Trofeo Skate Italia su strada cat. R12": "escluso",
+        "Campionato Italiano Mezza Maratona cat. Allievi": "da_verificare",
+        "Campionato Italiano 1/2 maratona cat. Allievi": "da_verificare",
+        "Campionato Italiano Mezza Matatona cat. A": "da_verificare",      # l'errore di battitura è della lista del 2025
+        "Campionato Regionale Mezza Maratona cat. Allievi": "escluso",
+        "Campionato Italiano Strada cat. R - Trofeo Mezza Maratona cat. R12": "escluso",
+        "Campionato Italiano Pista cat. A/J/S": "escluso",
+        "Campionato Italiano Pista 2021/2022 cat. A/J/S": "escluso",
+        "Campionato Italiano Indoor cat. A/J/S": "escluso",
+        "Campionato Italiano pista cat. A/J/S - Campionato Italiano strada cat. R": "escluso",
+        "Campionati Europei strada cat. A/J/S": "escluso",
+    }
+    for titolo, stato_atteso in stati_attesi.items():
+        voce = c.costruisci_evento(riga_finta(titolo=titolo), None, "2026-12-28")
+        prova_coerente = bool(voce["prova"]) == (stato_atteso != "da_verificare") and bool(voce["verificato_il"]) == bool(voce["prova"])
+        verifica(f"25. «{titolo}» → {stato_atteso}", voce["stato"] == stato_atteso and voce["categorie"] == (["master"] if stato_atteso == "confermato" else []) and prova_coerente, (voce["stato"], voce["categorie"], voce["prova"]))
+    senza_sigla = "Campionato Italiano strada cat. R/A/J/S"
+    for stato_scritto in ("annunciato", "da_verificare"):
+        voce = voce_scritta(c.costruisci_evento(riga_finta(titolo=senza_sigla), None, "2026-12-28"))
+        voce["stato"] = stato_scritto
+        prima = copy.deepcopy(voce)
+        verifica(f"25. voce {stato_scritto} e titolo senza M: resta com'è", c.promuovi(voce, c.costruisci_evento(riga_finta(titolo=senza_sigla), None, "2027-01-03"), "2027-01-03") == [] and voce == prima, voce)
+        c.promuovi(voce, c.costruisci_evento(riga_finta(titolo=senza_sigla + "/M"), None, "2027-03-07"), "2027-03-07")
+        verifica(f"25. voce {stato_scritto} e titolo che aggiunge la M: confermata", voce["stato"] == "confermato" and voce["categorie"] == ["master"] and bool(voce["prova"]), voce)
+    try:
+        c.titolo_non_basta_a_escludere(None)
+        fermato = False
+    except ValueError:
+        fermato = True
+    verifica("25. titolo che non è un testo: si ferma", fermato)
 
     superate = sum(esiti)
     print(f"\n{superate}/{len(esiti)} prove superate")

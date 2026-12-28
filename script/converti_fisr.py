@@ -468,6 +468,31 @@ def categorie_dal_titolo(nome: str) -> list[str] | None:
     return sigle or None
 
 
+ESPRESSIONE_CAMPIONATO_ITALIANO = re.compile(r"\bcampionat[oi] italian[oi]\b", re.I)
+ESPRESSIONE_STRADA = re.compile(r"\bstrada\b", re.I)
+# Anche "mezza" da sola: la lista del 2025 scriveva "Mezza Matatona".
+ESPRESSIONE_MARATONA = re.compile(r"\b(?:maratona|mezza)\b", re.I)
+ESPRESSIONE_INIZIO_MANIFESTAZIONE = re.compile(r"(?=\b(?:campionat[oi]|trofeo|giochi)\b)", re.I)
+
+
+def titolo_non_basta_a_escludere(titolo: str) -> bool:
+    """True se l'assenza della sigla M in questo titolo non dimostra che la gara non ammetta né Master né Amatori. Vale solo per i campionati italiani, in due casi:
+      - strada, se il titolo arriva ai Seniores o scrive "Master" per esteso: i Master la corrono e la federazione a volte dimentica la sigla (2023: 'J/S' nella lista, 'J/S/M' nel comunicato);
+      - maratona e mezza maratona, con qualunque categoria: la gara Fitness non compare nel titolo (2026: la 21 km di Pordenone era 'cat. Allievi' nella lista, aperta anche a Fitness sulla pagina dell'organizzatore).
+    Un titolo con più manifestazioni si guarda una manifestazione alla volta: i Seniores della pista non contano per la strada."""
+    if not isinstance(titolo, str):
+        raise ValueError(f"titolo_non_basta_a_escludere: atteso un testo, ricevuto {type(titolo).__name__}")
+    for manifestazione in ESPRESSIONE_INIZIO_MANIFESTAZIONE.split(" ".join(titolo.split())):
+        if not ESPRESSIONE_CAMPIONATO_ITALIANO.search(manifestazione):
+            continue
+        if ESPRESSIONE_MARATONA.search(manifestazione):
+            return True
+        sigle = categorie_dal_titolo(manifestazione) or []
+        if ESPRESSIONE_STRADA.search(manifestazione) and (ESPRESSIONE_MASTER.search(manifestazione) or any(sigla.startswith("S") for sigla in sigle)):
+            return True
+    return False
+
+
 def costruisci_evento(riga: dict | None, regolamento: dict | None, letto_il: str) -> dict:
     """Una voce di eventi.yaml. Se riga è None, l'evento viene dalla solo regolamento (non è nella lista)."""
     assert riga is not None or regolamento is not None
@@ -523,6 +548,9 @@ def costruisci_evento(riga: dict | None, regolamento: dict | None, letto_il: str
         stato = "confermato" if categorie else "escluso"
         if riga is not None and riga["non_autorizzata"]:
             note_interne.append("Nella lista FISR compare come 'Attività non ancora autorizzata'; il regolamento (bozza) non prevede Master/Amatori.")
+    elif categorie_nel_titolo is not None and "M" not in categorie_nel_titolo and titolo_non_basta_a_escludere(riga["evento"]):
+        stato = "da_verificare"
+        note_interne.append(f"Il {letto_il} il titolo ufficiale nel calendario FISR ('{riga['evento']}') non aveva la sigla M: per un campionato italiano su strada, di maratona o di mezza maratona non basta a escludere Master e Amatori. Categorie da leggere nel comunicato della federazione e sulla pagina dell'organizzatore.")
     elif categorie_nel_titolo is not None:
         # Campionati e attività nazionale: la lista FISR non ha il regolamento, ma il titolo ufficiale dice le categorie.
         sigle = categorie_nel_titolo

@@ -19,11 +19,12 @@ Quelli con `stato: nuovo`, dal numero di scaricamento più basso, fino al limite
 3. **Di che cosa parla.** Dal testo: quali gare nomina, con luogo e date, e se prevede gare per Master o Amatori. Un comunicato può riguardare più gare (un circuito, il programma di massima di più campionati).
 4. **Abbinamento.** Per ogni gara nominata cerca la voce in `dati/eventi.yaml`: stesso luogo, date che coincidono o si sovrappongono, nome compatibile. Se più voci somigliano e nessuna è certa, non scegliere: vale come gara da decidere.
 5. **Esito del comunicato.** Guarda ogni gara che nomina:
-   - (a) non ha gare per Master o Amatori (campionati giovanili, staffette, norme che non li riguardano), oppure la sua voce ha `data_inizio` prima di OGGI: non c'è nulla da fare;
+   - (a) non ha gare per Master o Amatori (campionati giovanili, staffette, norme che non li riguardano), oppure la sua voce ha `data_inizio` prima di OGGI: non c'è nulla da fare, salvo il caso (d);
    - (b) ha gare per Master o Amatori e la sua voce è futura e non `escluso`: compila la voce come dice il capitolo seguente;
-   - (c) ha gare per Master o Amatori ma nel calendario non c'è, oppure la sua voce è `escluso`, oppure l'abbinamento è incerto: non creare e non toccare nessuna voce. La gara va in testa ai dubbi della PR, con nome, luogo e date così come li scrive il comunicato: la voce la crea la raccolta quando la gara entra nella lista federale, oppure il proprietario.
+   - (c) ha gare per Master o Amatori ma nel calendario non c'è, oppure la sua voce è `escluso`, oppure l'abbinamento è incerto: non creare e non toccare nessuna voce. La gara va in testa ai dubbi della PR, con nome, luogo e date così come li scrive il comunicato: la voce la crea la raccolta quando la gara entra nella lista federale, oppure il proprietario;
+   - (d) non ha gare per Master o Amatori, e la sua voce è futura, `da_verificare` o `annunciato`, con `categorie` e `prova` vuote: guarda se va esclusa, come dice il capitolo "Voce da escludere".
 
-   Poi lo stato: `da_decidere` se anche una sola gara è nel caso (c); altrimenti `abbinato` se almeno una è nel caso (b); altrimenti `non_pertinente`. L'esito dice in una riga che cosa hai fatto: gli `id` delle voci compilate, le gare lasciate al proprietario, il motivo dello scarto.
+   Poi lo stato: `da_decidere` se anche una sola gara è nel caso (c); altrimenti `abbinato` se hai compilato o escluso almeno una voce (casi b e d); altrimenti `non_pertinente`. L'esito dice in una riga che cosa hai fatto: gli `id` delle voci compilate o escluse, le gare lasciate al proprietario, il motivo dello scarto.
 
 ## Che cosa si scrive nella voce
 
@@ -43,6 +44,18 @@ In `note_interne`, prima della frase `Arricchimento`, aggiungi una frase `Comuni
 **Dopo il comunicato, il passo 3.** Ogni voce che hai compilato da un comunicato si lavora subito anche con il passo 3 di `agenti/arricchimento.md`, come una voce nuova e fuori dal limite delle voci vecchie: ora l'organizzatore è noto, e il sito citato dal comunicato è un indirizzo scritto nella voce, quindi si può aprire, con i controlli di sempre (edizione giusta, sito non compromesso).
 
 **Un link dentro il comunicato.** Se il comunicato non dà i dati ma rimanda a un documento su `worldskate.org` (il bollettino di una tappa del World Skate Marathon Tour), puoi aprire quel documento, e solo quello: è della federazione internazionale e vale come prova (regola 3). Nessun altro link del comunicato si apre qui.
+
+## Voce da escludere
+
+Nel caso (d) la voce passa a `escluso`, e quindi esce dal calendario pubblico, solo se valgono tutte e tre le condizioni:
+
+- il comunicato è quello della gara, di questa edizione, ed elenca le gare in programma o le categorie ammesse. Non bastano una convocazione di atleti, una nota di logistica o un programma di massima di più campionati, e non basta il titolo del comunicato, che può dimenticare una categoria;
+- in tutto il testo non compaiono Master, "Over", Amatori o Fitness;
+- non è una maratona né una mezza maratona: lì la gara Fitness può stare soltanto sulla pagina dell'organizzatore (regola 10).
+
+Se valgono: `stato: escluso`, `categorie: []`, `prova` con la citazione dell'elenco nella forma del capitolo precedente, `verificato_il: OGGI`, il comunicato nelle `fonti` e la frase `Comunicato n. N …` in `note_interne`. Il passo 3 non serve. La voce va in testa ai dubbi della PR, con le parole "esce dal calendario".
+
+Se ne manca una, `stato`, `categorie` e `prova` restano come sono: compila gli altri dati che il comunicato dà, lavora la voce con il passo 3 di `agenti/arricchimento.md` (la pagina dell'organizzatore può confermarla o escluderla) e scrivi tra i dubbi quale condizione manca.
 
 ## Alla fine
 
