@@ -5,5 +5,19 @@
 # Una segnalazione è una pista, mai una fonte né una prova (CLAUDE.md, regola 3).
 # Schema e stati: dati/LEGGIMI.md. Questo file lo scrive lo script; "stato" ed "esito" li aggiorna chi lavora il candidato.
 
-ultima_segnalazione_letta: ""
-candidati: []
+ultima_segnalazione_letta: "2026-12-26T13:14:35.000Z"
+candidati:
+  - id_segnalazione: "Aro9JQo"
+    ricevuta_il: 2026-12-26
+    tipo: gara
+    data_inizio: 2027-01-31
+    data_fine: 2027-01-31
+    paese: IT
+    testo_in_tally: true
+    possibile_voce: ""
+    dichiarato:
+      nome: "Master race IIO INDOOR"
+      luogo: "L'Aquila"
+      link: ""
+    stato: in_calendario
+    esito: "2027-01-31-laquila-internazionali-open-indoor-master-race: stessa data e stesso luogo; il testo libero nel modulo lo legge il proprietario"
