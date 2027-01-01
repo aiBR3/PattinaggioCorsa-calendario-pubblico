@@ -1851,13 +1851,13 @@
   stato: escluso
   fonti:
     - url: https://www.deutschepostmarathonbonn.de/
-      letto_il: 2026-11-22
+      letto_il: 2027-01-01
     - url: https://www.deutschepostmarathonbonn.de/halbmarathon/
-      letto_il: 2026-11-22
+      letto_il: 2027-01-01
   verificato_il: 2026-11-22
   prova: "Non è una gara di pattinaggio: sul sito dell'organizzatore, letto il 2026-11-22, le gare dell'edizione dell'11 aprile 2027 sono maratona, mezza maratona, staffetta, 10 km e gare per aziende e scuole, tutte di corsa; nessuna gara sui pattini, e la ricerca interna del sito con la parola inline dà solo notizie di corsa."
   note: ""
-  note_interne: "Pista da Skate Terminal (aggregatore), che la elenca come mezza maratona sui pattini: tenuta come memoria per non riproporla (decisione del proprietario, 2026-11-22). La parola Inlinen compare solo in una vecchia descrizione nell'intestazione della home. Da riguardare solo se l'organizzatore annuncia di nuovo una gara sui pattini."
+  note_interne: "Pista da Skate Terminal (aggregatore), che la elenca come mezza maratona sui pattini: tenuta come memoria per non riproporla (decisione del proprietario, 2026-11-22). La parola Inlinen compare solo in una vecchia descrizione nell'intestazione della home. Da riguardare solo se l'organizzatore annuncia di nuovo una gara sui pattini. Ricontrollo del 2027-01-01: resta escluso su decisione del proprietario. Due portali terzi danno una mezza maratona inline l'11/04/2027, Skate Terminal (partenza alle 8:00, con riferimento a una pagina dell'organizzatore che non si è trovata) e Spoferan (https://spoferan.com/events/deutsche-post-marathon-bonn/participation-classes, 'Inline Halbmarathon', 8:30-11:30, con l'iscrizione che rimanda alla home dell'organizzatore); nelle pagine della mappa del sito dell'organizzatore (page-sitemap.xml), lette tutte, non c'è nessuna gara sui pattini: gli inline-skates compaiono solo nel divieto di accompagnare i corridori."
 
 - id: 2027-04-11-linz-fischer-brot-inline-skating-halbmarathon
   nome: "Fischer Brot Inline Skating Halbmarathon"
