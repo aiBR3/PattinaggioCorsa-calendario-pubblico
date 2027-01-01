@@ -1909,6 +1909,31 @@
   note: ""
   note_interne: "Dal calendario di Pattiniamo l'Italia, che dà solo date e titolo (primo carico del 2026-11-22, rivisto a mano): luogo e organizzatore letti dal titolo."
 
+- id: 2027-04-15-geisingen-arena-geisingen-international
+  nome: "arena geisingen international"
+  nome_fonte: ""
+  data_inizio: 2027-04-15
+  data_fine: 2027-04-18
+  luogo: "Geisingen, arena geisingen"
+  paese: DE
+  tipo: gara
+  categorie: []
+  distanze: []
+  organizzatore: "arena geisingen"
+  url_ufficiale: "https://arena-geisingen.de/agi"
+  url_iscrizione: ""
+  scadenza_iscrizione: ""
+  stato: escluso
+  fonti:
+    - url: https://arena-geisingen.de/agi
+      letto_il: 2027-01-01
+    - url: https://skateresults.app/agi-2027/files/0nB7qyKZfN4o74ER06Uod.pdf
+      letto_il: 2027-01-01
+  verificato_il: 2027-01-01
+  prova: "Non ammette né Master né Amatori: bando 2027 dell'organizzatore ('Information', 15 – 18 April 2027), punto 3: 'Individual Competitions: Cadets, Youth, Juniors, & Seniors'."
+  note: ""
+  note_interne: "Pista da Skate Terminal (aggregatore). Tenuta come memoria per non riproporla (decisione del proprietario, 2027-01-01). Nel bando non si è trovato un limite massimo di età per i Seniors, ma una categoria Master non c'è. I Master hanno una gara propria, la voce 2027-10-15-geisingen-arena-geisingen-masters."
+
 - id: 2027-04-16-noale-trofeo-ranking
   nome: "Trofeo Ranking"
   nome_fonte: ""
